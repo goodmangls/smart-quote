@@ -11,7 +11,7 @@ export const TRANSIT_TIMES = {
 } as const;
 
 // Market Defaults
-export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-10-06 확인)
+export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-11-24 확인)
 
 // ============================================================
 // FSC 주간 업데이트 — 변경 시 아래 두 파일을 반드시 함께 수정
@@ -24,9 +24,9 @@ export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-10-06 �
 //   출처: https://mydhl.express.dhl/kr/ko/ship/surcharges.html#/fuel_surcharge
 // FedEx FSC : 주간 업데이트 (EMAX 공지)
 // ============================================================
-export const DEFAULT_FSC_PERCENT = 49.25; // UPS FSC, effective 2026-11-23
-export const DEFAULT_FSC_PERCENT_DHL = 49.25; // DHL FSC, effective 2026-11-23
-export const DEFAULT_FSC_PERCENT_FEDEX = 48.5; // FedEx FSC, effective 2026-11-23
+export const DEFAULT_FSC_PERCENT = 46.5; // UPS FSC, effective 2026-11-30
+export const DEFAULT_FSC_PERCENT_DHL = 48.0; // DHL FSC, effective 2026-11-30
+export const DEFAULT_FSC_PERCENT_FEDEX = 45.75; // FedEx FSC, effective 2026-11-30
 
 /**
  * The fuel surcharge to apply when the request carries no fscPercent at all.
