@@ -72,6 +72,7 @@ const renderLayout = (props?: Partial<React.ComponentProps<typeof MobileLayout>>
     input: mockInput,
     setInput: vi.fn(),
     result: mockResult,
+    zoneCarriers: ['UPS', 'DHL', 'FEDEX'],
     onMarginChange: vi.fn(),
     onDownloadPdf: vi.fn(),
     onReset: vi.fn(),
@@ -202,5 +203,25 @@ describe('MobileLayout sticky quote bar currency policy', () => {
 
     await user.click(within(stickyBar).getByRole('button', { name: /download pdf/i }));
     expect(onDownloadPdf).toHaveBeenCalledWith('krw');
+  });
+});
+
+describe('MobileLayout zone unavailable', () => {
+  it('offers the carriers that can quote the destination and switches on click', async () => {
+    const setInput = vi.fn();
+    renderLayout({
+      result: null,
+      zoneUnavailable: true,
+      zoneCarriers: ['DHL', 'FEDEX'],
+      input: { ...mockInput, overseasCarrier: 'UPS', destinationCountry: 'FJ' },
+      setInput,
+    });
+
+    const options = screen.getAllByRole('button', { name: 'zone.unavailable.switchTo' });
+    expect(options.map((b) => b.textContent)).toEqual(['DHL', 'FedEx']);
+    await userEvent.click(options[0]);
+    const update = setInput.mock.calls.at(-1)?.[0] as (prev: QuoteInput) => QuoteInput;
+    expect(update({ ...mockInput, overseasCarrier: 'UPS' }).overseasCarrier).toBe('DHL');
+    expect(screen.queryByText('zone.unavailable.noneAvailable')).not.toBeInTheDocument();
   });
 });

@@ -23,7 +23,7 @@ The **Smart Quote System** is a full-stack logistics quoting application for **K
 - **UPS Surge Fee**: Auto-detected for Middle East (KRW 2,004/kg) and Israel (KRW 4,722/kg) destinations, FSC applicable
 - **EAS/RAS Auto-Detection**: Postal code-based Extended/Remote Area Surcharge lookup (86 countries, 39,876 zip ranges, binary search O(log n), lazy-loaded)
 - **Surcharges**: FSC% fuel surcharge, DB-driven surcharges, manual surge fees, carrier-specific add-ons (UPS: 6, DHL: 19, FedEx: 18 — all mirrored on the backend)
-- **Carrier comparison**: 3-way side-by-side cost comparison with Fastest/Cheapest/Eco badges; carriers without a zone for the destination show a "No zone — quote unavailable" column
+- **Carrier comparison**: 3-way side-by-side cost comparison with Fastest/Cheapest/Eco badges (Fastest only when one carrier's transit range is strictly shortest — all three are currently quoted at 2-4 business days); carriers without a zone for the destination show a "No zone — quote unavailable" column
 - **Incoterm Policy**: Express shipments (UPS/DHL/FedEx) use DAP exclusively
 
 ### Calculation Pipeline
