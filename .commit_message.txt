@@ -1,1 +1,1 @@
-⛽ Apply UPS·DHL·FedEx FSC weekly rates for 2026-11-30 (UPS 46.50% / DHL 48.00% / FedEx 45.75%)
+🐛 Unify carrier transit to 2-4 days across UI and saved quotes, fix Fastest tie, offer carriers when zone is unavailable

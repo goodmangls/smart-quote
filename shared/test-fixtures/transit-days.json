@@ -1,0 +1,6 @@
+{
+  "_comment": "Promised door-to-door transit in business days per carrier. Single contract for src/config/carrier_metadata.ts (TS) and smart-quote-api/lib/constants/rates.rb TRANSIT_DAYS (Ruby). Business decision 2026-11-30: every carrier is quoted at 2-4 business days.",
+  "UPS": { "min": 2, "max": 4 },
+  "DHL": { "min": 2, "max": 4 },
+  "FEDEX": { "min": 2, "max": 4 }
+}
