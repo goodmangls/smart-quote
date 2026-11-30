@@ -1,1 +1,1 @@
-♿ 견적 계산기·관리자 폼·계정 설정 입력칸 37곳의 라벨을 입력칸에 연결(htmlFor/id) — 화면 낭독기가 칸 이름을 읽고 라벨 클릭 시 포커스, 계산기 페이지에 h1 추가
+⛽ Apply UPS·DHL·FedEx FSC weekly rates for 2026-11-30 (UPS 46.50% / DHL 48.00% / FedEx 45.75%)
