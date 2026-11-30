@@ -2,8 +2,8 @@ const { fontFamily } = require('tailwindcss/defaultTheme');
 const colors = require('tailwindcss/colors');
 
 //
-// BridgeLogis by Goodman GLS — Tailwind config
-// 디자인 토큰 SSOT: docs/02-design/DESIGN.md (v1.1.0, 2026-04-24)
+// BridgeLogis — Tailwind config
+// 디자인 토큰 SSOT: DESIGN.md (루트, v2.0.0)
 //
 // 토큰 레이어:
 //   1. Brand    — BridgeLogis 브랜드 가이드 정본 (navy/deep-blue/brand-blue/cyan/gold)

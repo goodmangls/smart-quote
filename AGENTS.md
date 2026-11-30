@@ -515,12 +515,12 @@ POST   /api/v1/notifications/slack   # Slack webhook proxy
 
 ## Design System (DESIGN.md)
 
-**UI 작업 시 `docs/02-design/DESIGN.md`를 먼저 참조한다.**
+**UI 작업 시 루트 `PRODUCT.md`(제품 사실) → `DESIGN.md`(시각 규칙) 순서로 먼저 참조한다.** (2026-11-30, v2.0.0 에서 `docs/02-design/` → 루트로 이동)
 
-- BridgeLogis 브랜드 토큰·Semantic 토큰의 단일 진실 공급원(SSOT)
-- YAML 프론트매터 = 기계 참조용 토큰 (`{colors.brand-blue}`, `{colors.navy}` 등)
-- 마크다운 본문 = Do's/Don'ts + 컴포넌트 패턴 + WCAG 검증 쌍
-- **Phase 2 완료** (2026-04-24, DESIGN.md v1.1.0) — 레거시 `jways-*`/`accent-*` 전면 제거. Tailwind 기본 `blue-*`/`sky-*` 도 **사용 금지**
+- BridgeLogis 브랜드 토큰·Semantic 토큰의 단일 진실 공급원(SSOT). 공식 DESIGN.md 형식 — 프런트매터 토큰 + 8개 표준 절(Overview·Colors·Typography·Layout·Elevation & Depth·Shapes·Components·Do's and Don'ts)
+- YAML 프론트매터 = 기계 참조용 토큰 (`{colors.brand-blue}`, `{typography.label}`, `{rounded.xl}` 등). Impeccable 사이드카 `.impeccable/design.json` 은 이 문서에서 생성한다
+- 코드 주석의 `DESIGN.md §8.x`·`§9`·`§10`·`§11` 은 v1.x 절 번호이고, v2 의 절 제목에 그대로 남아 있다 — 번호를 지우거나 재배정하지 말 것
+- 레거시 `jways-*`/`accent-*` 와 Tailwind 기본 `blue-*`/`sky-*`/`purple-*`/`indigo-*`/`violet-*`/`pink-*` **사용 금지**. 아직 남은 이탈은 DESIGN.md "알려진 이탈" 목록 참조
 - 토큰이 없으면 임의 값을 만들지 말고 DESIGN.md 를 먼저 수정한다
 - 차트·SVG 등 HEX 직접 사용 영역은 `src/lib/chartColors.ts` 의 `CHART_COLORS` 상수만 사용
 - Feature 단위 design 문서(`docs/02-design/features/*.design.md`)는 DESIGN.md 토큰을 참조

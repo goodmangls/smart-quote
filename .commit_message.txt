@@ -1,1 +1,1 @@
-⛽ Apply UPS·DHL·FedEx FSC weekly rates for 2026-11-30 (UPS 46.50% / DHL 48.00% / FedEx 45.75%)
+📐 Move DESIGN.md to repo root in official format, add PRODUCT.md and Impeccable sidecar
