@@ -191,7 +191,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
           <div className='flex flex-wrap items-center gap-2'>
             <button
               onClick={handleAskAboutQuote}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 dark:text-violet-400 dark:hover:text-violet-300 dark:bg-violet-900/30 dark:hover:bg-violet-900/50 transition-colors'
+              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors'
               aria-label={t('history.detail.askLabel')}
               title={t('history.detail.askTitle')}
             >
@@ -209,7 +209,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
             <button
               onClick={handleShareLink}
               disabled={shareLoading}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:text-emerald-400 dark:hover:text-emerald-300 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 transition-colors disabled:opacity-50'
+              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors disabled:opacity-50'
               aria-label={t('history.detail.shareLabel')}
             >
               {shareLoading ? (

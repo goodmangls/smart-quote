@@ -1,1 +1,1 @@
-🎯 Open the quote detail modal with focus on Close so a reflexive Enter cannot change the quote status
+🎨 Replace off-palette purple/violet with info, carrier cyan, category emerald and brand-blue actions per DESIGN.md
