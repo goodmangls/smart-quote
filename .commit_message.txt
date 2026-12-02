@@ -1,1 +1,1 @@
-🔠 Lift on-screen micro text (8-11px) to the 12px label step and 13px to 14px; A4 print sheets keep their own scale
+🎯 Open the quote detail modal with focus on Close so a reflexive Enter cannot change the quote status

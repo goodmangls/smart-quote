@@ -131,7 +131,10 @@ export const QuoteDetailModal: React.FC<Props> = ({
   };
 
   const panelRef = React.useRef<HTMLDivElement>(null);
-  useDialogFocus(true, panelRef);
+  // Start on Close: the status pills come first in DOM order, and a reflexive
+  // Enter on one would change the quote's status.
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  useDialogFocus(true, panelRef, closeRef);
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -227,6 +230,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
               </button>
             )}
             <button
+              ref={closeRef}
               onClick={onClose}
               aria-label={t('history.detail.close')}
               className='p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
