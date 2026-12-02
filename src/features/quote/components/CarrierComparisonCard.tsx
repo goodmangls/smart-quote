@@ -143,7 +143,7 @@ export const CarrierComparisonCard: React.FC<Props> = ({
           )}
         </div>
       </div>
-      <div className='grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-gray-700'>
+      <div className='grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-[auto_auto_1fr] divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-gray-700'>
         {ALL_CARRIERS.map((carrier) => {
           const result = resultsByCarrier[carrier];
           if (!result) {
@@ -184,11 +184,16 @@ export const CarrierComparisonCard: React.FC<Props> = ({
  * Renders an explicit notice instead of hiding the carrier, so the user knows
  * why no price is offered.
  */
+// Each column is badges / name / body. On sm+ the columns share the parent's
+// three rows (subgrid), so two badges wrapping in one column push every
+// column's name row down together instead of misaligning them.
+const COLUMN_ROWS = 'sm:grid sm:grid-rows-subgrid sm:row-span-3 content-start';
+
 const NoZoneColumn: React.FC<{ carrier: string }> = ({ carrier }) => {
   const { t } = useLanguage();
   return (
-    <div className='p-4'>
-      <div className='min-h-[20px] mb-2' />
+    <div className={`p-4 ${COLUMN_ROWS}`}>
+      <div className='hidden sm:block min-h-[20px] mb-2' />
       <div className='flex items-center justify-between mb-3'>
         <span className='text-sm font-bold text-gray-400 dark:text-gray-500'>{carrier}</span>
       </div>
@@ -266,9 +271,11 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
           .replace('{max}', String(transitDaysMax))
       : result.transitTime;
   return (
-    <div className={`p-4 ${isCurrent ? 'bg-brand-blue-50/50 dark:bg-brand-blue-900/10' : ''}`}>
-      {/* min-h keeps the three columns vertically aligned even when a carrier wins no badge */}
-      <div className='flex flex-wrap gap-1 mb-2 min-h-[20px]'>
+    <div className={`p-4 ${COLUMN_ROWS} ${isCurrent ? 'bg-brand-blue-50/50 dark:bg-brand-blue-900/10' : ''}`}>
+      {/* min-h keeps an empty badge row from collapsing; the subgrid aligns rows across columns */}
+      <div
+        className={`${badges.length === 0 ? 'hidden sm:flex' : 'flex'} flex-wrap content-start items-start gap-1 mb-2 min-h-[20px]`}
+      >
         {badges.map((b) => {
           const cfg = BADGE_STYLE[b];
           const label = t(cfg.i18nKey);

@@ -1,1 +1,1 @@
-✨ Implement dialog/toast entrances via Tailwind keyframes with a reduced-motion fade; stop the mobile-view ping under reduced motion
+📐 Align carrier comparison columns with a subgrid so wrapping badges no longer misalign them
