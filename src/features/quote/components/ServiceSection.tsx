@@ -228,7 +228,7 @@ const PackingCostOverrideField: React.FC<{
         </button>
       </div>
       {showInfo && (
-        <div className="mt-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300 border border-gray-100 dark:border-gray-600 relative animate-in fade-in slide-in-from-top-1 duration-200">
+        <div className="mt-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300 border border-gray-100 dark:border-gray-600 relative animate-reveal-down motion-reduce:animate-fade-in">
           <button
             type="button"
             onClick={() => setShowInfo(false)}

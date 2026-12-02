@@ -63,7 +63,7 @@ const BG: Record<ToastType, string> = {
 
 const ToastItem: React.FC<{ toast: Toast; onDismiss: (id: number) => void }> = ({ toast: t, onDismiss }) => (
   <div
-    className={`pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg max-w-sm animate-in slide-in-from-right fade-in ${BG[t.type]}`}
+    className={`pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg max-w-sm animate-toast-in motion-reduce:animate-fade-in ${BG[t.type]}`}
     role="alert"
   >
     {ICONS[t.type]}

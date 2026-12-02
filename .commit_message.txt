@@ -1,1 +1,1 @@
-🔇 Drop glass blur, shadow-2xl, rounded-2xl and arbitrary shadows for the DESIGN.md shadow vocabulary
+✨ Implement dialog/toast entrances via Tailwind keyframes with a reduced-motion fade; stop the mobile-view ping under reduced motion
