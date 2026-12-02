@@ -55,15 +55,15 @@ const ICONS: Record<ToastType, React.ReactNode> = {
 };
 
 const BG: Record<ToastType, string> = {
-  success: 'border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/30',
-  error: 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/30',
-  warning: 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30',
-  info: 'border-brand-blue-200 dark:border-brand-blue-800 bg-brand-blue-50 dark:bg-brand-blue-900/30',
+  success: 'border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950',
+  error: 'border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950',
+  warning: 'border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950',
+  info: 'border-brand-blue-200 dark:border-brand-blue-800 bg-brand-blue-50 dark:bg-gray-900',
 };
 
 const ToastItem: React.FC<{ toast: Toast; onDismiss: (id: number) => void }> = ({ toast: t, onDismiss }) => (
   <div
-    className={`pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg backdrop-blur-sm max-w-sm animate-in slide-in-from-right fade-in ${BG[t.type]}`}
+    className={`pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border shadow-lg max-w-sm animate-in slide-in-from-right fade-in ${BG[t.type]}`}
     role="alert"
   >
     {ICONS[t.type]}

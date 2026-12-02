@@ -152,7 +152,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
       aria-labelledby='modal-title'
     >
       {/* Backdrop */}
-      <div className='absolute inset-0 bg-black/50 backdrop-blur-sm' onClick={onClose} />
+      <div className='absolute inset-0 bg-black/50' onClick={onClose} />
 
       {/* Modal */}
       <div ref={panelRef} className='relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl'>

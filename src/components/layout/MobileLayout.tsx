@@ -80,12 +80,12 @@ export const MobileLayout: React.FC<Props> = ({
     return () => clearTimeout(timer);
   }, [input.overseasCarrier]);
   const containerClass =
-    'max-w-[420px] mx-auto border-x border-gray-200 dark:border-gray-800 shadow-2xl bg-white dark:bg-gray-900 min-h-screen transition-all duration-300';
+    'max-w-[420px] mx-auto border-x border-gray-200 dark:border-gray-800 shadow-sm bg-white dark:bg-gray-900 min-h-screen transition-all duration-300';
   const headerClass =
     'sticky top-0 z-50 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 h-14 flex items-center justify-between';
   const mainClass = 'px-4 py-6 pb-32 space-y-8';
   const bottomBarClass =
-    'fixed bottom-0 z-40 bg-white/90 dark:bg-gray-800/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] w-full max-w-[420px] left-1/2 -translate-x-1/2 transition-all duration-300';
+    'fixed bottom-0 z-40 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4 shadow-lg w-full max-w-[420px] left-1/2 -translate-x-1/2 transition-all duration-300';
 
   return (
     <div className='min-h-screen bg-gray-200 dark:bg-black flex justify-center py-0 sm:py-8 transition-colors duration-200'>

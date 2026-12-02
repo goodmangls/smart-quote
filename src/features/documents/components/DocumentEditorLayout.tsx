@@ -65,7 +65,7 @@ export const DocumentEditorLayout = ({
 
   return (
     <div className='document-editor'>
-      <div className='print:hidden sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white/90 dark:bg-gray-950/90 backdrop-blur'>
+      <div className='print:hidden sticky top-0 z-20 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950'>
         <div className='mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8'>
           <Link
             to='/documents'

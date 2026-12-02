@@ -341,7 +341,7 @@ export const QuoteHistoryPage: React.FC<QuoteHistoryPageProps> = ({ onDuplicate,
           role='status'
           aria-live='polite'
           aria-busy='true'
-          className='fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm'
+          className='fixed inset-0 z-50 flex items-center justify-center bg-black/30'
         >
           <div className='flex items-center gap-3 bg-white dark:bg-gray-800 rounded-xl px-6 py-4 shadow-lg'>
             <Loader2 aria-hidden='true' className='w-5 h-5 animate-spin text-brand-blue-500' />

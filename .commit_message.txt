@@ -1,1 +1,1 @@
-🎨 Replace off-palette purple/violet with info, carrier cyan, category emerald and brand-blue actions per DESIGN.md
+🔇 Drop glass blur, shadow-2xl, rounded-2xl and arbitrary shadows for the DESIGN.md shadow vocabulary
