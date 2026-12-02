@@ -104,7 +104,7 @@ export const MobileLayout: React.FC<Props> = ({
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as 'en' | 'ko' | 'ja' | 'cn')}
-                className='appearance-none bg-transparent text-xs text-gray-500 dark:text-gray-400 pl-5 pr-4 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer focus:outline-none'
+                className='appearance-none bg-transparent text-xs text-gray-500 dark:text-gray-400 pl-5 pr-4 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-500/50'
                 aria-label='Language'
               >
                 {LANGUAGES.map((l) => (

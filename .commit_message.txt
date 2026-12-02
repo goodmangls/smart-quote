@@ -1,1 +1,1 @@
-⛽ Apply UPS·DHL·FedEx FSC weekly rates for 2026-11-30 (UPS 46.50% / DHL 48.00% / FedEx 45.75%)
+♿ Trap and restore focus in modal dialogs, announce history loading overlay, show focus ring on mobile language select

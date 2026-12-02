@@ -24,6 +24,7 @@ import { LowMarginBadge } from './QuoteHistoryTableParts';
 import { MetricCard, Section, Field } from './QuoteDetailSubcomponents';
 import { QuoteCargoTable } from './QuoteCargoTable';
 import { QuoteCostBreakdown } from './QuoteCostBreakdown';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface Props {
   quote: QuoteDetail;
@@ -129,6 +130,9 @@ export const QuoteDetailModal: React.FC<Props> = ({
     }
   };
 
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  useDialogFocus(true, panelRef);
+
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -148,7 +152,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
       <div className='absolute inset-0 bg-black/50 backdrop-blur-sm' onClick={onClose} />
 
       {/* Modal */}
-      <div className='relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl'>
+      <div ref={panelRef} className='relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl'>
         {/* Header */}
         <div className='sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 rounded-t-xl'>
           <div>

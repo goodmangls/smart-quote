@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useCallback, useId } from 'react';
+import React, { useState, useEffect, useCallback, useId, useRef } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { Settings, Key, Eye, EyeOff, Loader2, X } from 'lucide-react';
 import { useToast } from '@/components/ui/Toast';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface Props {
   isOpen: boolean;
@@ -11,6 +12,8 @@ interface Props {
 
 export const AccountSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
   const fid = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(isOpen, panelRef);
   const { t } = useLanguage();
   const { updatePassword } = useAuth();
   const { toast } = useToast();
@@ -89,7 +92,7 @@ export const AccountSettingsModal: React.FC<Props> = ({ isOpen, onClose }) => {
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={handleClose} />
 
       {/* Modal */}
-      <div className="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden transform transition-all">
+      <div ref={panelRef} className="relative w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden transform transition-all">
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50 flex justify-between items-center">
           <h3 id="settings-modal-title" className="font-bold text-gray-900 dark:text-white flex items-center text-lg">
