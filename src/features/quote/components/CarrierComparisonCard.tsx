@@ -133,7 +133,7 @@ export const CarrierComparisonCard: React.FC<Props> = ({
           {canToggleCurrency && (
             <button
               onClick={() => setShowKRW((prev) => !prev)}
-              className='flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
+              className='flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
               aria-label='Toggle currency'
               title='Toggle currency'
             >
@@ -275,7 +275,7 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
           return (
             <span
               key={b}
-              className={`inline-flex items-center gap-0.5 text-[9px] font-semibold px-1.5 py-0.5 rounded-full ${cfg.className}`}
+              className={`inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full ${cfg.className}`}
               title={label}
             >
               <span>{cfg.icon}</span>
@@ -287,13 +287,13 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
       <div className='flex items-center justify-between mb-3'>
         <span className='text-sm font-bold text-gray-900 dark:text-white'>{carrier}</span>
         {isCurrent ? (
-          <span className='flex items-center gap-1 text-[10px] font-semibold text-brand-blue-600 dark:text-brand-blue-400 bg-brand-blue-100 dark:bg-brand-blue-900/30 px-2 py-0.5 rounded-full'>
+          <span className='flex items-center gap-1 text-xs font-semibold text-brand-blue-600 dark:text-brand-blue-400 bg-brand-blue-100 dark:bg-brand-blue-900/30 px-2 py-0.5 rounded-full'>
             <Check className='w-3 h-3' /> Selected
           </span>
         ) : !hideSwitch ? (
           <button
             onClick={onSelect}
-            className='text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
+            className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
           >
             Switch
           </button>

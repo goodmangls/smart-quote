@@ -221,7 +221,7 @@ const PackingCostOverrideField: React.FC<{
         <button
           type="button"
           onClick={() => setShowInfo(!showInfo)}
-          className="flex items-center gap-1 text-[10px] text-gray-400 hover:text-brand-blue-500 transition-colors"
+          className="flex items-center gap-1 text-xs text-gray-400 hover:text-brand-blue-500 transition-colors"
         >
           <HelpCircle className="w-3 h-3 flex-shrink-0" />
           <span>참고: 아래 항목들을 합산하여 자유롭게 입력할 수 있습니다. (예시 금액이며 필수 아님)</span>

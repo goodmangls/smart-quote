@@ -207,13 +207,13 @@ export const MobileLayout: React.FC<Props> = ({
             {/* Top row: carrier badge + billable weight */}
             <div className='flex items-center gap-2 mb-1.5'>
               <span
-                className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide ${
+                className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold tracking-wide ${
                   CARRIER_BADGE_CLASS[result.carrier as keyof typeof CARRIER_BADGE_CLASS] ?? ''
                 }`}
               >
                 {result.carrier}
               </span>
-              <span className='inline-flex items-center gap-0.5 text-[10px] text-gray-500 dark:text-gray-400'>
+              <span className='inline-flex items-center gap-0.5 text-xs text-gray-500 dark:text-gray-400'>
                 <Scale className='w-3 h-3' />
                 {result.billableWeight.toFixed(1)}kg
               </span>
@@ -222,7 +222,7 @@ export const MobileLayout: React.FC<Props> = ({
             {/* Main row: price + action buttons */}
             <div className='flex justify-between items-center'>
               <div>
-                <p className='text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide'>
+                <p className='text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide'>
                   {t('calc.totalEstimate')}
                 </p>
                 <div className='flex items-baseline space-x-1'>
@@ -231,7 +231,7 @@ export const MobileLayout: React.FC<Props> = ({
                       <p className='text-lg font-bold text-brand-blue-700 dark:text-brand-blue-400'>
                         {formatKRW(result.totalQuoteAmount)}
                       </p>
-                      <span className='text-[10px] text-gray-400'>
+                      <span className='text-xs text-gray-400'>
                         ({formatUSDInt(result.totalQuoteAmountUSD)})
                       </span>
                     </>

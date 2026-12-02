@@ -100,12 +100,12 @@ export const DashboardLayoutDiagram: React.FC<VisualProps> = ({ lang }) => {
       {/* Column labels */}
       <div className="grid grid-cols-3 gap-2 mb-2">
         <div className="col-span-2 text-center">
-          <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
             {t(labels.mainArea, lang)}
           </span>
         </div>
         <div className="text-center">
-          <span className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
             {t(labels.sidebar, lang)}
           </span>
         </div>
@@ -268,10 +268,10 @@ export const MarginPriorityDiagram: React.FC<VisualProps> = ({ lang }) => {
   return (
     <div className="py-2">
       <div className="flex items-center justify-between mb-3 px-1">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-red-500 dark:text-red-400">
+        <span className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400">
           {t(highLabel, lang)} {t(priorityLabel, lang)}
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+        <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
           {t(lowLabel, lang)} {t(priorityLabel, lang)}
         </span>
       </div>
@@ -349,7 +349,7 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
           </div>
         </div>
       </div>
-      <p className="text-center text-[11px] text-gray-400 dark:text-gray-500 mt-2">
+      <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-2">
         UPS & DHL: &divide; 5000
       </p>
     </div>
@@ -414,11 +414,11 @@ export const IncotermsVisual: React.FC<VisualProps> = ({ lang }) => {
 
       {/* Arrow labels */}
       <div className="flex justify-between mt-2 px-10">
-        <span className="text-[10px] text-brand-blue-500 dark:text-brand-blue-400 font-semibold">
+        <span className="text-xs text-brand-blue-500 dark:text-brand-blue-400 font-semibold">
           {t(sellerLabel, lang)} &larr;
         </span>
         <Ship className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500" />
-        <span className="text-[10px] text-gray-400 dark:text-gray-500 font-semibold">
+        <span className="text-xs text-gray-400 dark:text-gray-500 font-semibold">
           &rarr; {t(buyerLabel, lang)}
         </span>
       </div>
@@ -463,7 +463,7 @@ export const QuoteSaveFlowDiagram: React.FC<VisualProps> = ({ lang }) => {
                 {t(step.label, lang)}
               </span>
               {step.note && (
-                <span className="text-[10px] text-gray-400 dark:text-gray-500 italic">
+                <span className="text-xs text-gray-400 dark:text-gray-500 italic">
                   ({t(step.note, lang)})
                 </span>
               )}

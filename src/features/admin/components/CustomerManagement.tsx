@@ -105,7 +105,7 @@ export const CustomerManagement: React.FC = () => {
         </div>
         <button
           onClick={() => { resetForm(); setShowForm(true); }}
-          className="flex items-center gap-1 text-[10px] font-semibold text-brand-blue-600 hover:text-brand-blue-700 dark:text-brand-blue-400 transition-colors"
+          className="flex items-center gap-1 text-xs font-semibold text-brand-blue-600 hover:text-brand-blue-700 dark:text-brand-blue-400 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" /> Add
         </button>
@@ -214,7 +214,7 @@ export const CustomerManagement: React.FC = () => {
             <div key={c.id} className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-gray-900 dark:text-white truncate">{c.companyName}</p>
-                <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                   {[c.contactName, c.email].filter(Boolean).join(' · ') || 'No contact info'}
                   {c.quoteCount > 0 && <span className="ml-1.5 text-brand-blue-500">({c.quoteCount} quotes)</span>}
                 </p>

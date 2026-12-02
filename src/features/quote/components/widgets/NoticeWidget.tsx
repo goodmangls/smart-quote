@@ -48,7 +48,7 @@ export const NoticeWidget: React.FC = () => {
                 {t('widget.notice')}
             </h3>
             {needsPagination && !loading && !error && (
-              <span className="text-[10px] text-gray-400 dark:text-gray-400">
+              <span className="text-xs text-gray-400 dark:text-gray-400">
                 {safePage + 1} / {totalPages}
               </span>
             )}

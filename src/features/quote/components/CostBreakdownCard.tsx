@@ -124,7 +124,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
           {canToggleCurrency && (
             <button
               onClick={() => setShowKRW((prev) => !prev)}
-              className='flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
+              className='flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
               aria-label='Toggle currency'
               title={t('quote.cost.toggleCurrency')}
             >
@@ -133,7 +133,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
             </button>
           )}
           {!hideMargin && (
-            <span className='text-[10px] font-bold px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-gray-600 dark:text-gray-300 uppercase tracking-wide'>
+            <span className='text-xs font-bold px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-gray-600 dark:text-gray-300 uppercase tracking-wide'>
               {t('quote.cost.internal')}
             </span>
           )}

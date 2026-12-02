@@ -109,14 +109,14 @@ export const PackingTypeInfo: React.FC<{ packingType: PackingType; items: CargoI
       {(isExpanded || !isMobileView) && (
         <>
           {/* Description */}
-          <div className={`px-3 pb-2 text-gray-600 dark:text-gray-400 leading-relaxed ${isMobileView ? 'text-[10px]' : 'text-[10px]'}`}>
+          <div className='px-3 pb-2 text-gray-600 dark:text-gray-400 leading-relaxed text-xs'>
             {isKo ? config.descKo : config.descEn}
           </div>
 
           {/* Cost breakdown (only for packing options) */}
           {!isNone && (
             <div className="border-t border-gray-200/50 dark:border-gray-600/50">
-              <table className={`w-full ${isMobileView ? 'text-[9px]' : 'text-[10px]'}`}>
+              <table className='w-full text-xs'>
                 <tbody>
                   <tr className="border-b border-gray-100 dark:border-gray-600/30">
                     <td className="px-2 py-1 text-gray-500 dark:text-gray-400">
@@ -165,7 +165,7 @@ export const PackingTypeInfo: React.FC<{ packingType: PackingType; items: CargoI
               </table>
 
               {/* Dimension/Weight impact */}
-              <div className={`px-2 py-2 text-gray-400 dark:text-gray-500 space-y-0.5 border-t border-gray-200/50 dark:border-gray-600/50 ${isMobileView ? 'text-[8px]' : 'text-[9px]'}`}>
+              <div className='px-2 py-2 text-gray-400 dark:text-gray-500 space-y-0.5 border-t border-gray-200/50 dark:border-gray-600/50 text-xs'>
                 <p>{isKo
                   ? `📐 치수 변동: 각 박스 +${PACKING_DIM_ADDITIONS.length}cm(L) +${PACKING_DIM_ADDITIONS.width}cm(W) +${PACKING_DIM_ADDITIONS.height}cm(H)`
                   : `📐 Dim: +${PACKING_DIM_ADDITIONS.length}(L) +${PACKING_DIM_ADDITIONS.width}(W) +${PACKING_DIM_ADDITIONS.height}(H) cm/box`}</p>

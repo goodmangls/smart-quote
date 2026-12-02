@@ -51,7 +51,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
   <div className='border-t border-gray-100 dark:border-gray-700'>
     <button
       onClick={onToggle}
-      className='w-full px-4 py-2 flex items-center justify-between text-[10px] font-semibold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/20 transition-colors'
+      className='w-full px-4 py-2 flex items-center justify-between text-xs font-semibold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700/20 transition-colors'
     >
       <span>History</span>
       {showHistory ? (
@@ -67,7 +67,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
           <FscChart lines={chartLines} />
         </div>
 
-        <div className='flex flex-wrap items-center gap-4 text-[10px] text-gray-500 dark:text-gray-400'>
+        <div className='flex flex-wrap items-center gap-4 text-xs text-gray-500 dark:text-gray-400'>
           {/* Legend dots take the line colour from chartLines itself. They used
               to be separate Tailwind classes (blue-500 / amber-500) that no
               longer matched the CHART_COLORS lines they label. */}
@@ -94,18 +94,18 @@ export const FscHistoryPanel: React.FC<Props> = ({
           })}
         </div>
 
-        <div className='text-[10px] text-gray-400 dark:text-gray-500 space-y-0.5'>
+        <div className='text-xs text-gray-400 dark:text-gray-500 space-y-0.5'>
           <p>UPS / DHL / FedEx: 매주 월요일 갱신 (Weekly, every Monday)</p>
         </div>
 
         {!readOnly && (
           <div className='rounded-lg border border-gray-200 dark:border-gray-600 p-3 space-y-2'>
-            <p className='text-[10px] font-semibold text-gray-600 dark:text-gray-300'>
+            <p className='text-xs font-semibold text-gray-600 dark:text-gray-300'>
               Add History Entry
             </p>
             <div className='flex flex-wrap items-end gap-2'>
               <div>
-                <label htmlFor={'fsc-history-1'} className='block text-[10px] text-gray-400 mb-0.5'>Carrier</label>
+                <label htmlFor={'fsc-history-1'} className='block text-xs text-gray-400 mb-0.5'>Carrier</label>
                 <select id={'fsc-history-1'}
                   value={addCarrier}
                   onChange={(e) => onAddCarrierChange(e.target.value as HistoryCarrier)}
@@ -117,7 +117,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
                 </select>
               </div>
               <div>
-                <label htmlFor={'fsc-history-2'} className='block text-[10px] text-gray-400 mb-0.5'>Date (YYYY-MM-DD)</label>
+                <label htmlFor={'fsc-history-2'} className='block text-xs text-gray-400 mb-0.5'>Date (YYYY-MM-DD)</label>
                 <input id={'fsc-history-2'}
                   type='date'
                   value={addDate}
@@ -126,7 +126,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
                 />
               </div>
               <div>
-                <label htmlFor={'fsc-history-3'} className='block text-[10px] text-gray-400 mb-0.5'>Rate (%)</label>
+                <label htmlFor={'fsc-history-3'} className='block text-xs text-gray-400 mb-0.5'>Rate (%)</label>
                 <input id={'fsc-history-3'}
                   type='number'
                   step='0.25'
@@ -153,13 +153,13 @@ export const FscHistoryPanel: React.FC<Props> = ({
         <div className='max-h-40 overflow-y-auto space-y-1'>
           {(['ups', 'dhl', 'fedex'] as const).map((carrier) => (
             <div key={carrier}>
-              <p className='text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase mb-0.5'>
+              <p className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-0.5'>
                 {carrier}
               </p>
               {(history[carrier] ?? []).map((entry) => (
                 <div
                   key={`${carrier}-${entry.date}`}
-                  className='flex items-center justify-between py-0.5 px-1 text-[10px] text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/30 rounded'
+                  className='flex items-center justify-between py-0.5 px-1 text-xs text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/30 rounded'
                 >
                   <span>
                     {entry.date} — {entry.rate}%

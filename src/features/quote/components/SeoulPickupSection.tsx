@@ -44,7 +44,7 @@ export const SeoulPickupSection: React.FC<Props> = ({ input, onFieldChange, isMo
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
           </div>
         </div>
-        <p className="mt-1 text-[10px] text-gray-400">
+        <p className="mt-1 text-xs text-gray-400">
           {t('calc.service.pickup.hint')}
         </p>
       </div>

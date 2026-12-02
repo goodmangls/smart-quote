@@ -385,7 +385,7 @@ const StatCard: React.FC<{ icon: React.ReactNode; label: string; value: string; 
   <div className='bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm'>
     <div className='flex items-center gap-1.5 mb-1'>
       {icon}
-      <span className='text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+      <span className='text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
         {label}
       </span>
     </div>

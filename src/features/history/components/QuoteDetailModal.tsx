@@ -173,7 +173,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
                     onClick={() => handleStatusChange(s)}
                     disabled={isUpdating}
                     aria-label={t('history.detail.setStatus').replace('{status}', statusLabel(s))}
-                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap transition-all ${
+                    className={`text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap transition-all ${
                       s === currentStatus
                         ? `${STATUS_COLORS[s]} ring-1 ring-current`
                         : 'text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 bg-gray-50 dark:bg-gray-700/30 hover:bg-gray-100 dark:hover:bg-gray-700'

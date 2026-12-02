@@ -83,7 +83,7 @@ export const FinancialSection: React.FC<Props> = ({
             href={UPS_FSC_URL}
             target='_blank'
             rel='noopener noreferrer'
-            className='text-[10px] sm:text-xs text-gray-500 hover:text-brand-blue-600 flex items-center transition-colors'
+            className='text-xs text-gray-500 hover:text-brand-blue-600 flex items-center transition-colors'
             title='Check Official UPS FSC'
           >
             UPS FSC <ExternalLink className='w-3 h-3 ml-1' />
@@ -92,7 +92,7 @@ export const FinancialSection: React.FC<Props> = ({
             href={DHL_FSC_URL}
             target='_blank'
             rel='noopener noreferrer'
-            className='text-[10px] sm:text-xs text-gray-500 hover:text-yellow-600 flex items-center transition-colors'
+            className='text-xs text-gray-500 hover:text-yellow-600 flex items-center transition-colors'
             title='Check Official DHL Fuel Surcharge'
           >
             DHL FSC <ExternalLink className='w-3 h-3 ml-1' />
@@ -101,7 +101,7 @@ export const FinancialSection: React.FC<Props> = ({
             href={FEDEX_FSC_URL}
             target='_blank'
             rel='noopener noreferrer'
-            className='text-[10px] sm:text-xs text-gray-500 hover:text-emerald-600 flex items-center transition-colors'
+            className='text-xs text-gray-500 hover:text-emerald-600 flex items-center transition-colors'
             title='Check Official FedEx Fuel Surcharge'
           >
             FedEx FSC <ExternalLink className='w-3 h-3 ml-1' />
@@ -130,7 +130,7 @@ export const FinancialSection: React.FC<Props> = ({
               autoComplete='off'
             />
           </div>
-          <p className='mt-1 text-[9px] text-gray-400 dark:text-gray-500'>
+          <p className='mt-1 text-xs text-gray-400 dark:text-gray-500'>
             {t('calc.financial.exchangeHint')}
           </p>
         </div>
@@ -152,7 +152,7 @@ export const FinancialSection: React.FC<Props> = ({
               <span className='text-gray-500 sm:text-sm font-bold'>%</span>
             </div>
           </div>
-          <p className='mt-1 text-[9px] text-gray-400 dark:text-gray-500'>
+          <p className='mt-1 text-xs text-gray-400 dark:text-gray-500'>
             {t('calc.financial.fscHint')}
           </p>
         </div>
@@ -182,14 +182,14 @@ export const FinancialSection: React.FC<Props> = ({
                 the current % is doing right now. The amounts come from the same
                 useMemo the result panel renders, so they move as the admin types —
                 that live movement is the point, not the prose. */}
-            <p className='mt-1.5 text-[9px] leading-relaxed text-gray-400 dark:text-gray-500'>
+            <p className='mt-1.5 text-xs leading-relaxed text-gray-400 dark:text-gray-500'>
               {input.marginPercent === 0
                 ? t('calc.financial.marginZero')
                 : t('calc.financial.marginHint')}
             </p>
             {marginAmount !== undefined && totalQuoteAmount !== undefined && (
               <div
-                className={`mt-1 flex items-start gap-1.5 text-[9px] leading-relaxed ${
+                className={`mt-1 flex items-start gap-1.5 text-xs leading-relaxed ${
                   input.marginPercent === 0
                     ? 'text-amber-600 dark:text-amber-400'
                     : 'text-emerald-600 dark:text-emerald-400'
@@ -207,7 +207,7 @@ export const FinancialSection: React.FC<Props> = ({
                 so this rule is NOT what the field holds — labelling it "적용" would
                 contradict the 0 sitting in the input. */}
             {resolvedMargin && (
-              <div className='mt-1 flex items-start gap-1.5 text-[9px] leading-relaxed text-gray-400 dark:text-gray-500'>
+              <div className='mt-1 flex items-start gap-1.5 text-xs leading-relaxed text-gray-400 dark:text-gray-500'>
                 <Target className='w-3 h-3 flex-shrink-0 mt-0.5' />
                 <span>
                   {`${isKo ? '참고 룰' : 'Reference rule'}: ${

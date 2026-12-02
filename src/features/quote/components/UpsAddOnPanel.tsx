@@ -284,13 +284,13 @@ const UpsEasBanner: React.FC<{
           <button
             type='button'
             onClick={() => onAddOnsChange([...selectedAddOns, code])}
-            className='ml-2 inline-flex items-center gap-0.5 text-[10px] font-bold text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-900/40 px-1.5 py-0.5 rounded hover:bg-orange-200 dark:hover:bg-orange-900/60 transition-colors'
+            className='ml-2 inline-flex items-center gap-0.5 text-xs font-bold text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-900/40 px-1.5 py-0.5 rounded hover:bg-orange-200 dark:hover:bg-orange-900/60 transition-colors'
           >
             + {isEn ? 'Apply' : '적용'}
           </button>
         )}
         {selectedAddOns.includes(code) && (
-          <span className='ml-2 text-[10px] font-bold text-green-600 dark:text-green-400'>
+          <span className='ml-2 text-xs font-bold text-green-600 dark:text-green-400'>
             ✓ {isEn ? 'Applied' : '적용됨'}
           </span>
         )}

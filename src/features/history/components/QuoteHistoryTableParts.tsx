@@ -39,7 +39,7 @@ export function StatusPill({ status }: StatusPillProps) {
 export function SurchargeStaleBadge() {
   const { t } = useLanguage();
   return (
-    <span className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>
+    <span className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>
       <AlertTriangle className='w-2.5 h-2.5' />
       {t('history.badge.recheck')}
     </span>
@@ -59,7 +59,7 @@ export function LowMarginBadge() {
   const { t } = useLanguage();
   return (
     <span
-      className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+      className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
       title={t('history.badge.lowMarginTitle').replace('{pct}', String(LOW_MARGIN_THRESHOLD_PERCENT))}
     >
       <AlertTriangle className='w-2.5 h-2.5' aria-hidden='true' />
@@ -104,13 +104,13 @@ export function ExpiryBadge({ validityDate, status, variant = 'mobile' }: Expiry
   );
   if (variant === 'mobile') {
     return (
-      <span className={`flex items-center gap-0.5 text-[10px] font-medium ${colorClass}`}>
+      <span className={`flex items-center gap-0.5 text-xs font-medium ${colorClass}`}>
         {content}
       </span>
     );
   }
   return (
-    <div className={`flex items-center gap-0.5 mt-0.5 text-[10px] font-medium ${colorClass}`}>
+    <div className={`flex items-center gap-0.5 mt-0.5 text-xs font-medium ${colorClass}`}>
       {content}
     </div>
   );

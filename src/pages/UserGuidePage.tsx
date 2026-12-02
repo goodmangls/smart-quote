@@ -165,7 +165,7 @@ const UserGuidePage: React.FC = () => {
                 </h2>
               </div>
               {isAdminSection && (
-                <span className="ml-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
+                <span className="ml-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
                   {guide.adminBadge}
                 </span>
               )}
@@ -352,7 +352,7 @@ const UserGuidePage: React.FC = () => {
                       </span>
                       <span className="flex-1 truncate">{section.title}</span>
                       {isAdminSection && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
+                        <span className="px-1.5 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
                           {guide.adminBadge}
                         </span>
                       )}
@@ -391,18 +391,18 @@ const UserGuidePage: React.FC = () => {
                         <button
                           onClick={() => scrollToSection(key)}
                           aria-current={activeSection === key ? 'location' : undefined}
-                          className={`w-full flex items-center gap-2 px-4 py-2 text-left text-[13px] transition-colors group ${
+                          className={`w-full flex items-center gap-2 px-4 py-2 text-left text-sm transition-colors group ${
                             activeSection === key
                               ? 'bg-brand-blue-50 dark:bg-brand-blue-900/20 text-brand-blue-600 dark:text-brand-blue-400 font-semibold border-l-2 border-brand-blue-500'
                               : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 border-l-2 border-transparent'
                           }`}
                         >
-                          <span className="text-[10px] font-mono text-gray-400 dark:text-gray-500 w-4">
+                          <span className="text-xs font-mono text-gray-400 dark:text-gray-500 w-4">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span className="flex-1 truncate">{section.title}</span>
                           {isAdminSection && (
-                            <span className="px-1 py-0.5 text-[8px] font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded">
+                            <span className="px-1 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded">
                               A
                             </span>
                           )}

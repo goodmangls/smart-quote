@@ -1,1 +1,1 @@
-♿ Trap and restore focus in modal dialogs, announce history loading overlay, show focus ring on mobile language select
+🔠 Lift on-screen micro text (8-11px) to the 12px label step and 13px to 14px; A4 print sheets keep their own scale

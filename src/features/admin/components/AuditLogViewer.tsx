@@ -180,17 +180,17 @@ export function AuditLogViewer() {
                       <MetadataDisplay metadata={log.metadata} action={log.action} />
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                      <span className="text-xs text-gray-400 dark:text-gray-500">
                         {log.userName || 'System'}
                       </span>
                       {log.ipAddress && (
-                        <span className="text-[11px] text-gray-300 dark:text-gray-600">
+                        <span className="text-xs text-gray-300 dark:text-gray-600">
                           {log.ipAddress}
                         </span>
                       )}
                     </div>
                   </div>
-                  <span className="text-[11px] text-gray-400 dark:text-gray-500 whitespace-nowrap flex-shrink-0">
+                  <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap flex-shrink-0">
                     {formatTime(log.createdAt)}
                   </span>
                 </div>

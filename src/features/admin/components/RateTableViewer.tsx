@@ -153,7 +153,7 @@ export const RateTableViewer: React.FC = () => {
             value={carrier}
             onChange={(e) => handleCarrierChange(e.target.value as Carrier)}
             aria-label='Carrier'
-            className='text-[10px] font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+            className='text-xs font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
           >
             <option value='UPS'>UPS</option>
             <option value='DHL'>DHL</option>
@@ -164,7 +164,7 @@ export const RateTableViewer: React.FC = () => {
               value={product}
               onChange={(e) => handleProductChange(e.target.value as RateProduct)}
               aria-label='Rate product'
-              className='text-[10px] font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+              className='text-xs font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
             >
               {PRODUCT_OPTIONS[carrier].map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -177,7 +177,7 @@ export const RateTableViewer: React.FC = () => {
             value={mode}
             onChange={(e) => setMode(e.target.value as TableMode)}
             aria-label='Table view'
-            className='text-[10px] font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+            className='text-xs font-semibold px-2 py-0.5 rounded border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300'
           >
             <option value='exact'>Exact</option>
             <option value='range'>{`Over ${parcelMaxKg}kg (per-kg)`}</option>
@@ -192,7 +192,7 @@ export const RateTableViewer: React.FC = () => {
               <button
                 key={z}
                 onClick={() => setSelectedZone(z)}
-                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full transition-colors ${
+                className={`text-xs font-semibold px-2 py-0.5 rounded-full transition-colors ${
                   z === activeZone
                     ? 'bg-brand-blue-100 text-brand-blue-700 dark:bg-brand-blue-900/30 dark:text-brand-blue-400'
                     : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
@@ -238,7 +238,7 @@ export const RateTableViewer: React.FC = () => {
                     <td colSpan={3} className='p-0'>
                       <button
                         onClick={() => setMode('range')}
-                        className='w-full text-left px-4 py-2 text-[11px] font-medium text-brand-blue-600 dark:text-brand-blue-400 hover:bg-brand-blue-50 dark:hover:bg-brand-blue-900/20 transition-colors'
+                        className='w-full text-left px-4 py-2 text-xs font-medium text-brand-blue-600 dark:text-brand-blue-400 hover:bg-brand-blue-50 dark:hover:bg-brand-blue-900/20 transition-colors'
                       >
                         Over {parcelMaxKg}kg — per-kg range rates →
                       </button>
@@ -252,15 +252,15 @@ export const RateTableViewer: React.FC = () => {
       ) : (
         <div>
           <div className='px-4 py-2 border-b border-gray-100 dark:border-gray-700 bg-brand-blue-50/50 dark:bg-brand-blue-900/10'>
-            <p className='text-[11px] font-medium text-gray-700 dark:text-gray-300'>
+            <p className='text-xs font-medium text-gray-700 dark:text-gray-300'>
               Per-kg tariff for shipments over {parcelMaxKg}kg — picks up where the {carrier} Parcel
               table ends.
             </p>
-            <p className='text-[10px] text-gray-500 dark:text-gray-400 mt-0.5'>
+            <p className='text-xs text-gray-500 dark:text-gray-400 mt-0.5'>
               Freight = rate (₩/kg) × chargeable weight, rounded up to the next 1kg.
             </p>
             {rangeExample && (
-              <p className='text-[10px] text-gray-500 dark:text-gray-400 tabular-nums mt-0.5'>
+              <p className='text-xs text-gray-500 dark:text-gray-400 tabular-nums mt-0.5'>
                 e.g. {rangeExample.zone} · {rangeExample.weight}kg → {formatNum(rangeExample.rate)}{' '}
                 × {rangeExample.weight} = ₩{formatNum(rangeExample.total)}
               </p>
@@ -310,7 +310,7 @@ export const RateTableViewer: React.FC = () => {
 
       <div className='px-4 py-2 border-t border-gray-100 dark:border-gray-700 flex items-center gap-1.5'>
         <ChevronDown className='w-3 h-3 text-gray-400' />
-        <span className='text-[10px] text-gray-400 dark:text-gray-400'>
+        <span className='text-xs text-gray-400 dark:text-gray-400'>
           {carrier} {mode === 'exact' ? productLabel(carrier, product) : `Over ${parcelMaxKg}kg`} •{' '}
           {mode === 'exact'
             ? `${activeZone}: ${exactWeights.length} weight steps`

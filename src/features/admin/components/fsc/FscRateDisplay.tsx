@@ -91,7 +91,7 @@ export const FscRateDisplay: React.FC<Props> = ({
                     without this the "check 현재 DB" advice points at nothing on screen. */}
                 {saveError && (
                   <span
-                    className='text-[10px] text-gray-500 dark:text-gray-400'
+                    className='text-xs text-gray-500 dark:text-gray-400'
                     data-testid={`fsc-db-value-${carrier}`}
                   >
                     {dbValueLabel(rates?.international)}

@@ -181,7 +181,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
         inputMode='numeric'
       />
       {declaredValue && declaredValue > 0 && insRate && (
-        <span className='text-[10px] text-info-600 dark:text-info-400 font-medium whitespace-nowrap'>
+        <span className='text-xs text-info-600 dark:text-info-400 font-medium whitespace-nowrap'>
           = {calcAddonFee(insRate, 0, declaredValue).toLocaleString()} KRW
         </span>
       )}

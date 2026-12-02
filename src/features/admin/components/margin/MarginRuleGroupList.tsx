@@ -51,7 +51,7 @@ export const MarginRuleGroupList: React.FC<Props> = ({
               <span className={colors.icon}>
                 <PriorityIcon priority={groupRules[0].priority} />
               </span>
-              <span className='text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
+              <span className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 P{groupRules[0].priority} — {group}
               </span>
             </div>
@@ -77,7 +77,7 @@ export const MarginRuleGroupList: React.FC<Props> = ({
                       <p className='text-xs font-semibold text-gray-900 dark:text-white truncate'>
                         {rule.name}
                       </p>
-                      <p className='text-[10px] text-gray-500 dark:text-gray-400 truncate'>
+                      <p className='text-xs text-gray-500 dark:text-gray-400 truncate'>
                         {conditionLabel(rule)}
                       </p>
                     </div>
@@ -88,7 +88,7 @@ export const MarginRuleGroupList: React.FC<Props> = ({
                       <div className='hidden group-hover:flex items-center gap-1'>
                         <button
                           onClick={() => onStartEdit(rule)}
-                          className='text-[10px] font-semibold text-gray-400 hover:text-brand-blue-600 transition-colors'
+                          className='text-xs font-semibold text-gray-400 hover:text-brand-blue-600 transition-colors'
                         >
                           Edit
                         </button>

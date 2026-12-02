@@ -143,7 +143,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
                   </li>
                 ))}
               </ul>
-              <p className='mt-1.5 text-[11px] text-purple-800/80 dark:text-purple-200/80'>
+              <p className='mt-1.5 text-xs text-purple-800/80 dark:text-purple-200/80'>
                 {isEn
                   ? 'FedEx charges only the highest of these per package, never the sum.'
                   : '한 패키지가 여러 기준에 해당하면 FedEx는 가장 높은 요금 하나만 부과합니다 (합산 아님).'}
@@ -188,7 +188,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
             placeholder='0'
             className='w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800 px-2.5 py-1.5 text-sm'
           />
-          <p className='mt-1 text-[11px] text-gray-500 dark:text-gray-400'>
+          <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
             {isEn
               ? 'Free up to 115,000 KRW; 1,420 KRW per 115,000 KRW step above it.'
               : '115,000원까지 무료, 초과분은 115,000원당 1,420원(끝자리 절상).'}
