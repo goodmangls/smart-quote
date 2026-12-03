@@ -73,8 +73,11 @@ export const AccountMenu: React.FC<AccountMenuProps> = ({
     }
   };
 
+  // Return focus to the trigger before the action runs: the item unmounts with
+  // the menu, and a dialog the action opens restores focus to whatever held it
+  // at open time.
   const select = (action: () => void) => {
-    close(false);
+    close(true);
     action();
   };
 

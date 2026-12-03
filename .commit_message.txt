@@ -1,1 +1,1 @@
-📐 Align carrier comparison columns with a subgrid so wrapping badges no longer misalign them
+↩️ Return focus to the account menu trigger before its action runs so closing Account Settings restores focus
