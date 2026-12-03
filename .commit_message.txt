@@ -1,1 +1,1 @@
-🧭 Make the user guide TOC title an h2 so the heading outline no longer skips a level
+✂️ style(guide): drop redundant section numbers and flatten tip/note boxes

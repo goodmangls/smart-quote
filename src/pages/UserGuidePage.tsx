@@ -117,30 +117,26 @@ const UserGuidePage: React.FC = () => {
   };
 
   const renderTipBox = (text: string) => (
-    <div className="flex items-start gap-3 bg-info-50 dark:bg-info-900/20 border border-info-200 dark:border-info-800 rounded-lg p-4 my-4">
-      <Lightbulb className="w-5 h-5 text-info-500 dark:text-info-400 flex-shrink-0 mt-0.5" />
-      <div>
-        <span className="text-xs font-bold text-info-600 dark:text-info-400 uppercase tracking-wider">
-          {guide.tipLabel}
-        </span>
-        <p className="text-sm text-info-800 dark:text-info-200 mt-1">{text}</p>
-      </div>
+    <div className="flex items-start gap-3 my-4">
+      <Lightbulb aria-hidden="true" className="w-5 h-5 text-info-600 dark:text-info-400 flex-shrink-0 mt-0.5" />
+      <p className="text-sm text-gray-700 dark:text-gray-300">
+        <span className="font-semibold text-info-700 dark:text-info-300">{guide.tipLabel}</span>{' '}
+        {text}
+      </p>
     </div>
   );
 
   const renderNoteBox = (text: string) => (
-    <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4 my-4">
-      <Info className="w-5 h-5 text-amber-500 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-      <div>
-        <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
-          {guide.noteLabel}
-        </span>
-        <p className="text-sm text-amber-800 dark:text-amber-200 mt-1">{text}</p>
-      </div>
+    <div className="flex items-start gap-3 my-4">
+      <Info aria-hidden="true" className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+      <p className="text-sm text-gray-700 dark:text-gray-300">
+        <span className="font-semibold text-amber-700 dark:text-amber-300">{guide.noteLabel}</span>{' '}
+        {text}
+      </p>
     </div>
   );
 
-  const renderSection = (key: SectionKey, section: GuideSection, index: number) => {
+  const renderSection = (key: SectionKey, section: GuideSection) => {
     const isAdminSection = (ADMIN_SECTION_KEYS as readonly string[]).includes(key);
 
     return (
@@ -156,14 +152,9 @@ const UserGuidePage: React.FC = () => {
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-blue-100 dark:bg-brand-blue-900/30 text-brand-blue-600 dark:text-brand-blue-400">
                 {SECTION_ICONS[key]}
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-                  {section.title}
-                </h2>
-              </div>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+                {section.title}
+              </h2>
               {isAdminSection && (
                 <span className="ml-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
                   {guide.adminBadge}
@@ -423,7 +414,7 @@ const UserGuidePage: React.FC = () => {
 
           {/* Main Content */}
           <main className="flex-1 min-w-0 space-y-6">
-            {visibleSectionKeys.map((key, index) => {
+            {visibleSectionKeys.map((key) => {
               const section = guide.sections[key];
 
               // Insert admin divider
@@ -437,12 +428,12 @@ const UserGuidePage: React.FC = () => {
                       </span>
                       <div className="flex-1 h-px bg-red-200 dark:bg-red-800" />
                     </div>
-                    {renderSection(key, section, index)}
+                    {renderSection(key, section)}
                   </React.Fragment>
                 );
               }
 
-              return renderSection(key, section, index);
+              return renderSection(key, section);
             })}
           </main>
         </div>
