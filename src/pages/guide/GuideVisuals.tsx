@@ -100,12 +100,12 @@ export const DashboardLayoutDiagram: React.FC<VisualProps> = ({ lang }) => {
       {/* Column labels */}
       <div className="grid grid-cols-3 gap-2 mb-2">
         <div className="col-span-2 text-center">
-          <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
             {t(labels.mainArea, lang)}
           </span>
         </div>
         <div className="text-center">
-          <span className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
             {t(labels.sidebar, lang)}
           </span>
         </div>
@@ -268,10 +268,10 @@ export const MarginPriorityDiagram: React.FC<VisualProps> = ({ lang }) => {
   return (
     <div className="py-2">
       <div className="flex items-center justify-between mb-3 px-1">
-        <span className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400">
+        <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
           {t(highLabel, lang)} {t(priorityLabel, lang)}
         </span>
-        <span className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+        <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
           {t(lowLabel, lang)} {t(priorityLabel, lang)}
         </span>
       </div>
@@ -319,7 +319,7 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
             </div>
             <Ruler className="w-3 h-3 text-gray-400 mt-0.5" />
           </div>
-          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">&times;</span>
+          <span className="text-lg font-bold text-gray-500 dark:text-gray-400">&times;</span>
           {/* W */}
           <div className="flex flex-col items-center">
             <div className="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 flex items-center justify-center">
@@ -327,7 +327,7 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
             </div>
             <Ruler className="w-3 h-3 text-gray-400 mt-0.5" />
           </div>
-          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">&times;</span>
+          <span className="text-lg font-bold text-gray-500 dark:text-gray-400">&times;</span>
           {/* H */}
           <div className="flex flex-col items-center">
             <div className="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-900/30 border border-cyan-300 dark:border-cyan-700 flex items-center justify-center">
@@ -335,12 +335,12 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
             </div>
             <Ruler className="w-3 h-3 text-gray-400 mt-0.5" />
           </div>
-          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">&divide;</span>
+          <span className="text-lg font-bold text-gray-500 dark:text-gray-400">&divide;</span>
           {/* Divisor */}
           <div className="w-14 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 flex items-center justify-center">
             <span className="text-sm font-bold text-gray-700 dark:text-gray-300">5000</span>
           </div>
-          <span className="text-lg font-bold text-gray-400 dark:text-gray-500">=</span>
+          <span className="text-lg font-bold text-gray-500 dark:text-gray-400">=</span>
           {/* Result */}
           <div className="px-3 h-10 rounded-lg bg-brand-blue-100 dark:bg-brand-blue-900/30 border border-brand-blue-300 dark:border-brand-blue-700 flex items-center justify-center">
             <span className="text-xs font-bold text-brand-blue-700 dark:text-brand-blue-300">
@@ -349,7 +349,7 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
           </div>
         </div>
       </div>
-      <p className="text-center text-xs text-gray-400 dark:text-gray-500 mt-2">
+      <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-2">
         UPS & DHL: &divide; 5000
       </p>
     </div>
@@ -417,8 +417,8 @@ export const IncotermsVisual: React.FC<VisualProps> = ({ lang }) => {
         <span className="text-xs text-brand-blue-500 dark:text-brand-blue-400 font-semibold">
           {t(sellerLabel, lang)} &larr;
         </span>
-        <Ship className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500" />
-        <span className="text-xs text-gray-400 dark:text-gray-500 font-semibold">
+        <Ship className="w-3.5 h-3.5 text-gray-400 dark:text-gray-400" />
+        <span className="text-xs text-gray-500 dark:text-gray-400 font-semibold">
           &rarr; {t(buyerLabel, lang)}
         </span>
       </div>
@@ -463,7 +463,7 @@ export const QuoteSaveFlowDiagram: React.FC<VisualProps> = ({ lang }) => {
                 {t(step.label, lang)}
               </span>
               {step.note && (
-                <span className="text-xs text-gray-400 dark:text-gray-500 italic">
+                <span className="text-xs text-gray-500 dark:text-gray-400 italic">
                   ({t(step.note, lang)})
                 </span>
               )}

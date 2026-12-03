@@ -70,7 +70,7 @@ const ToastItem: React.FC<{ toast: Toast; onDismiss: (id: number) => void }> = (
     <span className="text-sm text-gray-800 dark:text-gray-200 flex-1">{t.message}</span>
     <button
       onClick={() => onDismiss(t.id)}
-      className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0"
+      className="text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0"
       aria-label="Dismiss"
     >
       <X className="w-3.5 h-3.5" />

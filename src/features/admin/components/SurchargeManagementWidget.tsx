@@ -124,7 +124,7 @@ export const SurchargeManagementWidget: React.FC = () => {
           <h4 className="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider">
             Surcharge Management
           </h4>
-          <span className="text-xs text-gray-400 font-mono">({activeSurcharges.length} active)</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">({activeSurcharges.length} active)</span>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -158,17 +158,17 @@ export const SurchargeManagementWidget: React.FC = () => {
 
       {/* Surcharge List */}
       {loadError && surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-red-500">
+        <div className="p-6 text-center text-xs text-red-600">
           <AlertCircle className="w-4 h-4 mx-auto mb-1" />
           {loadError}
           <button onClick={fetchData} className="ml-2 underline hover:no-underline">Retry</button>
         </div>
       ) : loading && surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-gray-400">
+        <div className="p-6 text-center text-xs text-gray-500 dark:text-gray-400">
           <Loader2 className="w-4 h-4 animate-spin mx-auto" />
         </div>
       ) : surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-gray-400">
+        <div className="p-6 text-center text-xs text-gray-500 dark:text-gray-400">
           No surcharges configured. Click &ldquo;Add&rdquo; to create one.
         </div>
       ) : (

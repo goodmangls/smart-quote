@@ -150,7 +150,7 @@ export const SaveQuoteButton: React.FC<Props> = ({ input, result, onSaved }) => 
               setShowNotes(false);
               setNotes('');
             }}
-            className='text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
+            className='text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
           >
             Cancel
           </button>
@@ -196,7 +196,7 @@ export const SaveQuoteButton: React.FC<Props> = ({ input, result, onSaved }) => 
       title={!isValid ? 'Enter cargo and destination first' : 'Save this quote'}
       className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
         !isValid
-          ? 'text-gray-400 dark:text-gray-400 border border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-50'
+          ? 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-50'
           : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600'
       }`}
     >

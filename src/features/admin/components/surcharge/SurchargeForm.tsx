@@ -31,7 +31,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('code')}
           >
             Code *
@@ -47,7 +47,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('carrier')}
           >
             Carrier
@@ -67,7 +67,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('name')}
           >
             Name (EN) *
@@ -83,7 +83,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('nameKo')}
           >
             Name (KO)
@@ -101,7 +101,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-3 gap-2">
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('chargeType')}
           >
             Type
@@ -118,7 +118,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('amount')}
           >
             Amount *
@@ -134,7 +134,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('zone')}
           >
             Zone
@@ -152,7 +152,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('countryCodes')}
           >
             Country Codes
@@ -168,7 +168,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('sourceUrl')}
           >
             Source URL
@@ -186,7 +186,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-3 gap-2">
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('effectiveFrom')}
           >
             Effective From
@@ -201,7 +201,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-xs font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('effectiveTo')}
           >
             Effective To

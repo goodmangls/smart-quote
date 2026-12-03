@@ -31,7 +31,7 @@ export const MarginRuleForm: React.FC<Props> = ({
       />
       <div className='grid grid-cols-2 gap-2'>
         <div>
-          <label htmlFor={'margin-rule-form-1'} className='text-xs text-gray-500'>Type</label>
+          <label htmlFor={'margin-rule-form-1'} className='text-xs text-gray-500 dark:text-gray-400'>Type</label>
           <select id={'margin-rule-form-1'}
             value={form.ruleType || 'weight_based'}
             onChange={(e) =>
@@ -44,7 +44,7 @@ export const MarginRuleForm: React.FC<Props> = ({
           </select>
         </div>
         <div>
-          <label htmlFor={'margin-rule-form-2'} className='text-xs text-gray-500'>Priority</label>
+          <label htmlFor={'margin-rule-form-2'} className='text-xs text-gray-500 dark:text-gray-400'>Priority</label>
           <input id={'margin-rule-form-2'}
             type='number'
             min={0}
@@ -57,7 +57,7 @@ export const MarginRuleForm: React.FC<Props> = ({
       </div>
       <div className='grid grid-cols-2 gap-2'>
         <div>
-          <label htmlFor={'margin-rule-form-3'} className='text-xs text-gray-500'>Match Email</label>
+          <label htmlFor={'margin-rule-form-3'} className='text-xs text-gray-500 dark:text-gray-400'>Match Email</label>
           <input id={'margin-rule-form-3'}
             type='text'
             placeholder='(optional)'
@@ -67,7 +67,7 @@ export const MarginRuleForm: React.FC<Props> = ({
           />
         </div>
         <div>
-          <label htmlFor={'margin-rule-form-4'} className='text-xs text-gray-500'>Match Nationality</label>
+          <label htmlFor={'margin-rule-form-4'} className='text-xs text-gray-500 dark:text-gray-400'>Match Nationality</label>
           <select id={'margin-rule-form-4'}
             value={form.matchNationality || ''}
             onChange={(e) => onChange({ ...form, matchNationality: e.target.value || null })}
@@ -84,7 +84,7 @@ export const MarginRuleForm: React.FC<Props> = ({
       </div>
       <div className='grid grid-cols-3 gap-2'>
         <div>
-          <label htmlFor={'margin-rule-form-5'} className='text-xs text-gray-500'>Weight Min (kg)</label>
+          <label htmlFor={'margin-rule-form-5'} className='text-xs text-gray-500 dark:text-gray-400'>Weight Min (kg)</label>
           <input id={'margin-rule-form-5'}
             type='number'
             step='0.5'
@@ -97,7 +97,7 @@ export const MarginRuleForm: React.FC<Props> = ({
           />
         </div>
         <div>
-          <label htmlFor={'margin-rule-form-6'} className='text-xs text-gray-500'>Weight Max (kg)</label>
+          <label htmlFor={'margin-rule-form-6'} className='text-xs text-gray-500 dark:text-gray-400'>Weight Max (kg)</label>
           <input id={'margin-rule-form-6'}
             type='number'
             step='0.5'
@@ -110,7 +110,7 @@ export const MarginRuleForm: React.FC<Props> = ({
           />
         </div>
         <div>
-          <label htmlFor={'margin-rule-form-7'} className='text-xs text-gray-500'>Margin %</label>
+          <label htmlFor={'margin-rule-form-7'} className='text-xs text-gray-500 dark:text-gray-400'>Margin %</label>
           <input id={'margin-rule-form-7'}
             type='number'
             step='0.5'
@@ -125,7 +125,7 @@ export const MarginRuleForm: React.FC<Props> = ({
       <div className='flex justify-end gap-2 pt-1'>
         <button
           onClick={onCancel}
-          className='flex items-center gap-1 text-xs font-semibold text-gray-400 hover:text-gray-600'
+          className='flex items-center gap-1 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-600'
         >
           <X className='w-3 h-3' /> Cancel
         </button>

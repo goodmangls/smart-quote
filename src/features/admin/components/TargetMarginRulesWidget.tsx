@@ -37,7 +37,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
           <h4 className='text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider'>
             Target Margin Rules
           </h4>
-          <span className='text-xs text-gray-400'>({activeRules.length})</span>
+          <span className='text-xs text-gray-500 dark:text-gray-400'>({activeRules.length})</span>
         </div>
         <div className='flex items-center gap-2'>
           <button
@@ -102,7 +102,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
       )}
 
       <div className='px-4 py-2 border-t border-gray-100 dark:border-gray-700'>
-        <span className='text-xs text-gray-400 dark:text-gray-500'>
+        <span className='text-xs text-gray-500 dark:text-gray-400'>
           Priority: higher wins · Visibility: hidden for member role
         </span>
       </div>

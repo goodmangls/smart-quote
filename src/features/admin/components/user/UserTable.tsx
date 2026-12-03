@@ -117,7 +117,7 @@ export const UserTable: React.FC<Props> = ({
         ))}
         {users.length === 0 && (
           <tr>
-            <td colSpan={8} className='px-6 py-8 text-center text-gray-500'>
+            <td colSpan={8} className='px-6 py-8 text-center text-gray-500 dark:text-gray-400'>
               No registered users found.
             </td>
           </tr>

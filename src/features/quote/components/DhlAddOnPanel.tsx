@@ -135,7 +135,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
   const notices = hasAutoNotices ? (
     <>
       {autoDetected.osp > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Oversize Piece (OSP)</b> {isEn ? 'auto-detected' : '자동 감지'}: {autoDetected.osp}
@@ -148,7 +148,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
         </div>
       )}
       {autoDetected.owt > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Over Weight (&gt;70kg)</b> {isEn ? 'auto-detected' : '자동 감지'}: {autoDetected.owt}

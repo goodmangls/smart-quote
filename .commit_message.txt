@@ -1,1 +1,1 @@
-↩️ Return focus to the account menu trigger before its action runs so closing Account Settings restores focus
+🌗 Lift secondary text, placeholders and dark-mode labels to WCAG AA contrast (117 rendered failures to 0)

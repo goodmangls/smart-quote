@@ -136,7 +136,7 @@ export const ExchangeRateWidget: React.FC = () => {
 
             {/* Exchange Rates */}
             <div>
-              <div className='flex items-center justify-between mb-3 text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider'>
+              <div className='flex items-center justify-between mb-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 <span>{t('widget.exchange.currency')}</span>
                 <div className='flex items-center gap-6'>
                   <span className='w-20 text-right'>{t('widget.exchange.rate')}</span>
@@ -158,7 +158,7 @@ export const ExchangeRateWidget: React.FC = () => {
                         <span className='text-sm font-bold text-gray-800 dark:text-gray-100'>
                           {rate.currency}
                         </span>
-                        <span className='text-xs text-gray-400 dark:text-gray-400 ml-1.5 hidden sm:inline'>
+                        <span className='text-xs text-gray-500 dark:text-gray-400 ml-1.5 hidden sm:inline'>
                           / KRW
                         </span>
                       </div>
@@ -194,11 +194,11 @@ export const ExchangeRateWidget: React.FC = () => {
               <div className='flex items-center justify-between mb-3'>
                 <div className='flex items-center gap-1.5'>
                   <Fuel className='w-3.5 h-3.5 text-brand-blue-500' />
-                  <span className='text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider'>
+                  <span className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                     {t('widget.fsc.title')}
                   </span>
                 </div>
-                <div className='flex items-center gap-4 text-xs font-semibold text-gray-400 uppercase tracking-wider'>
+                <div className='flex items-center gap-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                   <span className='w-12 text-center'>{t('widget.fsc.intl')}</span>
                   <span className='w-12 text-center'>{t('widget.fsc.dom')}</span>
                 </div>
@@ -250,7 +250,7 @@ export const ExchangeRateWidget: React.FC = () => {
         {/* Footer */}
         {!loading && (exchangeData.length > 0 || fscData) && (
           <div className='mt-auto pt-3 border-t border-gray-100 dark:border-gray-700'>
-            <div className='flex justify-between items-center text-xs text-gray-400 dark:text-gray-400'>
+            <div className='flex justify-between items-center text-xs text-gray-500 dark:text-gray-400'>
               <span>* {t('widget.exchange.desc')}</span>
               <span className='flex items-center gap-1'>
                 {(ratesLoading || fscLoading) && <RefreshCw className='w-2.5 h-2.5 animate-spin' />}

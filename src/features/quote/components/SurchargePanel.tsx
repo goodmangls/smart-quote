@@ -47,7 +47,7 @@ export const SurchargePanel: React.FC<Props> = ({
   const { t, language } = useLanguage();
   const isKo = language === 'ko';
 
-  const inputClass = `w-full border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 border bg-white dark:bg-gray-700 dark:text-white transition-colors placeholder-gray-400 ${isMobileView ? 'text-base py-3.5 px-4' : 'text-sm py-2 px-3'}`;
+  const inputClass = `w-full border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:border-brand-blue-500 focus:ring-brand-blue-500 border bg-white dark:bg-gray-700 dark:text-white transition-colors placeholder-gray-500 dark:placeholder-gray-300 ${isMobileView ? 'text-base py-3.5 px-4' : 'text-sm py-2 px-3'}`;
   const labelClass = `block font-medium text-gray-700 dark:text-gray-300 mb-1 ml-0.5 ${isMobileView ? 'text-base' : 'text-sm'}`;
 
   const carrierLink = CARRIER_SURCHARGE_URLS[carrier];
@@ -87,7 +87,7 @@ export const SurchargePanel: React.FC<Props> = ({
                           href={s.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-gray-400 hover:text-brand-blue-500 transition-colors flex-shrink-0"
+                          className="text-gray-500 dark:text-gray-400 hover:text-brand-blue-500 transition-colors flex-shrink-0"
                           title={t('calc.service.surcharge.verifyLink')}
                         >
                           <ExternalLink className="w-3 h-3" />
@@ -124,7 +124,7 @@ export const SurchargePanel: React.FC<Props> = ({
             </tbody>
           </table>
         ) : (
-          <div className="px-3 py-3 text-xs text-gray-400 dark:text-gray-500 text-center">
+          <div className="px-3 py-3 text-xs text-gray-500 dark:text-gray-400 text-center">
             {loading
               ? t('calc.service.surcharge.loading')
               : error
@@ -151,7 +151,7 @@ export const SurchargePanel: React.FC<Props> = ({
           inputMode="numeric"
           autoComplete="off"
         />
-        <p className="mt-0.5 text-xs text-gray-400">
+        <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
           {t('calc.service.surcharge.manualHint')}
         </p>
       </div>
@@ -184,14 +184,14 @@ export const SurchargePanel: React.FC<Props> = ({
         {error && (
           <button
             onClick={onRetry}
-            className="inline-flex items-center gap-1 text-xs font-medium text-red-500 hover:text-red-600 transition-colors"
+            className="inline-flex items-center gap-1 text-xs font-medium text-red-600 dark:text-red-400 hover:text-red-600 transition-colors"
           >
             <RefreshCw className="w-3 h-3" />
             {t('calc.service.surcharge.retry')}
           </button>
         )}
         {lastUpdated && !error && (
-          <span className="text-xs text-gray-400">
+          <span className="text-xs text-gray-500 dark:text-gray-400">
             {t('calc.service.surcharge.updated')}: {lastUpdated.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}
           </span>
         )}

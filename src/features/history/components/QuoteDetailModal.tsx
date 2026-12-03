@@ -179,7 +179,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap transition-all ${
                       s === currentStatus
                         ? `${STATUS_COLORS[s]} ring-1 ring-current`
-                        : 'text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 bg-gray-50 dark:bg-gray-700/30 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 bg-gray-50 dark:bg-gray-700/30 hover:bg-gray-100 dark:hover:bg-gray-700'
                     } ${isUpdating ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                     {statusLabel(s)}
@@ -233,7 +233,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
               ref={closeRef}
               onClick={onClose}
               aria-label={t('history.detail.close')}
-              className='p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+              className='p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
             >
               <X className='w-5 h-5' />
             </button>
@@ -370,7 +370,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
                 {quote.warnings.map((w, i) => (
                   <li
                     key={i}
-                    className='text-sm text-amber-600 dark:text-amber-400 flex items-start gap-2'
+                    className='text-sm text-amber-700 dark:text-amber-400 flex items-start gap-2'
                   >
                     <span className='shrink-0 mt-0.5'>⚠</span>
                     <span>{w}</span>

@@ -132,7 +132,7 @@ export const CustomerManagement: React.FC = () => {
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
               {editingId ? 'Edit Customer' : 'New Customer'}
             </span>
-            <button type="button" onClick={resetForm} className="text-gray-400 hover:text-gray-600">
+            <button type="button" onClick={resetForm} className="text-gray-500 dark:text-gray-400 hover:text-gray-600">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -202,11 +202,11 @@ export const CustomerManagement: React.FC = () => {
       {/* List */}
       <div className="divide-y divide-gray-100 dark:divide-gray-700 max-h-[400px] overflow-y-auto">
         {loading ? (
-          <div className="p-8 text-center text-xs text-gray-400">
+          <div className="p-8 text-center text-xs text-gray-500 dark:text-gray-400">
             <Loader2 className="w-4 h-4 animate-spin mx-auto mb-2" /> Loading...
           </div>
         ) : customers.length === 0 ? (
-          <div className="p-8 text-center text-xs text-gray-400">
+          <div className="p-8 text-center text-xs text-gray-500 dark:text-gray-400">
             No customers found
           </div>
         ) : (
@@ -216,20 +216,20 @@ export const CustomerManagement: React.FC = () => {
                 <p className="text-xs font-semibold text-gray-900 dark:text-white truncate">{c.companyName}</p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                   {[c.contactName, c.email].filter(Boolean).join(' · ') || 'No contact info'}
-                  {c.quoteCount > 0 && <span className="ml-1.5 text-brand-blue-500">({c.quoteCount} quotes)</span>}
+                  {c.quoteCount > 0 && <span className="ml-1.5 text-brand-blue-600 dark:text-brand-blue-400">({c.quoteCount} quotes)</span>}
                 </p>
               </div>
               <div className="flex items-center gap-1 ml-2">
                 <button
                   onClick={() => handleEdit(c)}
-                  className="p-1 text-gray-400 hover:text-brand-blue-600 transition-colors"
+                  className="p-1 text-gray-500 dark:text-gray-400 hover:text-brand-blue-600 transition-colors"
                   aria-label={`Edit ${c.companyName}`}
                 >
                   <Pencil className="w-3 h-3" />
                 </button>
                 <button
                   onClick={() => setDeleteTarget({ id: c.id, name: c.companyName })}
-                  className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                  className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors"
                   aria-label={`Delete ${c.companyName}`}
                 >
                   <Trash2 className="w-3 h-3" />

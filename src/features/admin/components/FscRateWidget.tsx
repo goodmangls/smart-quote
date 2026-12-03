@@ -79,7 +79,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
               <button
                 onClick={handleCancel}
                 disabled={saving}
-                className='text-xs font-semibold text-gray-400 hover:text-red-500 dark:text-gray-500 transition-colors'
+                className='text-xs font-semibold text-gray-500 hover:text-red-500 dark:text-gray-400 transition-colors'
                 title='취소'
                 aria-label='FSC 요율 편집 취소'
               >
@@ -153,7 +153,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
 
       {data && (
         <div className='px-4 py-2 border-t border-gray-100 dark:border-gray-700'>
-          <span className='text-xs text-gray-400 dark:text-gray-400'>
+          <span className='text-xs text-gray-500 dark:text-gray-400'>
             Source: DB / rates.ts fallback
           </span>
         </div>

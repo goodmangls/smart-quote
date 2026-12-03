@@ -132,7 +132,7 @@ const UserGuidePage: React.FC = () => {
     <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4 my-4">
       <Info className="w-5 h-5 text-amber-500 dark:text-amber-400 flex-shrink-0 mt-0.5" />
       <div>
-        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+        <span className="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase tracking-wider">
           {guide.noteLabel}
         </span>
         <p className="text-sm text-amber-800 dark:text-amber-200 mt-1">{text}</p>
@@ -157,7 +157,7 @@ const UserGuidePage: React.FC = () => {
                 {SECTION_ICONS[key]}
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-gray-400 dark:text-gray-500">
+                <span className="text-xs font-mono text-gray-500 dark:text-gray-400">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h2 className="text-lg font-bold text-gray-900 dark:text-white">
@@ -179,7 +179,7 @@ const UserGuidePage: React.FC = () => {
               .map((item, itemIndex) => (
               <div key={itemIndex} className="px-6 py-5">
                 <div className="flex items-start gap-3">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-500 dark:text-gray-400 flex-shrink-0 mt-0.5">
+                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-600 dark:text-gray-400 flex-shrink-0 mt-0.5">
                     {itemIndex + 1}
                   </span>
                   <div className="flex-1 min-w-0">
@@ -324,9 +324,9 @@ const UserGuidePage: React.FC = () => {
               {guide.tocTitle}
             </span>
             {isTocOpen ? (
-              <X className="w-4 h-4 text-gray-500" />
+              <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             ) : (
-              <Menu className="w-4 h-4 text-gray-500" />
+              <Menu className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             )}
           </button>
 
@@ -347,7 +347,7 @@ const UserGuidePage: React.FC = () => {
                           : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'
                       }`}
                     >
-                      <span className="text-xs font-mono text-gray-400 dark:text-gray-500 w-5">
+                      <span className="text-xs font-mono text-gray-600 dark:text-gray-400 w-5">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="flex-1 truncate">{section.title}</span>
@@ -397,12 +397,12 @@ const UserGuidePage: React.FC = () => {
                               : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 border-l-2 border-transparent'
                           }`}
                         >
-                          <span className="text-xs font-mono text-gray-400 dark:text-gray-500 w-4">
+                          <span className="text-xs font-mono text-gray-600 dark:text-gray-400 w-4">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span className="flex-1 truncate">{section.title}</span>
                           {isAdminSection && (
-                            <span className="px-1 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded">
+                            <span className="px-1 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
                               A
                             </span>
                           )}
@@ -431,7 +431,7 @@ const UserGuidePage: React.FC = () => {
                   <React.Fragment key={key}>
                     <div className="flex items-center gap-4 pt-4">
                       <div className="flex-1 h-px bg-red-200 dark:bg-red-800" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400 px-3 py-1 bg-red-50 dark:bg-red-900/20 rounded-full">
+                      <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 px-3 py-1 bg-red-50 dark:bg-red-900/20 rounded-full">
                         {guide.adminBadge}
                       </span>
                       <div className="flex-1 h-px bg-red-200 dark:bg-red-800" />

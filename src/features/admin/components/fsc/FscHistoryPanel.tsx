@@ -94,7 +94,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
           })}
         </div>
 
-        <div className='text-xs text-gray-400 dark:text-gray-500 space-y-0.5'>
+        <div className='text-xs text-gray-500 dark:text-gray-400 space-y-0.5'>
           <p>UPS / DHL / FedEx: 매주 월요일 갱신 (Weekly, every Monday)</p>
         </div>
 
@@ -105,7 +105,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
             </p>
             <div className='flex flex-wrap items-end gap-2'>
               <div>
-                <label htmlFor={'fsc-history-1'} className='block text-xs text-gray-400 mb-0.5'>Carrier</label>
+                <label htmlFor={'fsc-history-1'} className='block text-xs text-gray-500 dark:text-gray-400 mb-0.5'>Carrier</label>
                 <select id={'fsc-history-1'}
                   value={addCarrier}
                   onChange={(e) => onAddCarrierChange(e.target.value as HistoryCarrier)}
@@ -117,7 +117,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
                 </select>
               </div>
               <div>
-                <label htmlFor={'fsc-history-2'} className='block text-xs text-gray-400 mb-0.5'>Date (YYYY-MM-DD)</label>
+                <label htmlFor={'fsc-history-2'} className='block text-xs text-gray-500 dark:text-gray-400 mb-0.5'>Date (YYYY-MM-DD)</label>
                 <input id={'fsc-history-2'}
                   type='date'
                   value={addDate}
@@ -126,7 +126,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
                 />
               </div>
               <div>
-                <label htmlFor={'fsc-history-3'} className='block text-xs text-gray-400 mb-0.5'>Rate (%)</label>
+                <label htmlFor={'fsc-history-3'} className='block text-xs text-gray-500 dark:text-gray-400 mb-0.5'>Rate (%)</label>
                 <input id={'fsc-history-3'}
                   type='number'
                   step='0.25'
@@ -167,7 +167,7 @@ export const FscHistoryPanel: React.FC<Props> = ({
                   {!readOnly && (
                     <button
                       onClick={() => onRemoveEntry(carrier, entry.date)}
-                      className='text-gray-300 hover:text-red-500 dark:text-gray-600 dark:hover:text-red-400 transition-colors'
+                      className='text-gray-300 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition-colors'
                       title='Delete entry'
                     >
                       <Trash2 className='w-3 h-3' />

@@ -231,7 +231,7 @@ export const MobileLayout: React.FC<Props> = ({
                       <p className='text-lg font-bold text-brand-blue-700 dark:text-brand-blue-400'>
                         {formatKRW(result.totalQuoteAmount)}
                       </p>
-                      <span className='text-xs text-gray-400'>
+                      <span className='text-xs text-gray-500 dark:text-gray-400'>
                         ({formatUSDInt(result.totalQuoteAmountUSD)})
                       </span>
                     </>

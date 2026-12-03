@@ -195,7 +195,7 @@ export const RateTableViewer: React.FC = () => {
                 className={`text-xs font-semibold px-2 py-0.5 rounded-full transition-colors ${
                   z === activeZone
                     ? 'bg-brand-blue-100 text-brand-blue-700 dark:bg-brand-blue-900/30 dark:text-brand-blue-400'
-                    : 'text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
                 }`}
               >
                 {z}
@@ -310,7 +310,7 @@ export const RateTableViewer: React.FC = () => {
 
       <div className='px-4 py-2 border-t border-gray-100 dark:border-gray-700 flex items-center gap-1.5'>
         <ChevronDown className='w-3 h-3 text-gray-400' />
-        <span className='text-xs text-gray-400 dark:text-gray-400'>
+        <span className='text-xs text-gray-500 dark:text-gray-400'>
           {carrier} {mode === 'exact' ? productLabel(carrier, product) : `Over ${parcelMaxKg}kg`} •{' '}
           {mode === 'exact'
             ? `${activeZone}: ${exactWeights.length} weight steps`

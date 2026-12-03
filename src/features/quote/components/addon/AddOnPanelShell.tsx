@@ -94,9 +94,9 @@ export const AddOnPanelShell: React.FC<AddOnPanelShellProps> = ({
                     </span>
                   </div>
                   <div className='flex items-center gap-1 mt-0.5'>
-                    <span className='text-xs text-gray-400'>/{formatUnit(addon.unit)}</span>
+                    <span className='text-xs text-gray-500 dark:text-gray-400'>/{formatUnit(addon.unit)}</span>
                     {addon.fscApplicable && (
-                      <span className='text-xs text-orange-500 dark:text-orange-400 font-medium'>
+                      <span className='text-xs text-orange-700 dark:text-orange-400 font-medium'>
                         +FSC
                       </span>
                     )}

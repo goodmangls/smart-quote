@@ -198,7 +198,7 @@ export const UpsAddOnPanel: React.FC<Props> = ({
       )}
 
       {ahsCount > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Additional Handling (AHS)</b> {isEn ? 'auto-detected' : '자동 감지'}: {ahsCount}

@@ -195,7 +195,7 @@ const NoZoneColumn: React.FC<{ carrier: string }> = ({ carrier }) => {
     <div className={`p-4 ${COLUMN_ROWS}`}>
       <div className='hidden sm:block min-h-[20px] mb-2' />
       <div className='flex items-center justify-between mb-3'>
-        <span className='text-sm font-bold text-gray-400 dark:text-gray-500'>{carrier}</span>
+        <span className='text-sm font-bold text-gray-500 dark:text-gray-400'>{carrier}</span>
       </div>
       <div className='rounded-lg border border-dashed border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-900/10 px-3 py-4 text-center'>
         <p className='text-xs font-semibold text-amber-700 dark:text-amber-300'>
@@ -300,7 +300,7 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
         ) : !hideSwitch ? (
           <button
             onClick={onSelect}
-            className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
+            className='text-xs font-semibold text-gray-600 hover:text-brand-blue-600 dark:text-gray-300 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
           >
             Switch
           </button>

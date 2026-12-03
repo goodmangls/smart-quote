@@ -42,14 +42,14 @@ export const FscRateDisplay: React.FC<Props> = ({
 
   if (loading && !data) {
     return (
-      <div className='p-6 text-center text-xs text-gray-400'>
+      <div className='p-6 text-center text-xs text-gray-500 dark:text-gray-400'>
         <Loader2 className='w-4 h-4 animate-spin mx-auto' />
       </div>
     );
   }
 
   if (!data) {
-    return <div className='p-6 text-center text-xs text-gray-400'>Failed to load rates</div>;
+    return <div className='p-6 text-center text-xs text-gray-500 dark:text-gray-400'>Failed to load rates</div>;
   }
 
   return (
@@ -66,7 +66,7 @@ export const FscRateDisplay: React.FC<Props> = ({
                 href={link}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='text-gray-400 hover:text-brand-blue-500 transition-colors'
+                className='text-gray-500 dark:text-gray-400 hover:text-brand-blue-500 transition-colors'
                 title={`${carrier} 공식 연료 할증료 페이지 열기`}
               >
                 <ExternalLink className='w-3.5 h-3.5' />

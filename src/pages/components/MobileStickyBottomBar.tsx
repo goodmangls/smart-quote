@@ -23,7 +23,7 @@ export const MobileStickyBottomBar: React.FC<Props> = ({ result, isKorean, onVie
                 <p className="text-xl font-bold text-brand-blue-700 dark:text-brand-blue-400">
                   {formatKRW(result.totalQuoteAmount)}
                 </p>
-                <span className="text-xs text-gray-400 dark:text-gray-400">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
                   ({formatUSDInt(result.totalQuoteAmountUSD)})
                 </span>
               </>
@@ -32,7 +32,7 @@ export const MobileStickyBottomBar: React.FC<Props> = ({ result, isKorean, onVie
                 <p className="text-xl font-bold text-brand-blue-700 dark:text-brand-blue-400">
                   {formatUSDInt(result.totalQuoteAmountUSD)}
                 </p>
-                <span className="text-xs text-gray-400 dark:text-gray-400">
+                <span className="text-xs text-gray-500 dark:text-gray-400">
                   (≈ {formatKRW(result.totalQuoteAmount)})
                 </span>
               </>

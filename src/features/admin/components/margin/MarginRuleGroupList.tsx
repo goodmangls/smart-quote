@@ -35,7 +35,7 @@ export const MarginRuleGroupList: React.FC<Props> = ({
 }) => {
   if (loading && activeCount === 0) {
     return (
-      <div className='p-6 text-center text-xs text-gray-400'>
+      <div className='p-6 text-center text-xs text-gray-500 dark:text-gray-400'>
         <Loader2 className='w-4 h-4 animate-spin mx-auto' />
       </div>
     );
@@ -88,14 +88,14 @@ export const MarginRuleGroupList: React.FC<Props> = ({
                       <div className='hidden group-hover:flex items-center gap-1'>
                         <button
                           onClick={() => onStartEdit(rule)}
-                          className='text-xs font-semibold text-gray-400 hover:text-brand-blue-600 transition-colors'
+                          className='text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-brand-blue-600 transition-colors'
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => onRequestDelete(rule.id)}
                           disabled={deletingId === rule.id}
-                          className='text-gray-400 hover:text-red-500 transition-colors'
+                          className='text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors'
                         >
                           {deletingId === rule.id ? (
                             <Loader2 className='w-3 h-3 animate-spin' />

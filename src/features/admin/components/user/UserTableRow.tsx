@@ -100,7 +100,7 @@ export const UserTableRow: React.FC<Props> = ({
                 className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${
                   selected
                     ? `${style.bg} ${style.text} ${style.border}`
-                    : 'bg-gray-100 text-gray-400 border-gray-200 dark:bg-gray-700 dark:text-gray-500 dark:border-gray-600'
+                    : 'bg-gray-100 text-gray-500 border-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:border-gray-600'
                 }`}
               >
                 {net}
@@ -123,7 +123,7 @@ export const UserTableRow: React.FC<Props> = ({
               );
             })
           ) : (
-            <span className='text-gray-400'>-</span>
+            <span className='text-gray-500 dark:text-gray-400'>-</span>
           )}
         </div>
       )}
@@ -198,7 +198,7 @@ export const UserTableRow: React.FC<Props> = ({
               className={`p-1.5 rounded-lg transition-colors ${
                 deleteConfirmId === user.id
                   ? 'text-white bg-red-500 hover:bg-red-600'
-                  : 'text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-gray-700'
+                  : 'text-gray-500 dark:text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-gray-700'
               }`}
               aria-label={deleteConfirmId === user.id ? 'Click again to confirm' : 'Delete user'}
             >

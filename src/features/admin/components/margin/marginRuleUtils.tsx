@@ -28,7 +28,7 @@ export function priorityColor(p: number) {
   if (p >= 100) {
     return {
       bg: 'bg-amber-50 dark:bg-amber-900/20',
-      text: 'text-amber-600 dark:text-amber-400',
+      text: 'text-amber-700 dark:text-amber-400',
       icon: 'text-amber-500',
     };
   }
@@ -48,7 +48,7 @@ export function priorityColor(p: number) {
   }
   return {
     bg: 'bg-emerald-50 dark:bg-emerald-900/20',
-    text: 'text-emerald-600 dark:text-emerald-400',
+    text: 'text-emerald-700 dark:text-emerald-400',
     icon: 'text-emerald-500',
   };
 }

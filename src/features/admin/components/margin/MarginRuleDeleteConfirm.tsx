@@ -13,7 +13,7 @@ export const MarginRuleDeleteConfirm: React.FC<Props> = ({ onCancel, onConfirm }
     <div className='flex justify-end gap-2'>
       <button
         onClick={onCancel}
-        className='text-xs font-semibold text-gray-500 hover:text-gray-700 px-2 py-1'
+        className='text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-700 px-2 py-1'
       >
         Cancel
       </button>
