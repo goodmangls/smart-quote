@@ -1,1 +1,1 @@
-✂️ style(guide): drop redundant section numbers and flatten tip/note boxes
+📏 style(guide): cap body text measure and wrap paragraphs evenly

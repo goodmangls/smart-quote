@@ -119,7 +119,7 @@ const UserGuidePage: React.FC = () => {
   const renderTipBox = (text: string) => (
     <div className="flex items-start gap-3 my-4">
       <Lightbulb aria-hidden="true" className="w-5 h-5 text-info-600 dark:text-info-400 flex-shrink-0 mt-0.5" />
-      <p className="text-sm text-gray-700 dark:text-gray-300">
+      <p className="max-w-[56ch] text-pretty text-sm text-gray-700 dark:text-gray-300">
         <span className="font-semibold text-info-700 dark:text-info-300">{guide.tipLabel}</span>{' '}
         {text}
       </p>
@@ -129,7 +129,7 @@ const UserGuidePage: React.FC = () => {
   const renderNoteBox = (text: string) => (
     <div className="flex items-start gap-3 my-4">
       <Info aria-hidden="true" className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-      <p className="text-sm text-gray-700 dark:text-gray-300">
+      <p className="max-w-[56ch] text-pretty text-sm text-gray-700 dark:text-gray-300">
         <span className="font-semibold text-amber-700 dark:text-amber-300">{guide.noteLabel}</span>{' '}
         {text}
       </p>
@@ -177,7 +177,7 @@ const UserGuidePage: React.FC = () => {
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1.5">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="max-w-[56ch] text-pretty text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
