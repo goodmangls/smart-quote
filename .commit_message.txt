@@ -1,1 +1,1 @@
-📏 style(guide): cap body text measure and wrap paragraphs evenly
+🌐 fix(guide): tag the page language and keep Korean words whole when wrapping

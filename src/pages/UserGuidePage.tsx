@@ -38,6 +38,11 @@ import {
   QuoteSaveFlowDiagram,
 } from './guide/GuideVisuals';
 
+// BCP 47 tags for the app's language codes. The page root carries the tag so
+// screen readers pick the right voice and :lang(ko) can keep Korean words
+// whole when lines wrap (word-break: keep-all would overflow cn/ja text).
+const LANG_TAGS = { en: 'en', ko: 'ko', cn: 'zh-CN', ja: 'ja' } as const;
+
 const MEMBER_SECTION_KEYS = [
   'gettingStarted',
   'dashboard',
@@ -119,7 +124,7 @@ const UserGuidePage: React.FC = () => {
   const renderTipBox = (text: string) => (
     <div className="flex items-start gap-3 my-4">
       <Lightbulb aria-hidden="true" className="w-5 h-5 text-info-600 dark:text-info-400 flex-shrink-0 mt-0.5" />
-      <p className="max-w-[56ch] text-pretty text-sm text-gray-700 dark:text-gray-300">
+      <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-700 dark:text-gray-300">
         <span className="font-semibold text-info-700 dark:text-info-300">{guide.tipLabel}</span>{' '}
         {text}
       </p>
@@ -129,7 +134,7 @@ const UserGuidePage: React.FC = () => {
   const renderNoteBox = (text: string) => (
     <div className="flex items-start gap-3 my-4">
       <Info aria-hidden="true" className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-      <p className="max-w-[56ch] text-pretty text-sm text-gray-700 dark:text-gray-300">
+      <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-700 dark:text-gray-300">
         <span className="font-semibold text-amber-700 dark:text-amber-300">{guide.noteLabel}</span>{' '}
         {text}
       </p>
@@ -177,7 +182,7 @@ const UserGuidePage: React.FC = () => {
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1.5">
                       {item.title}
                     </h3>
-                    <p className="max-w-[56ch] text-pretty text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -280,7 +285,7 @@ const UserGuidePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+    <div lang={LANG_TAGS[language]} className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
       <Header />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
