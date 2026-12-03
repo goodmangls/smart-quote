@@ -1,1 +1,1 @@
-🌗 Lift secondary text, placeholders and dark-mode labels to WCAG AA contrast (117 rendered failures to 0)
+🧭 Make the user guide TOC title an h2 so the heading outline no longer skips a level

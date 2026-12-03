@@ -371,11 +371,12 @@ const UserGuidePage: React.FC = () => {
             <div className="sticky top-20">
               <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50">
-                  <h3 className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                  {/* h2, not h3: it follows the page h1 directly (WCAG 1.3.1) */}
+                  <h2 id="guide-toc-title" className="text-sm font-bold text-gray-700 dark:text-gray-200">
                     {guide.tocTitle}
-                  </h3>
+                  </h2>
                 </div>
-                <nav className="py-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
+                <nav aria-labelledby="guide-toc-title" className="py-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
                   {visibleSectionKeys.map((key, index) => {
                     const section = guide.sections[key];
                     const isAdminSection = (ADMIN_SECTION_KEYS as readonly string[]).includes(key);
