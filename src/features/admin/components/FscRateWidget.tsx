@@ -122,7 +122,9 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
           className='px-4 py-2 border-b border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-900/20 flex items-start gap-2'
         >
           <AlertTriangle className='w-3.5 h-3.5 mt-0.5 shrink-0 text-red-600 dark:text-red-400' />
-          <p className='text-xs leading-relaxed text-red-700 dark:text-red-300'>{saveError}</p>
+          <p className='text-xs leading-relaxed text-red-700 dark:text-red-300 [&:lang(ko)]:break-keep'>
+            {saveError}
+          </p>
         </div>
       )}
 

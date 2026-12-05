@@ -1,1 +1,1 @@
-⚡ Skip downloading the Sentry SDK when the build does not report
+💅 Keep Korean words whole in admin FSC messages and fix the Japanese surcharge notice term

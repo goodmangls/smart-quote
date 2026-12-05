@@ -10,7 +10,7 @@ export const SurchargeNotice: React.FC = () => {
       <div className='flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400'>
         <AlertTriangle className='w-3.5 h-3.5 flex-shrink-0 mt-0.5' />
         {/* Translated, inside a widget marked lang="en" — so it carries its own tag. */}
-        <p lang={LANGUAGE_TAGS[language]}>{t('admin.surcharge.notice')}</p>
+        <p lang={LANGUAGE_TAGS[language]} className='[&:lang(ko)]:break-keep'>{t('admin.surcharge.notice')}</p>
       </div>
     </div>
   );

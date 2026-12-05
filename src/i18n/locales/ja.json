@@ -503,5 +503,5 @@
   "admin.fsc.rate": "料率 (%)",
   "admin.fsc.add": "追加",
   "admin.fsc.deleteEntry": "履歴を削除",
-  "admin.surcharge.notice": "UPS/DHLは附加料金のAPIを提供していないため、自動では反映できません。公式サイトで変更を確認し、手動で更新してください。"
+  "admin.surcharge.notice": "UPS/DHLはサーチャージのAPIを提供していないため、自動では反映できません。公式サイトで変更を確認し、手動で更新してください。"
 }

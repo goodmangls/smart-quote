@@ -127,7 +127,7 @@ export const SurchargeManagementWidget: React.FC = () => {
           <h4 className="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider">
             Surcharge Management
           </h4>
-          <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">({activeSurcharges.length} active)</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400 font-mono whitespace-nowrap">({activeSurcharges.length} active)</span>
         </div>
         <div className="flex items-center gap-2">
           <button
