@@ -6,6 +6,7 @@ import {
   MarginRuleGroupList,
   MarginRuleDeleteConfirm,
 } from './margin';
+import { headerAction } from './widgetHeaderAction';
 
 export const TargetMarginRulesWidget: React.FC = () => {
   const {
@@ -43,7 +44,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
           <button
             onClick={toggleAddForm}
             aria-label='Add margin rule'
-            className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors'
+            className={headerAction.neutral}
           >
             <Plus className='w-3.5 h-3.5' />
           </button>
@@ -51,7 +52,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
             onClick={refetch}
             disabled={loading}
             aria-label='Refresh margin rules'
-            className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors'
+            className={headerAction.neutral}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>

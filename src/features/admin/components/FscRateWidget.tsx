@@ -2,6 +2,7 @@ import React from 'react';
 import { Fuel, RefreshCw, Loader2, Pencil, Check, X, AlertTriangle } from 'lucide-react';
 import { useFscRates } from '@/features/dashboard/hooks/useFscRates';
 import { useFscRateEdit, useFscHistory, FscRateDisplay, FscHistoryPanel } from './fsc';
+import { headerAction } from './widgetHeaderAction';
 
 interface FscRateWidgetProps {
   readOnly?: boolean;
@@ -52,7 +53,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className='flex items-center gap-1 text-xs font-semibold text-green-600 hover:text-green-700 dark:text-green-400 transition-colors disabled:opacity-50'
+                className={headerAction.confirm}
                 title='저장'
                 aria-label='FSC 요율 저장'
               >
@@ -69,7 +70,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
                 <button
                   onClick={fetchRates}
                   disabled={loading || saving}
-                  className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors disabled:opacity-40'
+                  className={headerAction.neutral}
                   title='현재 DB 값 다시 읽기'
                   aria-label='현재 DB 값 다시 읽기'
                 >
@@ -79,7 +80,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
               <button
                 onClick={handleCancel}
                 disabled={saving}
-                className='text-xs font-semibold text-gray-500 hover:text-red-500 dark:text-gray-400 transition-colors'
+                className={headerAction.dismiss}
                 title='취소'
                 aria-label='FSC 요율 편집 취소'
               >
@@ -92,7 +93,7 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
                 <button
                   onClick={handleEditStart}
                   disabled={loading || !data}
-                  className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors disabled:opacity-40'
+                  className={headerAction.neutral}
                   title='FSC 요율 편집'
                   aria-label='FSC 요율 편집'
                 >
@@ -102,8 +103,9 @@ export const FscRateWidget: React.FC<FscRateWidgetProps> = ({ readOnly = false }
               <button
                 onClick={fetchRates}
                 disabled={loading}
-                className='text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors'
+                className={headerAction.neutral}
                 title='새로고침'
+                aria-label='FSC 요율 새로고침'
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               </button>

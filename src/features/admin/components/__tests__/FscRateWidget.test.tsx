@@ -226,6 +226,17 @@ describe('FscRateWidget', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
+  // WCAG 4.1.2 / 2.5.8: icon-only header buttons need a name and a 32px hit
+  // area (the bare 14px icons sat 8px apart).
+  it('names its icon-only header buttons and gives them a hit area', () => {
+    render(<FscRateWidget />);
+
+    for (const name of ['FSC 요율 편집', 'FSC 요율 새로고침']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveClass('min-h-8', 'min-w-8');
+    }
+  });
+
   it('offers no edit control to a member', () => {
     render(<FscRateWidget readOnly />);
 

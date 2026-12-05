@@ -106,7 +106,13 @@ export const UserTable: React.FC<Props> = ({
             editForm={editForm}
             saving={saving}
             deleteConfirmId={deleteConfirmId}
-            labels={actionLabels}
+            labels={{
+              ...actionLabels,
+              company: columnLabels.company,
+              name: columnLabels.name,
+              nationality: columnLabels.nationality,
+              role: columnLabels.role,
+            }}
             onFormChange={onFormChange}
             onToggleNetwork={onToggleNetwork}
             onSave={onSave}

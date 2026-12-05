@@ -5,6 +5,7 @@ import { COUNTRY_OPTIONS } from '@/config/options';
 import { Building2, Plus, Search, Pencil, Trash2, X, Loader2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useToast } from '@/components/ui/Toast';
+import { headerAction } from './widgetHeaderAction';
 
 export const CustomerManagement: React.FC = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -105,7 +106,7 @@ export const CustomerManagement: React.FC = () => {
         </div>
         <button
           onClick={() => { resetForm(); setShowForm(true); }}
-          className="flex items-center gap-1 text-xs font-semibold text-brand-blue-600 hover:text-brand-blue-700 dark:text-brand-blue-400 transition-colors"
+          className={headerAction.primary}
         >
           <Plus className="w-3.5 h-3.5" /> Add
         </button>

@@ -1,1 +1,1 @@
-⚡ perf: load the Sentry SDK on first report instead of preloading it
+👆 fix(a11y): give admin header actions a 32px hit area and name every control

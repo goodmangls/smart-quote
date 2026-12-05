@@ -12,7 +12,16 @@ interface Props {
   editForm: UpdateUserParams;
   saving: boolean;
   deleteConfirmId: number | null;
-  labels: { save: string; cancel: string; edit: string };
+  // Action names plus the column names, which label the edit controls.
+  labels: {
+    save: string;
+    cancel: string;
+    edit: string;
+    company: string;
+    name: string;
+    nationality: string;
+    role: string;
+  };
   onFormChange: (key: keyof UpdateUserParams, value: string) => void;
   onToggleNetwork: (net: FreightNetwork) => void;
   onSave: () => void;
@@ -40,6 +49,7 @@ export const UserTableRow: React.FC<Props> = ({
     <td className='px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap'>
       {isEditing ? (
         <input
+          aria-label={labels.company}
           className='w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
           value={editForm.company || ''}
           onChange={(e) => onFormChange('company', e.target.value)}
@@ -51,7 +61,8 @@ export const UserTableRow: React.FC<Props> = ({
     <td className='px-6 py-4 whitespace-nowrap'>
       {isEditing ? (
         <input
-          className='w-[100px] bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
+          aria-label={labels.name}
+          className='w-full min-w-[7rem] bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
           value={editForm.name || ''}
           onChange={(e) => onFormChange('name', e.target.value)}
         />
@@ -62,7 +73,8 @@ export const UserTableRow: React.FC<Props> = ({
     <td className='px-6 py-4 whitespace-nowrap'>
       {isEditing ? (
         <select
-          className='w-[140px] bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
+          aria-label={labels.nationality}
+          className='w-full min-w-[9rem] bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
           value={editForm.nationality || ''}
           onChange={(e) => onFormChange('nationality', e.target.value)}
         >
@@ -139,6 +151,7 @@ export const UserTableRow: React.FC<Props> = ({
     <td className='px-6 py-4'>
       {isEditing ? (
         <select
+          aria-label={labels.role}
           className='bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-blue-500 focus:border-brand-blue-500 block w-full p-2 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white'
           value={editForm.role || 'user'}
           onChange={(e) => onFormChange('role', e.target.value)}
