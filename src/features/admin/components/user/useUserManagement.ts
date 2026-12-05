@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import type { FreightNetwork } from '@/contexts/AuthContext';
 import {
   listUsers,

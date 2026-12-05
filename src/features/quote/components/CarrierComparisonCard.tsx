@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteInput, QuoteResult, CarrierComparisonItem, CarrierBadge } from '@/types';
 import { calculateQuote, ZoneNotFoundError } from '@/features/quote/services/calculationService';
 import { assignBadges } from '@/features/quote/services/carrierRanker';

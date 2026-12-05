@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteDetail, QuoteStatus } from '@/types';
 import {
   X,

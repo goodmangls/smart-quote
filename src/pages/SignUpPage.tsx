@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { useNavigate, Link } from 'react-router-dom';
 import { Building2, ChevronDown, Lock, Mail, User } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';

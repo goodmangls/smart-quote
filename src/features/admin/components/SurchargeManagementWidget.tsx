@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { Shield, RefreshCw, Plus, Loader2, AlertCircle } from 'lucide-react';
 import { getSurcharges, createSurcharge, updateSurcharge, deleteSurcharge, type SurchargeRule } from '@/api/surchargeApi';
 import { useToast } from '@/components/ui/Toast';

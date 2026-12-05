@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { Customer, CustomerInput, listCustomers, createCustomer, updateCustomer, deleteCustomer } from '@/api/customerApi';
 import { COUNTRY_OPTIONS } from '@/config/options';
 import { Building2, Plus, Search, Pencil, Trash2, X, Loader2 } from 'lucide-react';

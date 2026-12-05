@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { getMarginRules, type MarginRule } from '@/api/marginRuleApi';
 
 export function useMarginRules() {

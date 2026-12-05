@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { FileText } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { listQuotes } from '@/api/quoteApi';

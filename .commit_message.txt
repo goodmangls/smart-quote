@@ -1,1 +1,1 @@
-🌐 fix(a11y): keep the document language in step with the selected language
+⚡ perf: load the Sentry SDK on first report instead of preloading it

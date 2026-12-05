@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteInput, QuoteResult } from '@/types';
 import { saveQuote } from '@/api/quoteApi';
 import { sendQuoteSlackNotification } from '@/lib/slackNotification';

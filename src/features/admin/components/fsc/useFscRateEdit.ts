@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { updateFscRate } from '@/api/fscApi';
 import type { FscCarrier, FscRates } from '@/api/fscApi';
 

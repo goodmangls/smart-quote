@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { fetchAuditLogs, AuditLogEntry, AuditLogFilters } from '@/api/auditLogApi';
 import { Search, ChevronLeft, ChevronRight, FileText, Trash2, Mail, RefreshCw, Edit, Download, AlertCircle } from 'lucide-react';
 

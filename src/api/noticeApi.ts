@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { request } from './apiClient';
 import type { LogisticsNews } from '@/types/dashboard';
 
