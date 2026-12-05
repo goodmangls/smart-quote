@@ -2,6 +2,7 @@ import { useState } from 'react';
 import * as Sentry from '@/lib/errorReporting';
 import { updateFscRate } from '@/api/fscApi';
 import type { FscCarrier, FscRates } from '@/api/fscApi';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 /** Percentage carriers the widget writes to `fsc_rates`, in save order. */
 export const EDITABLE_FSC_CARRIERS: readonly FscCarrier[] = ['UPS', 'DHL', 'FEDEX'];
@@ -20,28 +21,33 @@ const EMPTY_EDIT_RATES: FscEditRates = { UPS: '', DHL: '', FEDEX: '' };
  * already committed the row. So the carrier that failed is *indeterminate*,
  * not "unchanged"; only the carriers never attempted are certainly unchanged.
  * The caller re-reads the table on failure and the widget then shows each row's
- * real value under its input ("현재 DB"), so the honest move is to point the
+ * real value under its input (admin.fsc.dbValue, "Current DB"), so the honest move is to point the
  * admin at that rather than assert a DB state we cannot know. Keep this wording
  * and that label in step — editing stays open on failure, so the cells otherwise
  * show only what the admin typed and the advice would point at nothing.
  */
-function describeSaveFailure(written: readonly FscCarrier[], failed: FscCarrier | null): string {
+type Translate = ReturnType<typeof useLanguage>['t'];
+
+interface SaveFailure {
+  written: readonly FscCarrier[];
+  failed: FscCarrier | null;
+}
+
+function describeSaveFailure(t: Translate, { written, failed }: SaveFailure): string {
   const untouched = EDITABLE_FSC_CARRIERS.filter(
     (carrier) => !written.includes(carrier) && carrier !== failed,
   );
 
-  const parts = ['요율을 모두 저장하지 못했습니다.'];
+  const parts = [t('admin.fsc.saveFailed')];
 
   if (written.length > 0) {
-    parts.push(`${written.join('·')} 는 저장됐습니다.`);
+    parts.push(t('admin.fsc.saveWritten').replace('{carriers}', written.join('·')));
   }
   if (failed) {
-    parts.push(
-      `${failed} 는 응답을 받지 못해 반영 여부가 확실하지 않습니다 — 입력칸 아래 '현재 DB' 값으로 확인해 주세요.`,
-    );
+    parts.push(t('admin.fsc.saveUnknown').replace('{carrier}', failed));
   }
   if (untouched.length > 0) {
-    parts.push(`${untouched.join('·')} 는 시도되지 않아 이전 요율입니다.`);
+    parts.push(t('admin.fsc.saveUntouched').replace('{carriers}', untouched.join('·')));
   }
 
   return parts.join(' ');
@@ -50,7 +56,10 @@ function describeSaveFailure(written: readonly FscCarrier[], failed: FscCarrier 
 export function useFscRateEdit(data: FscRates | null, fetchRates: () => Promise<void> | void) {
   const [isEditing, setIsEditing] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const { t } = useLanguage();
+  // Kept as data, not a sentence, so the message follows a language switch.
+  const [saveFailure, setSaveFailure] = useState<SaveFailure | null>(null);
+  const saveError = saveFailure ? describeSaveFailure(t, saveFailure) : null;
   const [editRates, setEditRates] = useState<FscEditRates>(EMPTY_EDIT_RATES);
 
   const handleEditStart = () => {
@@ -62,13 +71,13 @@ export function useFscRateEdit(data: FscRates | null, fetchRates: () => Promise<
         ]),
       ) as FscEditRates,
     );
-    setSaveError(null);
+    setSaveFailure(null);
     setIsEditing(true);
   };
 
   const handleSave = async () => {
     setSaving(true);
-    setSaveError(null);
+    setSaveFailure(null);
 
     const written: FscCarrier[] = [];
     // The carrier whose request is in flight. Held pessimistically so that if the
@@ -96,7 +105,7 @@ export function useFscRateEdit(data: FscRates | null, fetchRates: () => Promise<
       // POST reported nothing at all — the admin saw the form sitting there and
       // had no way to know the table was half-written.
       Sentry.captureException(err);
-      setSaveError(describeSaveFailure(written, inFlight));
+      setSaveFailure({ written, failed: inFlight });
       // Re-read regardless, so the widget can show what is actually in the table
       // rather than what the admin thought they saved. Editing stays open so the
       // partial write stays visible and re-submittable.
@@ -104,7 +113,7 @@ export function useFscRateEdit(data: FscRates | null, fetchRates: () => Promise<
       // No try/catch here: `fetchRates` is useFscRates' `retry`, which swallows
       // its own failure into that hook's `error` state and never rejects. The
       // widget reads that state — a failed re-read must NOT be rendered as a
-      // confirmed "현재 DB" value, because in this repo `data` is seeded from
+      // confirmed "Current DB" value, because in this repo `data` is seeded from
       // rates.ts and would then present the CONSTANTS as the table's contents.
       await fetchRates();
     } finally {
@@ -113,7 +122,7 @@ export function useFscRateEdit(data: FscRates | null, fetchRates: () => Promise<
   };
 
   const handleCancel = () => {
-    setSaveError(null);
+    setSaveFailure(null);
     setIsEditing(false);
   };
 

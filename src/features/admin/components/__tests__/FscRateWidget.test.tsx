@@ -1,6 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render as rtlRender, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactElement } from 'react';
+import { LanguageProvider } from '@/contexts/LanguageContext';
 import { FscRateWidget } from '../FscRateWidget';
+
+// The widget's strings come from the locale files. These cases assert the Korean
+// wording (an admin who chose 한국어); the English case below sets its own.
+const render = (ui: ReactElement) => rtlRender(<LanguageProvider>{ui}</LanguageProvider>);
 
 /**
  * Values chosen so they appear NOWHERE in `src/config/rates.ts`.
@@ -47,6 +53,7 @@ describe('FscRateWidget', () => {
     // `mockRetry.mockImplementation` set by one case leaks into the next and silently
     // changes what it renders.
     vi.resetAllMocks();
+    localStorage.setItem('smartQuoteLanguage', 'ko');
     mockUseFscRates.mockReturnValue(hookResult());
     mockUpdateFscRate.mockResolvedValue({ success: true });
   });
@@ -241,5 +248,26 @@ describe('FscRateWidget', () => {
     render(<FscRateWidget readOnly />);
 
     expect(screen.queryByLabelText('FSC 요율 편집')).not.toBeInTheDocument();
+  });
+
+  // WCAG 3.1.2: the page tag follows the selected language, so a label left in
+  // one fixed language is announced in the wrong voice.
+  it('speaks the selected language, including the save-failure message', async () => {
+    localStorage.setItem('smartQuoteLanguage', 'en');
+    mockUpdateFscRate.mockResolvedValueOnce({ success: true }).mockRejectedValueOnce(new Error('x'));
+    const user = userEvent.setup();
+    render(<FscRateWidget />);
+
+    expect(screen.getByRole('heading', { name: 'FSC Rates (International)' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Edit FSC rates' }));
+    expect(screen.getByLabelText('UPS FSC rate (%)')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Save FSC rates' }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(
+      'Not all rates were saved. UPS saved. DHL got no response, so it is unclear whether it was applied',
+    );
+    expect(alert).toHaveTextContent('FEDEX were not attempted and keep their previous rates.');
+    expect(alert.textContent).not.toMatch(/[\uAC00-\uD7A3]/);
   });
 });

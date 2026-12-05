@@ -93,6 +93,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
             value={form.nameKo || ''}
             onChange={e => onUpdateForm('nameKo', e.target.value)}
             id={fieldId('nameKo')}
+            lang="ko"
             className="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             placeholder="전쟁 위험 할증료"
           />

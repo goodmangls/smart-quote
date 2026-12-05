@@ -95,8 +95,10 @@ export const CustomerManagement: React.FC = () => {
     }
   };
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
+    <div lang="en" className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
       <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-brand-blue-500" />

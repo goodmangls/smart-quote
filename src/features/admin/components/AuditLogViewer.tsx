@@ -88,8 +88,10 @@ export function AuditLogViewer() {
     setFilters(prev => ({ ...prev, q: searchInput || undefined, page: 1 }));
   };
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div lang="en" className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">

@@ -1,1 +1,1 @@
-👆 fix(a11y): give admin header actions a 32px hit area and name every control
+🌐 Localize the FSC widget and surcharge notice, and mark untranslated admin widgets as English
