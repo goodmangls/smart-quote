@@ -1,1 +1,1 @@
-🌐 fix(guide): tag the page language and keep Korean words whole when wrapping
+🌐 fix(a11y): keep the document language in step with the selected language

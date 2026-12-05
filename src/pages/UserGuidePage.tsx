@@ -37,11 +37,7 @@ import {
   VolWeightFormula,
   QuoteSaveFlowDiagram,
 } from './guide/GuideVisuals';
-
-// BCP 47 tags for the app's language codes. The page root carries the tag so
-// screen readers pick the right voice and :lang(ko) can keep Korean words
-// whole when lines wrap (word-break: keep-all would overflow cn/ja text).
-const LANG_TAGS = { en: 'en', ko: 'ko', cn: 'zh-CN', ja: 'ja' } as const;
+import { LANGUAGE_TAGS } from '@/i18n/translations';
 
 const MEMBER_SECTION_KEYS = [
   'gettingStarted',
@@ -285,7 +281,7 @@ const UserGuidePage: React.FC = () => {
   };
 
   return (
-    <div lang={LANG_TAGS[language]} className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+    <div lang={LANGUAGE_TAGS[language]} className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
       <Header />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
