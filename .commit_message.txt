@@ -1,1 +1,1 @@
-🌐 Localize the FSC widget and surcharge notice, and mark untranslated admin widgets as English
+⚡ Skip downloading the Sentry SDK when the build does not report

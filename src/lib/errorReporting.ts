@@ -6,10 +6,17 @@
 // instead; the SDK is fetched on the first report and shares the client that
 // index.tsx initialises. A report made before init is a no-op, as it was with
 // the static import.
+import { sentryEnabled } from './sentryEnabled';
+
 type SentrySdk = typeof import('@sentry/browser');
 
 let sdk: Promise<SentrySdk> | null = null;
-const loadSdk = (): Promise<SentrySdk> => (sdk ??= import('@sentry/browser'));
+// With reporting off, index.tsx never creates a client, so a report would be a
+// no-op that still downloads the SDK. Skip the fetch instead.
+const loadSdk = (): Promise<SentrySdk> =>
+  sentryEnabled(import.meta.env)
+    ? (sdk ??= import('@sentry/browser'))
+    : Promise.reject(new Error('Sentry reporting is off in this build'));
 
 export function captureException(exception: unknown, captureContext?: unknown): void {
   loadSdk()
