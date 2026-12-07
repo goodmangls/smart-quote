@@ -6,6 +6,7 @@ import { QuoteDetailModal } from '../QuoteDetailModal';
 
 vi.mock('@/api/quoteApi', () => ({ updateQuoteStatus: vi.fn(), sendQuoteEmail: vi.fn() }));
 vi.mock('@/api/shareApi', () => ({ createShareLink: vi.fn() }));
+vi.mock('@/lib/intercom', () => ({ showNewMessage: vi.fn() }));
 
 const quote = {
   id: 7,
@@ -65,5 +66,15 @@ describe('QuoteDetailModal focus', () => {
     fireEvent.click(document.activeElement as HTMLElement);
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(updateQuoteStatus).not.toHaveBeenCalled();
+  });
+
+  it('closes when the chat opens, so the focus trap cannot block the messenger', async () => {
+    const onClose = vi.fn();
+    const { container } = renderModal(onClose);
+    const { showNewMessage } = await import('@/lib/intercom');
+    const ask = container.querySelector('.lucide-message-circle')?.closest('button');
+    fireEvent.click(ask as HTMLElement);
+    expect(showNewMessage).toHaveBeenCalledWith(expect.stringContaining('SQ-2026-0007'));
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });

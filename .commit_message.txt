@@ -1,1 +1,1 @@
-💅 Keep Korean words whole in admin FSC messages and fix the Japanese surcharge notice term
+♿ Close the quote detail modal when chat opens so the focus trap does not block it

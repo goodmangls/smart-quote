@@ -95,6 +95,9 @@ export const QuoteDetailModal: React.FC<Props> = ({
     const prefill =
       `Hi — I have a question about quote ${quote.referenceNo} ` +
       `(${quote.destinationCountry}, ${carrierLabel}). `;
+    // The messenger opens outside this panel, so the focus trap would keep
+    // keyboard users from reaching it. Close first.
+    onClose();
     showNewMessage(prefill);
   };
 
