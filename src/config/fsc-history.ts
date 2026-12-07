@@ -67,6 +67,7 @@ export const DEFAULT_FSC_HISTORY: FscHistoryData = {
     { date: '2026-11-16', rate: 49.75 },
     { date: '2026-11-23', rate: 49.25 },
     { date: '2026-11-30', rate: 46.5 },
+    { date: '2026-12-07', rate: 44.0 },
   ],
   dhl: [
     { date: '2026-01', rate: 30.0 },
@@ -105,6 +106,7 @@ export const DEFAULT_FSC_HISTORY: FscHistoryData = {
     { date: '2026-11-16', rate: 50.0 },
     { date: '2026-11-23', rate: 49.25 },
     { date: '2026-11-30', rate: 48.0 },
+    { date: '2026-12-07', rate: 45.75 },
   ],
   fedex: [
     { date: '2026-07-20', rate: 39.75 },
@@ -125,6 +127,7 @@ export const DEFAULT_FSC_HISTORY: FscHistoryData = {
     { date: '2026-11-16', rate: 49.0 },
     { date: '2026-11-23', rate: 48.5 },
     { date: '2026-11-30', rate: 45.75 },
+    { date: '2026-12-07', rate: 43.25 },
   ],
 };
 
