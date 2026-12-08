@@ -26,6 +26,12 @@ import { QuoteCargoTable } from './QuoteCargoTable';
 import { QuoteCostBreakdown } from './QuoteCostBreakdown';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 
+export interface EmailDraft {
+  to: string;
+  name: string;
+  message: string;
+}
+
 interface Props {
   quote: QuoteDetail;
   onClose: () => void;
@@ -33,6 +39,9 @@ interface Props {
   hideMargin?: boolean;
   onDuplicate?: (quote: QuoteDetail) => void;
   onStatusChange?: (id: number, newStatus: QuoteStatus) => void;
+  /** Unsent email text kept by the parent from before the chat closed this modal. */
+  emailDraft?: EmailDraft;
+  onKeepEmailDraft?: (draft: EmailDraft) => void;
 }
 
 const STATUS_FLOW: QuoteStatus[] = [
@@ -50,14 +59,16 @@ export const QuoteDetailModal: React.FC<Props> = ({
   hideMargin = true,
   onDuplicate,
   onStatusChange,
+  emailDraft,
+  onKeepEmailDraft,
 }) => {
   const fmt = formatNum;
   const [currentStatus, setCurrentStatus] = useState<QuoteStatus>(quote.status);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [showEmailForm, setShowEmailForm] = useState(false);
-  const [emailTo, setEmailTo] = useState('');
-  const [emailName, setEmailName] = useState('');
-  const [emailMsg, setEmailMsg] = useState('');
+  const [showEmailForm, setShowEmailForm] = useState(!!emailDraft);
+  const [emailTo, setEmailTo] = useState(emailDraft?.to ?? '');
+  const [emailName, setEmailName] = useState(emailDraft?.name ?? '');
+  const [emailMsg, setEmailMsg] = useState(emailDraft?.message ?? '');
   const [emailSending, setEmailSending] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
@@ -72,6 +83,10 @@ export const QuoteDetailModal: React.FC<Props> = ({
     try {
       await sendQuoteEmail(quote.id, emailTo, emailName || undefined, emailMsg || undefined);
       setEmailSent(true);
+      // Sent text is no longer a draft; left in the form it could be sent twice.
+      setEmailTo('');
+      setEmailName('');
+      setEmailMsg('');
       setCurrentStatus('sent');
       onStatusChange?.(quote.id, 'sent');
       toast('success', t('history.toast.emailSent').replace('{email}', emailTo));
@@ -98,6 +113,11 @@ export const QuoteDetailModal: React.FC<Props> = ({
     // The messenger opens outside this panel, so the focus trap would keep
     // keyboard users from reaching it. Close first.
     onClose();
+    // Closing unmounts the email form, so hand unsent text to the parent. After
+    // onClose, because a deliberate close discards the draft.
+    if (emailTo || emailName || emailMsg) {
+      onKeepEmailDraft?.({ to: emailTo, name: emailName, message: emailMsg });
+    }
     showNewMessage(prefill);
   };
 
@@ -194,7 +214,8 @@ export const QuoteDetailModal: React.FC<Props> = ({
           <div className='flex flex-wrap items-center gap-2'>
             <button
               onClick={handleAskAboutQuote}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors'
+              disabled={emailSending}
+              className='disabled:opacity-50 flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors'
               aria-label={t('history.detail.askLabel')}
               title={t('history.detail.askTitle')}
             >

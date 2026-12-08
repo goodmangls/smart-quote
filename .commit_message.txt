@@ -1,1 +1,1 @@
-♿ Keyboard and ARIA support for admin sections, view tabs and weather carousel
+🐛 Keep the unsent quote email when opening chat closes the detail modal
