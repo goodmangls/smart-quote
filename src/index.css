@@ -32,6 +32,13 @@
   body {
     @apply font-sans bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-gray-200;
   }
+
+  /* Placeholders must still read (WCAG 1.4.3): gray-500 is 4.7:1 on white,
+     gray-400 is 6:1 on gray-800/900. Preflight's default (gray-400) is 2.5:1. */
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-gray-500 dark:text-gray-400;
+  }
 }
 
 /* Safe area padding for iOS notch/home indicator */

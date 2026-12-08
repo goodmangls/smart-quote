@@ -170,7 +170,7 @@ export const UpsAddOnPanel: React.FC<Props> = ({
       </div>
 
       {surgeFeeInfo && (
-        <div className='flex items-center gap-1.5 text-xs text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-info-600 dark:text-info-400 bg-info-50 dark:bg-info-900/20 rounded-lg px-2.5 py-1.5'>
           <Info className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>
@@ -198,7 +198,7 @@ export const UpsAddOnPanel: React.FC<Props> = ({
       )}
 
       {ahsCount > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Additional Handling (AHS)</b> {isEn ? 'auto-detected' : '자동 감지'}: {ahsCount}
@@ -284,13 +284,13 @@ const UpsEasBanner: React.FC<{
           <button
             type='button'
             onClick={() => onAddOnsChange([...selectedAddOns, code])}
-            className='ml-2 inline-flex items-center gap-0.5 text-[10px] font-bold text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-900/40 px-1.5 py-0.5 rounded hover:bg-orange-200 dark:hover:bg-orange-900/60 transition-colors'
+            className='ml-2 inline-flex items-center gap-0.5 text-xs font-bold text-orange-700 dark:text-orange-300 bg-orange-100 dark:bg-orange-900/40 px-1.5 py-0.5 rounded hover:bg-orange-200 dark:hover:bg-orange-900/60 transition-colors'
           >
             + {isEn ? 'Apply' : '적용'}
           </button>
         )}
         {selectedAddOns.includes(code) && (
-          <span className='ml-2 text-[10px] font-bold text-green-600 dark:text-green-400'>
+          <span className='ml-2 text-xs font-bold text-green-600 dark:text-green-400'>
             ✓ {isEn ? 'Applied' : '적용됨'}
           </span>
         )}

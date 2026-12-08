@@ -23,7 +23,7 @@ vi.mock('@/components/ui/Toast', () => ({
   useToast: () => ({ toast: vi.fn() }),
 }));
 
-vi.mock('@sentry/browser', () => ({
+vi.mock('@/lib/errorReporting', () => ({
   captureException: vi.fn(),
 }));
 

@@ -70,3 +70,41 @@ describe('partner-facing public routes', () => {
     },
   );
 });
+
+// WCAG 3.1.1: the document language must follow the screen's language, or
+// screen readers read Korean/Japanese/Chinese text with an English voice.
+describe('document language tag', () => {
+  afterEach(() => {
+    document.documentElement.lang = 'en';
+  });
+
+  const Switcher = () => {
+    const { setLanguage } = useLanguage();
+    return <button onClick={() => setLanguage('cn')}>cn</button>;
+  };
+
+  it('tags <html> with the selected language as BCP 47 and follows switches', () => {
+    localStorage.setItem('smartQuoteLanguage', 'ko');
+    render(
+      <LanguageProvider>
+        <Switcher />
+      </LanguageProvider>,
+    );
+    expect(document.documentElement.lang).toBe('ko');
+
+    act(() => screen.getByText('cn').click());
+    expect(document.documentElement.lang).toBe('zh-CN');
+  });
+
+  it('keeps <html> English while an EnglishOnly screen is mounted, then restores', () => {
+    localStorage.setItem('smartQuoteLanguage', 'ja');
+    const tree = (showSignIn: boolean) => (
+      <LanguageProvider>{showSignIn && <EnglishOnly><Probe id='inside' /></EnglishOnly>}</LanguageProvider>
+    );
+    const { rerender } = render(tree(true));
+    expect(document.documentElement.lang).toBe('en');
+
+    rerender(tree(false));
+    expect(document.documentElement.lang).toBe('ja');
+  });
+});

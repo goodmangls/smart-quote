@@ -98,7 +98,7 @@ export const ServiceSection: React.FC<Props> = ({ input, onFieldChange, isMobile
                   >
                   {Object.values(PackingType).map(pt => <option key={pt} value={pt}>{pt}</option>)}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 dark:text-gray-400">
                       <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
                   </div>
               </div>
@@ -221,18 +221,18 @@ const PackingCostOverrideField: React.FC<{
         <button
           type="button"
           onClick={() => setShowInfo(!showInfo)}
-          className="flex items-center gap-1 text-[10px] text-gray-400 hover:text-brand-blue-500 transition-colors"
+          className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-brand-blue-500 transition-colors"
         >
           <HelpCircle className="w-3 h-3 flex-shrink-0" />
           <span>참고: 아래 항목들을 합산하여 자유롭게 입력할 수 있습니다. (예시 금액이며 필수 아님)</span>
         </button>
       </div>
       {showInfo && (
-        <div className="mt-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300 border border-gray-100 dark:border-gray-600 relative animate-in fade-in slide-in-from-top-1 duration-200">
+        <div className="mt-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300 border border-gray-100 dark:border-gray-600 relative animate-reveal-down motion-reduce:animate-fade-in">
           <button
             type="button"
             onClick={() => setShowInfo(false)}
-            className="absolute top-2 right-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+            className="absolute top-2 right-2 text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
           >
             <X className="w-3 h-3" />
           </button>

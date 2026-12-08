@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { Customer, CustomerInput, listCustomers, createCustomer, updateCustomer, deleteCustomer } from '@/api/customerApi';
 import { COUNTRY_OPTIONS } from '@/config/options';
 import { Building2, Plus, Search, Pencil, Trash2, X, Loader2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useToast } from '@/components/ui/Toast';
+import { headerAction } from './widgetHeaderAction';
 
 export const CustomerManagement: React.FC = () => {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -94,8 +95,10 @@ export const CustomerManagement: React.FC = () => {
     }
   };
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
+    <div lang="en" className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
       <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-brand-blue-500" />
@@ -105,7 +108,7 @@ export const CustomerManagement: React.FC = () => {
         </div>
         <button
           onClick={() => { resetForm(); setShowForm(true); }}
-          className="flex items-center gap-1 text-[10px] font-semibold text-brand-blue-600 hover:text-brand-blue-700 dark:text-brand-blue-400 transition-colors"
+          className={headerAction.primary}
         >
           <Plus className="w-3.5 h-3.5" /> Add
         </button>
@@ -132,7 +135,7 @@ export const CustomerManagement: React.FC = () => {
             <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
               {editingId ? 'Edit Customer' : 'New Customer'}
             </span>
-            <button type="button" onClick={resetForm} className="text-gray-400 hover:text-gray-600">
+            <button type="button" onClick={resetForm} className="text-gray-500 dark:text-gray-400 hover:text-gray-600">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -202,11 +205,11 @@ export const CustomerManagement: React.FC = () => {
       {/* List */}
       <div className="divide-y divide-gray-100 dark:divide-gray-700 max-h-[400px] overflow-y-auto">
         {loading ? (
-          <div className="p-8 text-center text-xs text-gray-400">
+          <div className="p-8 text-center text-xs text-gray-500 dark:text-gray-400">
             <Loader2 className="w-4 h-4 animate-spin mx-auto mb-2" /> Loading...
           </div>
         ) : customers.length === 0 ? (
-          <div className="p-8 text-center text-xs text-gray-400">
+          <div className="p-8 text-center text-xs text-gray-500 dark:text-gray-400">
             No customers found
           </div>
         ) : (
@@ -214,22 +217,22 @@ export const CustomerManagement: React.FC = () => {
             <div key={c.id} className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-gray-900 dark:text-white truncate">{c.companyName}</p>
-                <p className="text-[10px] text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                   {[c.contactName, c.email].filter(Boolean).join(' · ') || 'No contact info'}
-                  {c.quoteCount > 0 && <span className="ml-1.5 text-brand-blue-500">({c.quoteCount} quotes)</span>}
+                  {c.quoteCount > 0 && <span className="ml-1.5 text-brand-blue-600 dark:text-brand-blue-400">({c.quoteCount} quotes)</span>}
                 </p>
               </div>
               <div className="flex items-center gap-1 ml-2">
                 <button
                   onClick={() => handleEdit(c)}
-                  className="p-1 text-gray-400 hover:text-brand-blue-600 transition-colors"
+                  className="p-1 text-gray-500 dark:text-gray-400 hover:text-brand-blue-600 transition-colors"
                   aria-label={`Edit ${c.companyName}`}
                 >
                   <Pencil className="w-3 h-3" />
                 </button>
                 <button
                   onClick={() => setDeleteTarget({ id: c.id, name: c.companyName })}
-                  className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                  className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors"
                   aria-label={`Delete ${c.companyName}`}
                 >
                   <Trash2 className="w-3 h-3" />

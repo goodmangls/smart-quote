@@ -99,7 +99,7 @@ export const QuoteSearchBar: React.FC<Props> = ({
             {hasActiveFilters && (
               <button
                 onClick={onClearFilters}
-                className='flex items-center gap-1 px-2.5 py-2 sm:px-2 sm:py-1 text-sm sm:text-xs text-red-500 hover:text-red-700 transition-colors'
+                className='flex items-center gap-1 px-2.5 py-2 sm:px-2 sm:py-1 text-sm sm:text-xs text-red-600 hover:text-red-700 transition-colors'
               >
                 <X className='w-4 h-4 sm:w-3 sm:h-3' />
                 {t('history.filter.clearAll')}
@@ -140,7 +140,7 @@ export const QuoteSearchBar: React.FC<Props> = ({
               }
               className='w-32 px-2 py-1.5 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white'
             />
-            <span className='text-xs text-gray-400'>~</span>
+            <span className='text-xs text-gray-500 dark:text-gray-400'>~</span>
             <input
               type='number'
               inputMode='decimal'
@@ -155,7 +155,7 @@ export const QuoteSearchBar: React.FC<Props> = ({
               }
               className='w-32 px-2 py-1.5 text-xs rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white'
             />
-            {rangeInvalid && <span className='text-xs text-red-500'>{t('history.filter.rangeInvalid')}</span>}
+            {rangeInvalid && <span className='text-xs text-red-600'>{t('history.filter.rangeInvalid')}</span>}
           </div>
         </div>
       )}

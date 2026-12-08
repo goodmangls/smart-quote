@@ -104,7 +104,7 @@ export const DesktopQuoteTable: React.FC<Props> = ({
           <DesktopSkeletonRows />
         ) : quotes.length === 0 ? (
           <tr>
-            <td colSpan={8} className='px-4 py-12 text-center text-gray-400 dark:text-gray-400'>
+            <td colSpan={8} className='px-4 py-12 text-center text-gray-500 dark:text-gray-400'>
               {emptyMessage}
             </td>
           </tr>

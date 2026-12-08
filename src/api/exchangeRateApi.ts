@@ -1,4 +1,4 @@
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { fetchWithRetry } from '@/lib/fetchWithRetry';
 import { API_URL } from '@/api/apiClient';
 import type { ExchangeRate } from '@/types/dashboard';

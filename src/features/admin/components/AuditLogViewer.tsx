@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { fetchAuditLogs, AuditLogEntry, AuditLogFilters } from '@/api/auditLogApi';
 import { Search, ChevronLeft, ChevronRight, FileText, Trash2, Mail, RefreshCw, Edit, Download, AlertCircle } from 'lucide-react';
 
 const ACTION_LABELS: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
   'quote.created': { label: 'Created', icon: <FileText className="w-3.5 h-3.5" />, color: 'text-green-600 bg-green-50 dark:text-green-400 dark:bg-green-900/30' },
   'quote.updated': { label: 'Updated', icon: <Edit className="w-3.5 h-3.5" />, color: 'text-info-600 bg-info-50 dark:text-info-400 dark:bg-info-900/30' },
-  'quote.status_changed': { label: 'Status', icon: <RefreshCw className="w-3.5 h-3.5" />, color: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-900/30' },
+  'quote.status_changed': { label: 'Status', icon: <RefreshCw className="w-3.5 h-3.5" />, color: 'text-amber-700 bg-amber-50 dark:text-amber-400 dark:bg-amber-900/30' },
   'quote.deleted': { label: 'Deleted', icon: <Trash2 className="w-3.5 h-3.5" />, color: 'text-red-600 bg-red-50 dark:text-red-400 dark:bg-red-900/30' },
   'quote.email_sent': { label: 'Emailed', icon: <Mail className="w-3.5 h-3.5" />, color: 'text-cyan-700 bg-cyan-50 dark:text-cyan-300 dark:bg-cyan-900/30' },
   'quote.exported': { label: 'Exported', icon: <Download className="w-3.5 h-3.5" />, color: 'text-gray-600 bg-gray-50 dark:text-gray-400 dark:bg-gray-800' },
@@ -88,8 +88,10 @@ export function AuditLogViewer() {
     setFilters(prev => ({ ...prev, q: searchInput || undefined, page: 1 }));
   };
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div lang="en" className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
         <div className="flex items-center justify-between">
@@ -104,7 +106,7 @@ export function AuditLogViewer() {
           </div>
           <button
             onClick={load}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
+            className="p-1.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
             aria-label="Refresh audit logs"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -138,7 +140,7 @@ export function AuditLogViewer() {
       {/* Content */}
       <div className="max-h-[400px] overflow-y-auto">
         {error ? (
-          <div className="flex items-center gap-2 px-4 py-8 justify-center text-red-500 dark:text-red-400">
+          <div className="flex items-center gap-2 px-4 py-8 justify-center text-red-600 dark:text-red-400">
             <AlertCircle className="w-4 h-4" />
             <span className="text-sm">{error}</span>
           </div>
@@ -155,7 +157,7 @@ export function AuditLogViewer() {
             ))}
           </div>
         ) : logs.length === 0 ? (
-          <div className="px-4 py-8 text-center text-sm text-gray-400 dark:text-gray-500">
+          <div className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
             No audit log entries found.
           </div>
         ) : (
@@ -180,17 +182,17 @@ export function AuditLogViewer() {
                       <MetadataDisplay metadata={log.metadata} action={log.action} />
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[11px] text-gray-400 dark:text-gray-500">
+                      <span className="text-xs text-gray-500 dark:text-gray-400">
                         {log.userName || 'System'}
                       </span>
                       {log.ipAddress && (
-                        <span className="text-[11px] text-gray-300 dark:text-gray-600">
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
                           {log.ipAddress}
                         </span>
                       )}
                     </div>
                   </div>
-                  <span className="text-[11px] text-gray-400 dark:text-gray-500 whitespace-nowrap flex-shrink-0">
+                  <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap flex-shrink-0">
                     {formatTime(log.createdAt)}
                   </span>
                 </div>
@@ -210,7 +212,7 @@ export function AuditLogViewer() {
             <button
               onClick={() => setFilters(prev => ({ ...prev, page: Math.max(1, (prev.page || 1) - 1) }))}
               disabled={filters.page === 1}
-              className="p-1 rounded text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed dark:hover:text-gray-300"
+              className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed dark:hover:text-gray-300"
               aria-label="Previous page"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -218,7 +220,7 @@ export function AuditLogViewer() {
             <button
               onClick={() => setFilters(prev => ({ ...prev, page: Math.min(totalPages, (prev.page || 1) + 1) }))}
               disabled={filters.page === totalPages}
-              className="p-1 rounded text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed dark:hover:text-gray-300"
+              className="p-1 rounded text-gray-500 dark:text-gray-400 hover:text-gray-600 disabled:opacity-30 disabled:cursor-not-allowed dark:hover:text-gray-300"
               aria-label="Next page"
             >
               <ChevronRight className="w-4 h-4" />

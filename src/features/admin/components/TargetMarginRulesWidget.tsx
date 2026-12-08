@@ -6,6 +6,7 @@ import {
   MarginRuleGroupList,
   MarginRuleDeleteConfirm,
 } from './margin';
+import { headerAction } from './widgetHeaderAction';
 
 export const TargetMarginRulesWidget: React.FC = () => {
   const {
@@ -29,21 +30,26 @@ export const TargetMarginRulesWidget: React.FC = () => {
     handleDelete,
   } = useMarginRuleCrud();
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className='bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm'>
+    <div
+      lang='en'
+      className='bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm'
+    >
       <div className='px-4 py-3 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30 flex items-center justify-between'>
         <div className='flex items-center gap-2'>
           <Percent className='w-4 h-4 text-brand-blue-500' />
           <h4 className='text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider'>
             Target Margin Rules
           </h4>
-          <span className='text-[10px] text-gray-400'>({activeRules.length})</span>
+          <span className='text-xs text-gray-500 dark:text-gray-400'>({activeRules.length})</span>
         </div>
         <div className='flex items-center gap-2'>
           <button
             onClick={toggleAddForm}
             aria-label='Add margin rule'
-            className='text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors'
+            className={headerAction.neutral}
           >
             <Plus className='w-3.5 h-3.5' />
           </button>
@@ -51,7 +57,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
             onClick={refetch}
             disabled={loading}
             aria-label='Refresh margin rules'
-            className='text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors'
+            className={headerAction.neutral}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -102,7 +108,7 @@ export const TargetMarginRulesWidget: React.FC = () => {
       )}
 
       <div className='px-4 py-2 border-t border-gray-100 dark:border-gray-700'>
-        <span className='text-[10px] text-gray-400 dark:text-gray-500'>
+        <span className='text-xs text-gray-500 dark:text-gray-400'>
           Priority: higher wins · Visibility: hidden for member role
         </span>
       </div>
