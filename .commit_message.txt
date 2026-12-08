@@ -1,1 +1,1 @@
-📐 Move DESIGN.md to repo root in official format, add PRODUCT.md and Impeccable sidecar
+📐 Update DESIGN.md to v2.1.0 to match the merged contrast and palette fixes

@@ -3,7 +3,7 @@ const colors = require('tailwindcss/colors');
 
 //
 // BridgeLogis — Tailwind config
-// 디자인 토큰 SSOT: DESIGN.md (루트, v2.0.0)
+// 디자인 토큰 SSOT: DESIGN.md (루트, v2.1.0)
 //
 // 토큰 레이어:
 //   1. Brand    — BridgeLogis 브랜드 가이드 정본 (navy/deep-blue/brand-blue/cyan/gold)

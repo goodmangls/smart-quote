@@ -127,7 +127,7 @@ components:
     typography: "{typography.widget-title}"
     padding: "16px 20px"
   nav-tab:
-    textColor: "{colors.gray-500}"
+    textColor: "{colors.gray-600}"
     typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "6px 12px"
@@ -224,9 +224,13 @@ Navy 를 넓게, 행동 색 하나를 좁게, 신호 색을 더 좁게 쓰는 �
 - **Gray 50–950**: Tailwind 기본 gray 를 중립 스케일(`#fafafa`…`#0a0a0a`)로 덮어썼다. 라이트 body 는 `gray-50` 바탕 + `gray-800`
   글씨, 다크 body 는 `gray-950` 바탕 + `gray-200` 글씨 — 양 끝에 두어 두 테마의 대비를 선명하게 한다.
 - 다크 서피스: 카드 `gray-800`(또는 `gray-900`), 테두리 `gray-700`, 내부 면 `gray-900`.
+- **보조 텍스트:** 흰 바탕은 `gray-500`(4.7:1), `gray-100`·`brand-blue-50` 면 위는 `gray-600`. 다크는 `gray-400`(`gray-800` 위
+  6.0:1), `gray-700` 면 위 라벨은 `gray-300`. 라이트 텍스트에 `gray-400` 이하를 쓰지 않는다(흰 바탕 2.5:1) — 아이콘·navy 면
+  위 라벨(6.3:1)은 예외.
 
 ### WCAG 검증 쌍 (흰 바탕 `#ffffff`, WebAIM Contrast Checker)
 - `navy` 18.5:1 ✅ · `brand-blue` 5.9:1 ✅(AA) · `brand-blue-600` 위 흰 글자 6.95:1 ✅
+- `gray-500` 4.7:1 ✅ · `gray-400` 2.5:1 ⚠️ 텍스트 금지 · 다크 `gray-400` / `gray-800` 6.0:1 ✅
 - `cyan` 2.4:1 ⚠️ 텍스트 금지 · `gold` 2.0:1 ⚠️ 텍스트 금지 · `success` 2.9:1 ⚠️ 본문 금지 · `destructive` 3.8:1 ⚠️ 18px+ 굵은 글씨만
 - 작은 글씨에는 더 어두운 쉐이드(`brand-blue-700`, `gold-700`, `success-600`)를 쓴다.
 
@@ -336,7 +340,7 @@ Navy 를 넓게, 행동 색 하나를 좁게, 신호 색을 더 좁게 쓰는 �
 
 ### Inputs / Fields
 - **Style:** 흰 바탕(다크 `gray-900`, 계산기 패널은 `gray-700`) + `gray-300`(다크 `gray-700`) 1px 테두리, 6px 반경(계산기 8px),
-  14px 글씨, placeholder `gray-400`. 인증 화면 입력칸은 `py-3`(44px 터치 높이).
+  14px 글씨, placeholder `gray-500`(다크 `gray-400`, `src/index.css` base 층). 인증 화면 입력칸은 `py-3`(44px 터치 높이).
 - **Focus:** 테두리가 brand-blue 로 바뀌고 `ring-2 ring-brand-blue/40`.
 - **Error / Disabled:** 오류는 `ErrorAlert`(`role="alert"`, destructive 토큰), 성공 안내는 success + `role="status"`.
 - **Select:** `appearance-none` + lucide `ChevronDown`(`pointer-events-none`). 데이터 URI 화살표(HEX 하드코딩) 금지.
@@ -355,7 +359,7 @@ Navy 를 넓게, 행동 색 하나를 좁게, 신호 색을 더 좁게 쓰는 �
 - 결과 영역: amber-300 테두리 + amber-50 바탕(다크 `amber-900/20`) 12px 카드, 아이콘 + 굵은 제목 + 설명(`ZoneUnavailableNotice`).
   그 아래 **이 목적지를 견적할 수 있는 캐리어 버튼**(흰/`gray-900` 바탕 + amber-300 테두리, 8px)을 둔다 — 누르면 그 캐리어로 바뀌고
   결과·비교가 나타난다. 어느 캐리어도 없으면 버튼 대신 운영팀 문의 문구(`zone.unavailable.noneAvailable`).
-- 비교 카드 열: **숨기지 않고** amber-300 점선 테두리로 자리를 지킨다. 캐리어명은 `gray-400` 으로 강등.
+- 비교 카드 열: **숨기지 않고** amber-300 점선 테두리로 자리를 지킨다. 캐리어명은 `gray-500`(다크 `gray-400`)으로 강등.
 - 문구는 i18n 키(`zone.unavailable.*`, `comparison.noZone`, `calc.option.noZone`).
 
 ### 인증 화면 (§8.8)
@@ -442,12 +446,9 @@ SVG `stroke`/`fill` 처럼 Tailwind 클래스가 닿지 않는 곳만 HEX 를 �
 - **Don't** 클릭할 수 없는 행에 화살표를 두지 않는다.
 - **Don't** ASCA 의 오방색 등 다른 프로젝트 토큰을 참조하지 않는다.
 
-### 알려진 이탈 (정리 대상, 2026-11-30 측정)
-규칙은 위와 같고, 아래는 아직 규칙을 따르지 않는 코드다. 새 코드가 이것을 선례로 삼지 않는다.
-- `purple-*`·`violet-*`: `features/quote/components/UpsAddOnPanel.tsx` · `FedExAddOnPanel.tsx` · `PackingTypeInfo.tsx`,
-  `features/history/components/QuoteDetailModal.tsx`, `features/dashboard/components/AccountSettingsModal.tsx`, `components/layout/MobileLayout.tsx` 중 일부.
-- `rounded-2xl` 1곳, `shadow-2xl` 3곳(`components/ui/ConfirmDialog.tsx` 등 대화상자 — Overlay 는 `shadow-xl`), 임의 그림자
-  `shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]` 2곳(모바일 하단 바).
+### 알려진 이탈
+없음(2026-12-05 측정). 11-30 목록의 `purple-*`·`violet-*`, `rounded-2xl`·`shadow-2xl`·임의 그림자는 모두 정리됐다.
+새로 발견하면 여기 적는다.
 
 ## Maintenance
 
@@ -459,6 +460,8 @@ SVG `stroke`/`fill` 처럼 Tailwind 클래스가 닿지 않는 곳만 HEX 를 �
 - **변경 시 검증:** `npm run build` + `npx tsc --noEmit` + `npx vitest run`. 토큰 변경은 `.commit_message.txt` + 커밋.
 
 ### Changelog
+- **2.1.0** (2026-12-05) — 대비 수정 반영: 보조 텍스트 규칙(라이트 `gray-500`/`gray-600`, 다크 `gray-400`), placeholder
+  `gray-500`, 뷰 탭 `gray-600`, 강등 캐리어명 `gray-500`. WCAG 쌍에 gray 추가. 알려진 이탈 목록 비움.
 - **2.0.0** (2026-11-30) — `docs/02-design/DESIGN.md` → 루트 `DESIGN.md` 로 이동하고 공식 DESIGN.md 형식(프런트매터 토큰 +
   8개 표준 절)으로 재구성. Creative North Star "The Rate Desk", 서술형 색 이름(Night Apron Navy · Hangar Deep Blue ·
   Dispatch Blue · Signal Cyan · Priority Gold), 타이포그래피 역할 7종, 그림자 4단계, Named Rules 추가. 브랜드 표기를 병기 없는
