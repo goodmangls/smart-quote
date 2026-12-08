@@ -11,11 +11,9 @@ import {
 import { generatePDF } from '@/lib/pdfService';
 import {
   calculateQuote,
-  determineUpsZone,
-  determineDhlZone,
-  determineFedexZone,
   ZoneNotFoundError,
 } from '@/features/quote/services/calculationService';
+import { carriersWithZone } from '@/features/quote/services/zoneAvailability';
 import { ZoneUnavailableNotice } from '@/features/quote/components/ZoneUnavailableNotice';
 import { trackEvent, IntercomEvents } from '@/lib/intercom';
 import { MobileLayout } from '@/components/layout/MobileLayout';
@@ -76,15 +74,16 @@ const QuoteCalculator: React.FC<{ isPublic?: boolean }> = ({ isPublic = false })
   // is no fallback zone, so instead of a silently guessed rate the result
   // column shows an explicit "zone unavailable" notice.
   const activeCarrier = (input.overseasCarrier || 'UPS') as 'UPS' | 'DHL' | 'FEDEX';
-  const zoneUnavailable = useMemo(() => {
-    const resolveZone =
-      activeCarrier === 'DHL'
-        ? determineDhlZone
-        : activeCarrier === 'FEDEX'
-          ? determineFedexZone
-          : determineUpsZone;
-    return resolveZone(input.destinationCountry) === null;
-  }, [activeCarrier, input.destinationCountry]);
+  const zoneCarriers = useMemo(
+    () => carriersWithZone(input.destinationCountry),
+    [input.destinationCountry],
+  );
+  const zoneUnavailable = !zoneCarriers.includes(activeCarrier);
+  const switchCarrier = useCallback(
+    (carrier: 'UPS' | 'DHL' | 'FEDEX') =>
+      setInput((prev) => ({ ...prev, overseasCarrier: carrier })),
+    [],
+  );
 
   const result = useMemo<QuoteResult | null>(() => {
     if (zoneUnavailable) return null;
@@ -234,6 +233,7 @@ const QuoteCalculator: React.FC<{ isPublic?: boolean }> = ({ isPublic = false })
     setInput,
     result,
     zoneUnavailable,
+    zoneCarriers,
     onMarginChange: handleMarginChange,
     onDownloadPdf: handleDownloadPdf,
     onReset: handleReset,
@@ -298,6 +298,8 @@ const QuoteCalculator: React.FC<{ isPublic?: boolean }> = ({ isPublic = false })
                     <ZoneUnavailableNotice
                       carrier={activeCarrier}
                       country={input.destinationCountry}
+                      alternatives={zoneCarriers}
+                      onSwitchCarrier={switchCarrier}
                     />
                   )}
                   {result && (

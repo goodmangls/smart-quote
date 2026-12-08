@@ -3,6 +3,7 @@ import { QuoteInput, QuoteResult } from '@/types';
 import { InputSection } from '@/features/quote/components/InputSection';
 import { ResultSection } from '@/features/quote/components/ResultSection';
 import { ZoneUnavailableNotice } from '@/features/quote/components/ZoneUnavailableNotice';
+import type { ZoneCarrier } from '@/features/quote/services/zoneAvailability';
 import { Moon, Sun, Monitor, RotateCcw, FileDown, ChevronDown, Globe, Scale } from 'lucide-react';
 import { AdminWidgets } from '@/pages/components/AdminWidgets';
 import { CARRIER_BADGE_CLASS } from '@/config/carrier_metadata';
@@ -27,6 +28,8 @@ interface Props {
   result: QuoteResult | null;
   /** Destination has no zone in the selected carrier's table — show notice instead of result */
   zoneUnavailable?: boolean;
+  /** Carriers with a zone for the destination; offered when the selected one has none. */
+  zoneCarriers: readonly ZoneCarrier[];
   onMarginChange: (val: number) => void;
   onDownloadPdf: (currency?: 'krw' | 'usd') => void;
   onReset: () => void;
@@ -48,6 +51,7 @@ export const MobileLayout: React.FC<Props> = ({
   setInput,
   result,
   zoneUnavailable,
+  zoneCarriers,
   onMarginChange,
   onDownloadPdf,
   onReset,
@@ -179,8 +183,12 @@ export const MobileLayout: React.FC<Props> = ({
             <div id='result-section'>
               {!result && zoneUnavailable && (
                 <ZoneUnavailableNotice
-                  carrier={(input.overseasCarrier || 'UPS') as 'UPS' | 'DHL' | 'FEDEX'}
+                  carrier={(input.overseasCarrier || 'UPS') as ZoneCarrier}
                   country={input.destinationCountry}
+                  alternatives={zoneCarriers}
+                  onSwitchCarrier={(carrier) =>
+                    setInput((prev) => ({ ...prev, overseasCarrier: carrier }))
+                  }
                 />
               )}
               {result && (

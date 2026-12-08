@@ -4,10 +4,12 @@ export const PACKING_MATERIAL_BASE_COST = 15000; // per m2
 export const PACKING_LABOR_UNIT_COST = 50000; // per item
 
 // Transit Time Constants
+// Must match CARRIER_METADATA transit days and shared/test-fixtures/transit-days.json
+// (src/config/__tests__/transitDays.test.ts).
 export const TRANSIT_TIMES = {
   UPS: '2-4 Business Days',
   DHL: '2-4 Business Days',
-  FEDEX: '3-6 Business Days',
+  FEDEX: '2-4 Business Days',
 } as const;
 
 // Market Defaults
