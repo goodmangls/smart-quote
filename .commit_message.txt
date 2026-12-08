@@ -1,1 +1,1 @@
-📐 Update DESIGN.md to v2.1.0 to match the merged contrast and palette fixes
+🐛 Keep the unsent quote email when opening chat closes the detail modal

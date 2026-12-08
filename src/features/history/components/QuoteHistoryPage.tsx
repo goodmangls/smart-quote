@@ -26,7 +26,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { QuoteSearchBar } from './QuoteSearchBar';
 import { QuoteHistoryTable } from './QuoteHistoryTable';
 import { QuotePagination } from './QuotePagination';
-import { QuoteDetailModal } from './QuoteDetailModal';
+import { QuoteDetailModal, type EmailDraft } from './QuoteDetailModal';
 
 // A server message is shown as sent; our own fallbacks are stored as keys and
 // translated at render, so fetchList needn't depend on `t` (its identity would
@@ -53,6 +53,8 @@ export const QuoteHistoryPage: React.FC<QuoteHistoryPageProps> = ({ onDuplicate,
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<ListError | null>(null);
   const [selectedQuote, setSelectedQuote] = useState<QuoteDetail | null>(null);
+  // Unsent email text from a detail modal that closed to make way for the chat.
+  const [emailDraft, setEmailDraft] = useState<{ quoteId: number; draft: EmailDraft } | null>(null);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ id: number; refNo: string } | null>(null);
@@ -115,6 +117,13 @@ export const QuoteHistoryPage: React.FC<QuoteHistoryPageProps> = ({ onDuplicate,
     } finally {
       setIsLoadingDetail(false);
     }
+  };
+
+  const handleEmailDraftChange = (quoteId: number, draft: EmailDraft | null) => {
+    setEmailDraft((prev) => {
+      if (draft) return { quoteId, draft };
+      return prev?.quoteId === quoteId ? null : prev;
+    });
   };
 
   const handleDelete = (id: number, refNo: string) => {
@@ -356,7 +365,12 @@ export const QuoteHistoryPage: React.FC<QuoteHistoryPageProps> = ({ onDuplicate,
       {selectedQuote && (
         <QuoteDetailModal
           quote={selectedQuote}
-          onClose={() => setSelectedQuote(null)}
+          onClose={() => {
+            setSelectedQuote(null);
+            handleEmailDraftChange(selectedQuote.id, null);
+          }}
+          emailDraft={emailDraft?.quoteId === selectedQuote.id ? emailDraft.draft : undefined}
+          onEmailDraftChange={(draft) => handleEmailDraftChange(selectedQuote.id, draft)}
           onDuplicate={onDuplicate}
           onStatusChange={() => fetchList()}
           hideMargin={hideMargin}

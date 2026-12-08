@@ -26,6 +26,12 @@ import { QuoteCargoTable } from './QuoteCargoTable';
 import { QuoteCostBreakdown } from './QuoteCostBreakdown';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 
+export interface EmailDraft {
+  to: string;
+  name: string;
+  message: string;
+}
+
 interface Props {
   quote: QuoteDetail;
   onClose: () => void;
@@ -33,6 +39,9 @@ interface Props {
   hideMargin?: boolean;
   onDuplicate?: (quote: QuoteDetail) => void;
   onStatusChange?: (id: number, newStatus: QuoteStatus) => void;
+  /** Unsent email text kept by the parent from before the chat closed this modal. */
+  emailDraft?: EmailDraft;
+  onEmailDraftChange?: (draft: EmailDraft | null) => void;
 }
 
 const STATUS_FLOW: QuoteStatus[] = [
@@ -50,14 +59,16 @@ export const QuoteDetailModal: React.FC<Props> = ({
   hideMargin = true,
   onDuplicate,
   onStatusChange,
+  emailDraft,
+  onEmailDraftChange,
 }) => {
   const fmt = formatNum;
   const [currentStatus, setCurrentStatus] = useState<QuoteStatus>(quote.status);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [showEmailForm, setShowEmailForm] = useState(false);
-  const [emailTo, setEmailTo] = useState('');
-  const [emailName, setEmailName] = useState('');
-  const [emailMsg, setEmailMsg] = useState('');
+  const [showEmailForm, setShowEmailForm] = useState(!!emailDraft);
+  const [emailTo, setEmailTo] = useState(emailDraft?.to ?? '');
+  const [emailName, setEmailName] = useState(emailDraft?.name ?? '');
+  const [emailMsg, setEmailMsg] = useState(emailDraft?.message ?? '');
   const [emailSending, setEmailSending] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [shareLoading, setShareLoading] = useState(false);
@@ -72,6 +83,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
     try {
       await sendQuoteEmail(quote.id, emailTo, emailName || undefined, emailMsg || undefined);
       setEmailSent(true);
+      onEmailDraftChange?.(null);
       setCurrentStatus('sent');
       onStatusChange?.(quote.id, 'sent');
       toast('success', t('history.toast.emailSent').replace('{email}', emailTo));
@@ -98,6 +110,11 @@ export const QuoteDetailModal: React.FC<Props> = ({
     // The messenger opens outside this panel, so the focus trap would keep
     // keyboard users from reaching it. Close first.
     onClose();
+    // Closing unmounts the email form, so hand unsent text to the parent. After
+    // onClose, because a deliberate close discards the draft.
+    if (!emailSent && (emailTo || emailName || emailMsg)) {
+      onEmailDraftChange?.({ to: emailTo, name: emailName, message: emailMsg });
+    }
     showNewMessage(prefill);
   };
 
