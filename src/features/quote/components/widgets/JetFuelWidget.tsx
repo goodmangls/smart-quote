@@ -140,7 +140,7 @@ export const JetFuelWidget: React.FC = () => {
             <Fuel className='w-4 h-4 mr-2 text-warning-500' />
             {t('dashboard.jetFuel.title')}
           </h3>
-          <p className='text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 ml-6'>
+          <p className='text-xs text-gray-500 dark:text-gray-400 mt-0.5 ml-6'>
             {t('dashboard.jetFuel.subtitle')}
           </p>
         </div>
@@ -166,21 +166,21 @@ export const JetFuelWidget: React.FC = () => {
             {current && (
               <div className='flex items-end justify-between'>
                 <div>
-                  <span className='text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider'>
+                  <span className='text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                     {t('dashboard.jetFuel.current')}
                   </span>
                   <div className='flex items-baseline gap-1.5 mt-1'>
                     <span className='text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums'>
                       ${current.price.toFixed(3)}
                     </span>
-                    <span className='text-xs text-gray-400 dark:text-gray-500'>
+                    <span className='text-xs text-gray-500 dark:text-gray-400'>
                       {t('dashboard.jetFuel.perGal')}
                     </span>
                   </div>
                 </div>
                 {weekChange !== null && (
                   <div className='text-right'>
-                    <span className='text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider'>
+                    <span className='text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                       {t('dashboard.jetFuel.weekChange')}
                     </span>
                     <div
@@ -202,7 +202,7 @@ export const JetFuelWidget: React.FC = () => {
 
             {/* FSC Correlation Note */}
             <div className='bg-warning-50 dark:bg-warning-900/10 border border-warning-200 dark:border-warning-800/30 rounded-lg px-3 py-2'>
-              <p className='text-[11px] text-warning-700 dark:text-warning-400 leading-relaxed'>
+              <p className='text-xs text-warning-700 dark:text-warning-400 leading-relaxed'>
                 {t('dashboard.jetFuel.fscNote')}
               </p>
             </div>
@@ -213,7 +213,7 @@ export const JetFuelWidget: React.FC = () => {
                 href='https://www.eia.gov/petroleum/gasdiesel/'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='inline-flex items-center gap-1 text-[10px] text-gray-400 dark:text-gray-500 hover:text-brand-blue-500 dark:hover:text-brand-blue-400 transition-colors'
+                className='inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-brand-blue-500 dark:hover:text-brand-blue-400 transition-colors'
               >
                 {t('dashboard.jetFuel.source')}
                 <ExternalLink className='w-2.5 h-2.5' />

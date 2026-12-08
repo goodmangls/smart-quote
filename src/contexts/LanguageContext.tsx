@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
-import { Language, translations } from '../i18n/translations';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { LANGUAGE_TAGS, Language, translations } from '../i18n/translations';
 
 // Language auto-detection removed — English default for global partners
 // Admin can switch via language selector in header
@@ -12,6 +12,11 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+
+// EnglishOnly screens hold an English lock on the document language while
+// mounted. A counter (not a plain setter) because child effects run before
+// the provider's own effect, which would otherwise overwrite 'en'.
+const EnglishLockContext = createContext<(locked: boolean) => void>(() => {});
 
 type TranslationKey = keyof (typeof translations)['en'];
 
@@ -51,10 +56,23 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (key: TranslationKey): string => translate(language, key);
 
+  const [englishLocks, setEnglishLocks] = useState(0);
+  const lockEnglish = useCallback(
+    (locked: boolean) => setEnglishLocks((n) => n + (locked ? 1 : -1)),
+    [],
+  );
+
+  // WCAG 3.1.1: keep <html lang> in step with what is on screen.
+  useEffect(() => {
+    document.documentElement.lang = englishLocks > 0 ? 'en' : LANGUAGE_TAGS[language];
+  }, [language, englishLocks]);
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
-    </LanguageContext.Provider>
+    <EnglishLockContext.Provider value={lockEnglish}>
+      <LanguageContext.Provider value={{ language, setLanguage, t }}>
+        {children}
+      </LanguageContext.Provider>
+    </EnglishLockContext.Provider>
   );
 };
 
@@ -68,6 +86,11 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
  */
 export const EnglishOnly: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const outer = useContext(LanguageContext);
+  const lockEnglish = useContext(EnglishLockContext);
+  useEffect(() => {
+    lockEnglish(true);
+    return () => lockEnglish(false);
+  }, [lockEnglish]);
   const value: LanguageContextType = {
     language: 'en',
     setLanguage: outer?.setLanguage ?? (() => {}),

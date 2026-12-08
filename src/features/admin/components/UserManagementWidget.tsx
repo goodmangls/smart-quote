@@ -43,10 +43,10 @@ export const UserManagementWidget: React.FC = () => {
       {loading ? (
         <div className='flex items-center justify-center py-12'>
           <Loader2 className='w-6 h-6 animate-spin text-brand-blue-500' />
-          <span className='ml-2 text-gray-500'>Loading users...</span>
+          <span className='ml-2 text-gray-500 dark:text-gray-400'>Loading users...</span>
         </div>
       ) : error ? (
-        <div className='flex items-center justify-center py-12 text-red-500'>
+        <div className='flex items-center justify-center py-12 text-red-600'>
           <AlertCircle className='w-5 h-5 mr-2' />
           <span>{error}</span>
           <button onClick={fetchUsers} className='ml-3 text-sm underline hover:no-underline'>

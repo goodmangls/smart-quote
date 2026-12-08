@@ -31,7 +31,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('code')}
           >
             Code *
@@ -47,7 +47,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('carrier')}
           >
             Carrier
@@ -67,7 +67,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('name')}
           >
             Name (EN) *
@@ -83,7 +83,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('nameKo')}
           >
             Name (KO)
@@ -93,6 +93,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
             value={form.nameKo || ''}
             onChange={e => onUpdateForm('nameKo', e.target.value)}
             id={fieldId('nameKo')}
+            lang="ko"
             className="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
             placeholder="전쟁 위험 할증료"
           />
@@ -101,7 +102,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-3 gap-2">
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('chargeType')}
           >
             Type
@@ -118,7 +119,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('amount')}
           >
             Amount *
@@ -134,7 +135,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('zone')}
           >
             Zone
@@ -152,7 +153,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('countryCodes')}
           >
             Country Codes
@@ -168,7 +169,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('sourceUrl')}
           >
             Source URL
@@ -186,7 +187,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
       <div className="grid grid-cols-3 gap-2">
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('effectiveFrom')}
           >
             Effective From
@@ -201,7 +202,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         </div>
         <div>
           <label
-            className="block text-[10px] font-semibold text-gray-500 mb-0.5"
+            className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-0.5"
             htmlFor={fieldId('effectiveTo')}
           >
             Effective To
@@ -230,14 +231,14 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
         <button
           onClick={onSave}
           disabled={saving}
-          className="flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold bg-brand-blue-600 hover:bg-brand-blue-700 text-white rounded-lg transition-colors disabled:opacity-50"
+          className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold bg-brand-blue-600 hover:bg-brand-blue-700 text-white rounded-lg transition-colors disabled:opacity-50"
         >
           {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Save className="w-3 h-3" />}
           {editingId ? 'Update' : 'Create'}
         </button>
         <button
           onClick={onCancel}
-          className="flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+          className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
         >
           <X className="w-3 h-3" />
           Cancel

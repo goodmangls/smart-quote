@@ -62,6 +62,13 @@ describe('TargetMarginRulesWidget', () => {
     expect(screen.getByText('Target Margin Rules')).toBeInTheDocument();
   });
 
+  // Its strings are not translated yet, so it says so (WCAG 3.1.2): a Korean
+  // screen reader voice would otherwise read the English labels.
+  it('marks its untranslated English content as English', () => {
+    const { container } = render(<TargetMarginRulesWidget />);
+    expect(container.firstElementChild).toHaveAttribute('lang', 'en');
+  });
+
   it('shows rule count', () => {
     render(<TargetMarginRulesWidget />);
     expect(screen.getByText('(3)')).toBeInTheDocument();

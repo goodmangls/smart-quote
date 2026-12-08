@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { fetchLogisticsNews } from '@/api/noticeApi';
 import type { LogisticsNews } from '@/types/dashboard';
 

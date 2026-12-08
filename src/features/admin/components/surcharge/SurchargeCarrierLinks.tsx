@@ -11,7 +11,7 @@ export const SurchargeCarrierLinks: React.FC = () => {
           href={val.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[10px] font-medium text-brand-blue-600 dark:text-brand-blue-400 hover:text-brand-blue-700 dark:hover:text-brand-blue-300 transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-medium text-brand-blue-600 dark:text-brand-blue-400 hover:text-brand-blue-700 dark:hover:text-brand-blue-300 transition-colors"
         >
           <ExternalLink className="w-3 h-3" />
           {val.label}

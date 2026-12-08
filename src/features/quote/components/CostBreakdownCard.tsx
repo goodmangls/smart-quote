@@ -124,7 +124,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
           {canToggleCurrency && (
             <button
               onClick={() => setShowKRW((prev) => !prev)}
-              className='flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
+              className='flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
               aria-label='Toggle currency'
               title={t('quote.cost.toggleCurrency')}
             >
@@ -133,7 +133,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
             </button>
           )}
           {!hideMargin && (
-            <span className='text-[10px] font-bold px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-gray-600 dark:text-gray-300 uppercase tracking-wide'>
+            <span className='text-xs font-bold px-2 py-1 bg-gray-200 dark:bg-gray-600 rounded text-gray-600 dark:text-gray-300 uppercase tracking-wide'>
               {t('quote.cost.internal')}
             </span>
           )}
@@ -143,7 +143,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
       <div className='p-5 space-y-6 text-sm'>
         {/* 1. Base Rate + Margin + FSC */}
         <div>
-          <h4 className='text-xs font-bold text-gray-400 uppercase tracking-wider mb-3'>
+          <h4 className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3'>
             {t('quote.cost.freight')}
           </h4>
           <div className='space-y-3 pl-3 border-l-2 border-dashed border-gray-200 dark:border-gray-700'>
@@ -177,7 +177,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
                       className='focus:ring-brand-blue-500 focus:border-brand-blue-500 block w-full text-sm border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-white pr-6 py-1 text-right font-bold'
                       inputMode='decimal'
                     />
-                    <div className='pointer-events-none absolute inset-y-0 right-0 pr-2 flex items-center text-gray-500 text-xs'>
+                    <div className='pointer-events-none absolute inset-y-0 right-0 pr-2 flex items-center text-gray-500 dark:text-gray-400 text-xs'>
                       %
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
           (result.breakdown.carrierAddOnTotal ?? 0) > 0 ||
           result.breakdown.destDuty > 0) && (
           <div>
-            <h4 className='text-xs font-bold text-gray-400 uppercase tracking-wider mb-3'>
+            <h4 className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3'>
               {t('quote.cost.addOns')}
             </h4>
             <div className='space-y-3 pl-3 border-l-2 border-dashed border-amber-200 dark:border-amber-700'>
@@ -253,7 +253,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
                 result.breakdown.appliedSurcharges.map((s) => (
                   <div
                     key={s.code}
-                    className='flex justify-between items-center text-amber-600 dark:text-amber-500'
+                    className='flex justify-between items-center text-amber-700 dark:text-amber-500'
                   >
                     <div className='flex items-center'>
                       <Shield className='w-4 h-4 mr-2 flex-shrink-0' />
@@ -265,7 +265,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
                   </div>
                 ))}
               {(result.breakdown.intlManualSurge ?? 0) > 0 && (
-                <div className='flex justify-between items-center text-amber-600 dark:text-amber-500'>
+                <div className='flex justify-between items-center text-amber-700 dark:text-amber-500'>
                   <div className='flex items-center'>
                     <BoxSelect className='w-4 h-4 mr-2 flex-shrink-0' />
                     <span>{t('quote.cost.manualSurge')}</span>
@@ -283,7 +283,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
                     <div className='flex justify-between items-center text-gray-700 dark:text-gray-300'>
                       <div className='flex items-center'>
                         <Package
-                          className={`w-4 h-4 mr-2 flex-shrink-0 ${CARRIER_ADDON_ICON[result.carrier] ?? 'text-gray-400'}`}
+                          className={`w-4 h-4 mr-2 flex-shrink-0 ${CARRIER_ADDON_ICON[result.carrier] ?? 'text-gray-500 dark:text-gray-400'}`}
                         />
                         <span>
                           {t('quote.cost.carrierAddOns').replace('{carrier}', result.carrier)}
@@ -338,7 +338,7 @@ export const CostBreakdownCard: React.FC<Props> = ({
                   : formatUSD(result.totalQuoteAmountUSD)}
               </span>
               {!hideMargin && (
-                <span className='text-sm font-semibold text-gray-500 dark:text-gray-400 mt-0.5'>
+                <span className='text-sm font-semibold text-gray-600 dark:text-gray-400 mt-0.5'>
                   ({t('quote.approx')}{' '}
                   {showKRW
                     ? formatUSD(result.totalQuoteAmountUSD)

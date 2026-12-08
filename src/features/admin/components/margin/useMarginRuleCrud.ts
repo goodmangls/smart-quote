@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { useMarginRules } from '@/features/dashboard/hooks/useMarginRules';
 import {
   createMarginRule,
