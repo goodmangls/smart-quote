@@ -422,6 +422,14 @@ SVG `stroke`/`fill` 처럼 Tailwind 클래스가 닿지 않는 곳만 HEX 를 �
   클릭 후 `scrollend`(최대 1초)까지 클릭 대상 고정, 페이지 바닥에서는 마지막 섹션 활성, 활성 항목에 `aria-current="location"`.
 - 블러·글로우 전환 금지 — 투명도와 이동만.
 
+### 접기·탭·캐러셀 — 키보드 · ARIA · 진입 모션 (§10.3)
+세 패턴 모두 WAI-ARIA APG 를 따른다. 진입 모션은 `animate-enter-fade`(200ms, opacity + 4px 내려앉기, `tailwind.config.cjs`) 하나만 쓰고 **진입에만** 건다 — 닫힘·퇴장은 즉시. 사용처는 반드시 `motion-reduce:animate-none` 을 함께 단다. 포커스 링은 `focus-visible:ring-2 focus-visible:ring-brand-blue-500`(행 전체 버튼은 `ring-inset`).
+
+- **접기 (`CollapsibleSection`)** — 버튼이 제목(`h4`) **안에** 있다(반대 금지). `aria-expanded` + `aria-controls`, 패널은 항상 존재하고 `hidden` 으로 숨긴다(참조가 끊기지 않게). 자식은 **열렸을 때만 마운트**한다 — 관리자 위젯이 마운트 시 조회하기 때문. 셰브런은 하나를 `rotate-90` 으로 돌린다.
+  - ⚠️ **패널이 자기 Suspense 경계를 가진다.** 자식이 `React.lazy` 인데 공용 경계 하나(`AdminWidgets`)로 새면, 섹션을 여는 순간 **모든 섹션이 숨겨지고 포커스가 `<body>` 로 떨어진다**(2026-10-05 실측). 경계를 위로 올리지 말 것.
+- **탭 (`NavigationTabs`)** — `role="tablist"` 는 `<nav>` 가 아니라 `<div>` 에 단다(랜드마크를 덮어쓰지 않게). 탭 정지점은 하나(roving `tabIndex`), `←/→`(순환)·`Home/End` 로 이동과 동시에 선택(자동 활성화 — 뷰가 둘뿐이고 전환이 가볍다). 두 탭은 같은 패널(`VIEW_PANEL_ID`, `QuoteCalculator`)을 가리키고 패널의 `aria-labelledby` 가 선택된 탭을 따른다.
+- **캐러셀 (`WeatherWidget`)** — 자동 회전은 WCAG 2.2.2 때문에 **멈출 수 있어야** 한다: 헤더의 정지/재생 버튼(회전 컨트롤이 탭 순서상 첫 번째). 포인터가 올라와 있거나 키보드 포커스가 안에 있는 동안, 탭이 백그라운드일 때도 멈춘다. 동작 줄이기는 **정지 상태로 시작**한다. 페이지 묶음은 `role="group"` + `aria-roledescription="slide"` + `"1 of 8"`, 래퍼의 `aria-live` 는 회전 중 `off`·정지 시 `polite`. 점은 8px 로 보이되 버튼은 24px(WCAG 2.5.8), 현재 점은 `aria-current`. 한 페이지에 다 들어가면 캐러셀 의미를 아예 붙이지 않는다.
+
 ## Do's and Don'ts
 
 (v1.x 의 §11. 코드 주석의 "§11" 은 이 절을 가리킨다.)
@@ -460,6 +468,7 @@ SVG `stroke`/`fill` 처럼 Tailwind 클래스가 닿지 않는 곳만 HEX 를 �
 - **변경 시 검증:** `npm run build` + `npx tsc --noEmit` + `npx vitest run`. 토큰 변경은 `.commit_message.txt` + 커밋.
 
 ### Changelog
+- **2.2.0** (2026-12-08) — §10.3 접기·탭·캐러셀의 키보드·ARIA·진입 모션 규칙 신설, `animate-enter-fade` 추가.
 - **2.1.0** (2026-12-05) — 대비 수정 반영: 보조 텍스트 규칙(라이트 `gray-500`/`gray-600`, 다크 `gray-400`), placeholder
   `gray-500`, 뷰 탭 `gray-600`, 강등 캐리어명 `gray-500`. WCAG 쌍에 gray 추가. 알려진 이탈 목록 비움.
 - **2.0.0** (2026-11-30) — `docs/02-design/DESIGN.md` → 루트 `DESIGN.md` 로 이동하고 공식 DESIGN.md 형식(프런트매터 토큰 +
