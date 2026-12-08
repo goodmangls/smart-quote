@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:07:03+00:00",
+  "title": "Design System: BridgeLogis",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "secondary",
+        "displayName": "Night Apron Navy",
+        "tonalRamp": [
+          "#050b14",
+          "#0A1628",
+          "#152347",
+          "#24365e",
+          "#3a4d77",
+          "#5b6c91",
+          "#8592ad",
+          "#b4bccc",
+          "#dde1e8",
+          "#f2f4f7"
+        ]
+      },
+      "deep-blue": {
+        "role": "secondary",
+        "displayName": "Hangar Deep Blue",
+        "tonalRamp": [
+          "#0A1628",
+          "#152347",
+          "#1f3160",
+          "#2c4079",
+          "#3f5492",
+          "#5c6fa9",
+          "#8291c0",
+          "#aab5d6",
+          "#d2d9eb",
+          "#eef1f8"
+        ]
+      },
+      "brand-blue": {
+        "role": "primary",
+        "displayName": "Dispatch Blue",
+        "tonalRamp": [
+          "#030c15",
+          "#06182a",
+          "#0b2d54",
+          "#11437d",
+          "#1759a7",
+          "#1D6FD1",
+          "#549fe8",
+          "#7fb7ee",
+          "#aacff4",
+          "#d5e7fa",
+          "#eef5fd"
+        ]
+      },
+      "cyan": {
+        "role": "tertiary",
+        "displayName": "Signal Cyan",
+        "tonalRamp": [
+          "#00242b",
+          "#004857",
+          "#006c82",
+          "#0090ad",
+          "#00B4D8",
+          "#33c7ed",
+          "#66daf3",
+          "#99e6f7",
+          "#ccf3fb",
+          "#e6f9fd"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Priority Gold",
+        "tonalRamp": [
+          "#2e220b",
+          "#5d4316",
+          "#8b6522",
+          "#ba862d",
+          "#E8A838",
+          "#efb344",
+          "#f3c673",
+          "#f7d9a1",
+          "#fbecd0",
+          "#fdf6e8"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Cleared Emerald",
+        "tonalRamp": [
+          "#022c22",
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#6ee7b7",
+          "#a7f3d0",
+          "#d1fae5",
+          "#ecfdf5"
+        ]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Hold Amber",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fcd34d",
+          "#fde68a",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "destructive": {
+        "role": "semantic",
+        "displayName": "Reject Red",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fca5a5",
+          "#fecaca",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "info": {
+        "role": "semantic",
+        "displayName": "Notice Blue (= Dispatch Blue)",
+        "tonalRamp": [
+          "#030c15",
+          "#06182a",
+          "#0b2d54",
+          "#11437d",
+          "#1759a7",
+          "#1D6FD1",
+          "#549fe8",
+          "#7fb7ee",
+          "#aacff4",
+          "#d5e7fa",
+          "#eef5fd"
+        ]
+      },
+      "gray-50": {
+        "role": "neutral",
+        "displayName": "Neutral Gray scale",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#171717",
+          "#262626",
+          "#404040",
+          "#525252",
+          "#737373",
+          "#a3a3a3",
+          "#d4d4d4",
+          "#e5e5e5",
+          "#f5f5f5",
+          "#fafafa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only; 36→48→60px responsive."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Auth h1 and page titles; 24→30px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Welcome banner, section and shared-quote titles."
+      },
+      "widget-title": {
+        "displayName": "Widget Title",
+        "purpose": "Dashboard/admin widget headers, paired with a 16px icon."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Forms, tables, descriptions; 16px on mobile inputs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase dt labels, table headers, badges; the most used size."
+      },
+      "amount": {
+        "displayName": "Amount",
+        "purpose": "Quote totals; always tabular-nums."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 2px 0 rgba(0,0,0,0.05)",
+        "purpose": "Widget/document cards, active tab, primary button (shadow-sm)."
+      },
+      {
+        "name": "raised",
+        "value": "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)",
+        "purpose": "Hover on clickable cards only, with -2px lift (shadow-md)."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
+        "purpose": "Dropdowns, account menu, toasts (shadow-lg)."
+      },
+      {
+        "name": "overlay",
+        "value": "0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)",
+        "purpose": "Dialogs and modals (shadow-xl)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "color/background-color 200ms",
+        "purpose": "Default state transitions; color only."
+      },
+      {
+        "name": "enter",
+        "value": "opacity + translateY(12px), 500ms ease-out, 80ms stagger",
+        "purpose": "Scroll entrance on landing; off under reduced motion."
+      },
+      {
+        "name": "carousel",
+        "value": "opacity crossfade 1s every 6s",
+        "purpose": "Hero/auth photo slideshow."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "global": "ring 2px rgba(0,180,216,0.5) with 1px offset (white / gray-950)",
+      "controls": "ring 2px rgba(29,111,209,0.4–0.5)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single action color; one per section.",
+      "html": "<button class=\"ds-btn-primary\">Save Quote</button>",
+      "css": ".ds-btn-primary { font-family: Geist, ui-sans-serif, system-ui, sans-serif; background: #1D6FD1; color: #fff; padding: 8px 16px; border: 0; border-radius: 8px; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: pointer; transition: background-color 0.2s; } .ds-btn-primary:hover { background: #1759a7; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(29,111,209,0.5); } .ds-btn-primary:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Bordered alternative path (e.g. magic link).",
+      "html": "<button class=\"ds-btn-secondary\">Email me a link</button>",
+      "css": ".ds-btn-secondary { font-family: Geist, ui-sans-serif, system-ui, sans-serif; background: #fff; color: #404040; padding: 12px 16px; border: 1px solid #d4d4d4; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.2s; } .ds-btn-secondary:hover { background: #fafafa; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(29,111,209,0.5); }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field; border turns Dispatch Blue on focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-w\">Weight (kg)<input id=\"ds-w\" class=\"ds-input\" placeholder=\"5.0\"></label>",
+      "css": ".ds-label { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: block; font-size: 14px; font-weight: 500; color: #404040; } .ds-input { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: block; width: 240px; margin-top: 6px; padding: 12px 14px; background: #fff; color: #171717; border: 1px solid #d4d4d4; border-radius: 6px; font-size: 14px; transition: border-color 0.2s, box-shadow 0.2s; } .ds-input::placeholder { color: #a3a3a3; } .ds-input:focus { outline: none; border-color: #1D6FD1; box-shadow: 0 0 0 2px rgba(29,111,209,0.4); }"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab-active",
+      "description": "Pill track; only the active tab gets a white face.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab is-active\" role=\"tab\" aria-selected=\"true\">Calculator</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">History</button></div>",
+      "css": ".ds-tabs { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: inline-flex; background: #f5f5f5; border-radius: 8px; padding: 2px; } .ds-tab { font-family: Geist, ui-sans-serif, system-ui, sans-serif; padding: 6px 12px; border: 0; background: transparent; color: #737373; font-size: 12px; font-weight: 500; border-radius: 6px; cursor: pointer; transition: color 0.2s; } .ds-tab:hover { color: #404040; } .ds-tab.is-active { background: #fff; color: #1759a7; box-shadow: 0 1px 2px rgba(0,0,0,0.05); } .ds-tab:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(0,180,216,0.5); }"
+    },
+    {
+      "name": "Status & Premium Badges",
+      "kind": "chip",
+      "refersTo": "badge-status-success",
+      "description": "Semantic -100 face with -800 text; premium uses gold.",
+      "html": "<span class=\"ds-badge ds-badge-ok\">Saved</span> <span class=\"ds-badge ds-badge-gold\">Premium</span>",
+      "css": ".ds-badge { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 9999px; font-size: 12px; font-weight: 500; } .ds-badge-ok { background: #d1fae5; color: #065f46; } .ds-badge-gold { background: #fbecd0; color: #8b6522; font-weight: 700; }"
+    },
+    {
+      "name": "Widget Card",
+      "kind": "card",
+      "refersTo": "card-widget",
+      "description": "Dashboard standard: icon + bold title header strip, bordered white face.",
+      "html": "<section class=\"ds-widget\"><header class=\"ds-widget-h\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/></svg>FSC Rates</header><dl class=\"ds-widget-b\"><dt>UPS</dt><dd>46.50%</dd><dt>DHL</dt><dd>48.00%</dd></dl></section>",
+      "css": ".ds-widget { font-family: Geist, ui-sans-serif, system-ui, sans-serif; width: 280px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); } .ds-widget-h { display: flex; align-items: center; gap: 8px; padding: 16px 20px; background: #fafafa; border-bottom: 1px solid #f5f5f5; color: #404040; font-size: 14px; font-weight: 700; } .ds-widget-b { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0; padding: 16px; font-size: 14px; } .ds-widget-b dt { color: #737373; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; } .ds-widget-b dd { margin: 0; color: #171717; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Zone Unavailable Notice",
+      "kind": "custom",
+      "refersTo": "notice-zone-unavailable",
+      "description": "A coverage state, not an error: amber, never destructive.",
+      "html": "<div class=\"ds-zone\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg><div><strong>Zone unavailable</strong><p>This carrier has no published zone for the destination.</p></div></div>",
+      "css": ".ds-zone { font-family: Geist, ui-sans-serif, system-ui, sans-serif; display: flex; gap: 12px; width: 320px; padding: 16px; background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; } .ds-zone strong { display: block; color: #92400e; font-size: 14px; font-weight: 700; } .ds-zone p { margin: 4px 0 0; color: #b45309; font-size: 14px; }"
+    },
+    {
+      "name": "Shared Quote Document",
+      "kind": "card",
+      "refersTo": "quote-document",
+      "description": "Paper-like quote: dl labels, tabular total, no gradient emphasis.",
+      "html": "<article class=\"ds-doc\"><p class=\"ds-doc-k\">Quote</p><h1 class=\"ds-doc-ref\">SQ-2026-0142</h1><div class=\"ds-doc-total\"><span>Total (DAP)</span><strong>₩ 412,300</strong></div><footer class=\"ds-doc-f\">Valid 7 days. Rates include FSC.</footer></article>",
+      "css": ".ds-doc { font-family: Geist, ui-sans-serif, system-ui, sans-serif; width: 320px; background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05); } .ds-doc-k { margin: 20px 20px 0; color: #737373; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; } .ds-doc-ref { margin: 4px 20px 16px; color: #171717; font-size: 20px; font-weight: 600; } .ds-doc-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 20px; border-top: 1px solid #e5e5e5; color: #525252; font-size: 14px; } .ds-doc-total strong { color: #171717; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-doc-f { padding: 12px 20px; background: #fafafa; color: #737373; font-size: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rate Desk",
+    "overview": "BridgeLogis 는 정확한 요율표를 다루는 업무 책상이다. 화면의 주인공은 숫자 — 운임, FSC, 존, 합계 — 이고, 나머지는 그 숫자를\n믿게 만드는 장치다. 밤 비행장 같은 navy 가 안정감의 바탕을 깔고, Dispatch Blue 는 \"지금 누를 것\"에만, Signal Cyan 은\n브랜드 신호에만, Priority Gold 는 드문 강조에만 쓴다. 색이 많아질수록 숫자가 덜 믿긴다.\n\n밀도는 업무 도구답게 촘촘하다. 본문은 14px, 라벨은 12px 대문자 자간이 기본이고, 큰 글씨는 랜딩 헤드라인과 견적 합계에만\n허락한다. 면은 흰색(다크: 중립 회색) 위에 얇은 테두리로 나뉘고, 그림자는 거의 쓰지 않는다. 상태 변화는 색으로만 말하고\n크기·튀어오름으로 말하지 않는다 — 정확하고 차분하게.\n\n확인된 거부: 그라디언트 텍스트, 블러 광원, 글래스(`backdrop-blur`) 층, cyan 배경 버튼, 브랜드 팔레트 밖의 보라·남색 계열,\n카드마다 온도가 다른 파란 다크 서피스. 모두 실제로 화면에 있었다가 제거된 것들이다(Changelog 참조).",
+    "keyCharacteristics": [
+      "숫자가 주인공: 금액은 `tabular-nums`, 합계는 크기와 위계로 강조하고 색 배경으로 강조하지 않는다.",
+      "Navy 바탕 + 한 가지 행동 색(brand-blue). Cyan·Gold 는 신호와 강조로만.",
+      "테두리 우선, 그림자 최소. 다크 모드는 그림자 대신 테두리.",
+      "라이트·다크 두 테마가 모두 1급. 모든 컴포넌트는 `dark:` 변형과 함께 작성한다.",
+      "반경 4단계(6 / 8 / 12px / full), 임의값 없음.",
+      "Geist 단일 패밀리."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Color Rule",
+        "body": "\"누를 수 있다\"는 신호는 brand-blue 하나뿐이다. cyan·gold·semantic 색으로 버튼을 칠하지 않는다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal-Not-Text Rule",
+        "body": "cyan·gold·success·destructive 기본값은 흰 바탕 본문 텍스트에 쓰지 않는다. 텍스트가 필요하면 -700 쉐이드.",
+        "section": "colors"
+      },
+      {
+        "name": "The Carrier Hue Rule",
+        "body": "UPS = amber, DHL = yellow, FedEx = cyan. 한 화면 어디서든 같은 캐리어는 같은 색이다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palette Fence Rule",
+        "body": "`blue-*`·`sky-*`·`purple-*`·`indigo-*`·`violet-*`·`pink-*` 는 쓰지 않는다. 범주가 더 필요하면 텍스트로 구분한다(§8.11).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "금액·무게·비율이 세로로 늘어서는 곳은 전부 `tabular-nums`. 자릿수가 흔들리면 정확성이 흔들려 보인다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Big-Type Budget Rule",
+        "body": "30px 이상은 랜딩 헤드라인·통계 수치·견적 합계에만. 업무 화면에서 큰 글씨로 강조하지 않는다.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-First Rule",
+        "body": "경계는 테두리가 먼저다. 그림자로 면을 나누지 않는다.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "`shadow-lg` 이상은 실제로 콘텐츠 위에 뜬 층에만. 페이지에 붙은 카드에는 쓰지 않는다.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Four Radii Rule",
+        "body": "반경은 6·8·12px·full 네 가지뿐. `rounded-2xl`·`rounded-3xl`·`rounded-[Npx]` 금지.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** 새 컴포넌트를 Brand(navy · deep-blue · brand-blue · cyan · gold) 또는 Semantic(success · warning · destructive · info) 토큰으로만 만든다. 토큰이 없으면 임의 값을 만들지 말고 이 문서를 먼저 고친다.",
+      "**Do** 모든 컴포넌트를 `dark:` 변형과 함께 작성하고, 새 색 조합마다 WCAG AA 4.5:1 을 측정한다.",
+      "**Do** 주 버튼 hover 는 더 진하게(`brand-blue-600`).",
+      "**Do** 금액은 `tabular-nums`, 합계는 크기와 위계로 강조한다.",
+      "**Do** 차트 HEX 는 `CHART_COLORS` 로만 참조한다.",
+      "**Do** 반경은 6 / 8 / 12px / full, 그림자는 Rest·Raised·Floating·Overlay 네 단계 안에서 고른다."
+    ],
+    "donts": [
+      "**Don't** `jways-*`·`accent-*` 레거시나 Tailwind 기본 `blue-*`·`sky-*`·`purple-*`·`indigo-*`·`violet-*`·`pink-*` 를 쓰지 않는다.",
+      "**Don't** cyan·gold·success·destructive 기본값을 흰 바탕 본문 텍스트 색으로 쓰지 않는다.",
+      "**Don't** 색상을 인라인 HEX 로 하드코딩하지 않는다(`style={{color:'#1D6FD1'}}` 금지, 차트·범례 점 제외).",
+      "**Don't** 프리미엄 강조에 warning 을 쓰지 않는다 — gold 를 쓴다.",
+      "**Don't** 한 섹션에 primary CTA 를 두 개 두지 않는다. cyan 바탕 버튼을 만들지 않는다.",
+      "**Don't** 그라디언트 텍스트, 블러 광원, 글래스(`backdrop-blur`) 층을 쓰지 않는다. 대화상자 뒤 scrim 은 예외.",
+      "**Don't** `rounded-2xl`·`rounded-3xl`·`rounded-[Npx]`, `shadow-2xl`·임의 그림자를 쓰지 않는다.",
+      "**Don't** 다크 카드에 파란 서피스(`dark:bg-brand-blue-800/900`)를 깔지 않는다.",
+      "**Don't** 클릭할 수 없는 행에 화살표를 두지 않는다.",
+      "**Don't** ASCA 의 오방색 등 다른 프로젝트 토큰을 참조하지 않는다."
+    ]
+  }
+}

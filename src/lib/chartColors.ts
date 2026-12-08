@@ -2,7 +2,7 @@
  * Chart color constants — SVG/Canvas 등 Tailwind 클래스로 접근 불가한 영역 전용.
  * 값은 tailwind.config.cjs 의 토큰과 동일하게 유지한다.
  *
- * 참조: docs/02-design/DESIGN.md §9 Charts
+ * 참조: DESIGN.md §9 Charts
  */
 export const CHART_COLORS = {
   /** BridgeLogis brand-blue DEFAULT (#1D6FD1) — UPS, 주요 라인 */

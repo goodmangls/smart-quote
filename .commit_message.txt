@@ -1,1 +1,1 @@
-🐛 Unify carrier transit to 2-4 days across UI and saved quotes, fix Fastest tie, offer carriers when zone is unavailable
+📐 Update DESIGN.md to v2.1.0 to match the merged contrast and palette fixes
