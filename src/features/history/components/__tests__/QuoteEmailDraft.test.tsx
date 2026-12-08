@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitForElementToBeRemoved } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -20,7 +20,10 @@ vi.mock('@/lib/intercom', () => ({ showNewMessage: vi.fn() }));
 // The table is not under test; one button is enough to open the detail.
 vi.mock('../QuoteHistoryTable', () => ({
   QuoteHistoryTable: ({ onView }: { onView: (id: number) => void }) => (
-    <button onClick={() => onView(7)}>open quote</button>
+    <>
+      <button onClick={() => onView(7)}>open quote</button>
+      <button onClick={() => onView(8)}>open other quote</button>
+    </>
   ),
 }));
 
@@ -81,7 +84,7 @@ describe('unsent quote email', () => {
       quotes: [],
       pagination: { totalCount: 0, totalPages: 0, currentPage: 1, perPage: 20 },
     });
-    vi.mocked(quoteApi.getQuote).mockResolvedValue(quote);
+    vi.mocked(quoteApi.getQuote).mockImplementation(async (id) => ({ ...quote, id }));
   });
 
   it('comes back when the quote is reopened after the chat closed it', async () => {
@@ -91,6 +94,17 @@ describe('unsent quote email', () => {
     await user.click(screen.getByText('open quote'));
     expect(await screen.findByPlaceholderText(t('history.email.to'))).toHaveValue('a@b.co');
     expect(screen.getByPlaceholderText(t('history.email.message'))).toHaveValue('hello');
+  });
+
+  it('is kept per quote', async () => {
+    const user = await typeDraft();
+    await user.click(screen.getByRole('button', { name: t('history.detail.askLabel') }));
+    await user.click(screen.getByText('open other quote'));
+    await user.click(await screen.findByRole('button', { name: t('history.detail.emailLabel') }));
+    await user.type(screen.getByPlaceholderText(t('history.email.to')), 'x@y.co');
+    await user.click(screen.getByRole('button', { name: t('history.detail.askLabel') }));
+    await user.click(screen.getByText('open quote'));
+    expect(await screen.findByPlaceholderText(t('history.email.to'))).toHaveValue('a@b.co');
   });
 
   it('is discarded when the user closes the quote', async () => {
@@ -106,9 +120,13 @@ describe('unsent quote email', () => {
     const user = await typeDraft();
     await user.click(screen.getByRole('button', { name: t('history.email.send') }));
     await screen.findByText(t('history.email.sent'));
+    // The "Sent!" state resets after 2s; sent text must not become a draft then.
+    await waitForElementToBeRemoved(() => screen.queryByText(t('history.email.sent')), {
+      timeout: 4000,
+    });
     await user.click(screen.getByRole('button', { name: t('history.detail.askLabel') }));
     await user.click(screen.getByText('open quote'));
     await screen.findByRole('dialog');
     expect(screen.queryByPlaceholderText(t('history.email.to'))).toBeNull();
-  });
+  }, 15_000);
 });
