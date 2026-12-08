@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { FileText } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { listQuotes } from '@/api/quoteApi';
@@ -51,7 +51,7 @@ export const QuoteHistoryCompact: React.FC = () => {
   if (quotes.length === 0) {
     return (
       <div className='flex flex-col items-center justify-center py-10 px-4 text-center'>
-        <span className='inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-400 dark:bg-gray-700/60 dark:text-gray-500 mb-3'>
+        <span className='inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gray-100 text-gray-400 dark:bg-gray-700/60 dark:text-gray-400 mb-3'>
           <FileText aria-hidden='true' className='w-5 h-5' />
         </span>
         <p className='text-sm text-gray-500 dark:text-gray-400'>{t('dashboard.noQuotes')}</p>

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { API_URL, AUTH_EXPIRED_EVENT } from '@/api/apiClient';
 import {
   clearAllTokens,

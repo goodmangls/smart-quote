@@ -8,7 +8,7 @@ vi.mock('@/api/eiaApi', () => ({
   fetchJetFuelPrices: (...args: unknown[]) => mockFetchJetFuelPrices(...args),
 }));
 
-vi.mock('@sentry/browser', () => ({
+vi.mock('@/lib/errorReporting', () => ({
   captureException: vi.fn(),
 }));
 

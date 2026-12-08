@@ -87,6 +87,20 @@ describe('AccountMenu', () => {
     expect(onLogout).toHaveBeenCalledTimes(1);
   });
 
+  it('hands focus to the trigger before running the action', () => {
+    // The settings dialog records document.activeElement on open and restores
+    // it on close. The menu item unmounts with the menu, so unless focus is on
+    // the trigger by then, closing the dialog drops focus to <body>.
+    let focusedDuringAction: Element | null = null;
+    onOpenSettings.mockImplementationOnce(() => {
+      focusedDuringAction = document.activeElement;
+    });
+    renderMenu();
+    fireEvent.click(trigger());
+    fireEvent.click(screen.getByRole('menuitem', { name: 'settings.account.title' }));
+    expect(focusedDuringAction).toBe(trigger());
+  });
+
   it('opens from the keyboard with ArrowDown', () => {
     renderMenu();
     fireEvent.keyDown(trigger(), { key: 'ArrowDown' });

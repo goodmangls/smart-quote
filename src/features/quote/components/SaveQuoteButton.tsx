@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteInput, QuoteResult } from '@/types';
 import { saveQuote } from '@/api/quoteApi';
 import { sendQuoteSlackNotification } from '@/lib/slackNotification';
@@ -8,6 +8,8 @@ import { Save, Check, Loader2, ExternalLink } from 'lucide-react';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/contexts/AuthContext';
+import { formatKRW, formatUSD } from '@/lib/format';
+import { isKoreanNationality } from '@/pages/quoteAccess';
 
 interface Props {
   input: QuoteInput;
@@ -43,13 +45,29 @@ export const SaveQuoteButton: React.FC<Props> = ({ input, result, onSaved }) => 
       setShowNotes(false);
       setNotes('');
       toast('success', `Quote saved: ${detail.referenceNo}`);
+      // The server prices a non-admin's saved quote at their margin rule. If the
+      // page had not finished resolving that rule (or the lookup failed and it
+      // fell back), the saved price is not the one on screen — say which was kept.
+      // KRW is only shown to Korean accounts (and admins), matching the result panel.
+      if (result && Number(detail.totalQuoteAmount) !== result.totalQuoteAmount) {
+        const savedAmount =
+          user?.role === 'admin' || isKoreanNationality(user?.nationality)
+            ? formatKRW(Number(detail.totalQuoteAmount))
+            : formatUSD(Number(detail.totalQuoteAmountUSD));
+        toast(
+          'warning',
+          `${detail.referenceNo} was saved at ${savedAmount} — your margin rule was applied when saving, so it differs from the amount shown. Check the saved quote in History.`,
+        );
+      }
       // Notify Intercom so operator-side auto-messages and segments
       // can react to saved quotes (e.g., "first save" congrats).
       trackEvent(IntercomEvents.QuoteSaved, {
         reference_no: detail.referenceNo,
         carrier: input.overseasCarrier,
         destination: input.destinationCountry,
-        total_krw: result?.totalQuoteAmount ?? 0,
+        // The saved amount, not the on-screen one — the server may have re-priced
+        // a member's quote at their margin rule (see the warning above).
+        total_krw: Number(detail.totalQuoteAmount ?? result?.totalQuoteAmount ?? 0),
         is_duplicate: isDuplicate,
       });
       if (user && user.role === 'member' && !isDuplicate) {
@@ -132,7 +150,7 @@ export const SaveQuoteButton: React.FC<Props> = ({ input, result, onSaved }) => 
               setShowNotes(false);
               setNotes('');
             }}
-            className='text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
+            className='text-xs text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'
           >
             Cancel
           </button>
@@ -178,7 +196,7 @@ export const SaveQuoteButton: React.FC<Props> = ({ input, result, onSaved }) => 
       title={!isValid ? 'Enter cargo and destination first' : 'Save this quote'}
       className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${
         !isValid
-          ? 'text-gray-400 dark:text-gray-400 border border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-50'
+          ? 'text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 cursor-not-allowed opacity-50'
           : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-300 dark:border-gray-600'
       }`}
     >

@@ -23,7 +23,7 @@ module Calculators
         intl_base: fedex_base,
         intl_war_risk: fedex_war_risk,
         applied_zone: zone_info[:label],
-        transit_time: "FedEx IP 3-6 Days"
+        transit_time: "FedEx IP #{Constants::Rates.transit_range("FEDEX")}"
       }
     end
 

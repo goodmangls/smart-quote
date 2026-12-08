@@ -59,6 +59,28 @@ describe('assignBadges', () => {
     expect(hasGreenest).toBe(false);
   });
 
+  it('breaks a fastest tie on the shorter maximum, not on list order', () => {
+    // UPS 2-5 vs DHL 2-4: same minimum, DHL promises less. The old reducer
+    // handed the badge to whichever carrier came first.
+    const items = [
+      makeItem({ carrier: 'UPS', transitDaysMin: 2, transitDaysMax: 5 }),
+      makeItem({ carrier: 'DHL', transitDaysMin: 2, transitDaysMax: 4 }),
+    ];
+    const result = assignBadges(items);
+    expect(result[1].badges).toContain('fastest');
+    expect(result[0].badges).not.toContain('fastest');
+  });
+
+  it('awards no fastest badge when the best transit range is shared', () => {
+    const items = [
+      makeItem({ carrier: 'UPS', transitDaysMin: 2, transitDaysMax: 4 }),
+      makeItem({ carrier: 'DHL', transitDaysMin: 2, transitDaysMax: 4 }),
+      makeItem({ carrier: 'FEDEX', transitDaysMin: 3, transitDaysMax: 6 }),
+    ];
+    const result = assignBadges(items);
+    expect(result.some((r) => r.badges.includes('fastest'))).toBe(false);
+  });
+
   it('awards greenest to the only non-null co2 item', () => {
     const items = [
       makeItem({ carrier: 'UPS', co2Kg: null }),
@@ -85,6 +107,14 @@ describe('rankCarriers', () => {
   it('sorts by transit ascending', () => {
     const result = rankCarriers(items, 'transit');
     expect(result.map(r => r.carrier)).toEqual(['DHL', 'UPS', 'FEDEX']);
+  });
+
+  it('breaks a transit sort tie on the shorter maximum', () => {
+    const tied = [
+      makeItem({ carrier: 'UPS', transitDaysMin: 2, transitDaysMax: 5 }),
+      makeItem({ carrier: 'DHL', transitDaysMin: 2, transitDaysMax: 4 }),
+    ];
+    expect(rankCarriers(tied, 'transit').map((r) => r.carrier)).toEqual(['DHL', 'UPS']);
   });
 
   it('sorts by co2 ascending with null values last', () => {

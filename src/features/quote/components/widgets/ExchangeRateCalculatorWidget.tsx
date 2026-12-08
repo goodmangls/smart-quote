@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Calculator, ArrowRightLeft } from 'lucide-react';
 import { useExchangeRates } from '@/features/dashboard/hooks/useExchangeRates';
 
 export const ExchangeRateCalculatorWidget: React.FC = () => {
+  const fid = useId();
   const { t } = useLanguage();
   const { data, loading } = useExchangeRates();
 
@@ -50,10 +51,10 @@ export const ExchangeRateCalculatorWidget: React.FC = () => {
         <div className="space-y-4">
           {/* Amount Input */}
           <div>
-            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+            <label htmlFor={`${fid}-1`} className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
               {t('common.amount')}
             </label>
-            <input
+            <input id={`${fid}-1`}
               type="number"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
@@ -66,11 +67,11 @@ export const ExchangeRateCalculatorWidget: React.FC = () => {
           <div className="flex items-center gap-3">
             {/* From Currency */}
             <div className="flex-1">
-              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+              <label htmlFor={`${fid}-2`} className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                 {t('common.from')}
               </label>
               <div className="relative">
-                <select
+                <select id={`${fid}-2`}
                   value={fromCurrency}
                   onChange={(e) => setFromCurrency(e.target.value)}
                   className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md pl-3 pr-8 py-2.5 text-gray-900 dark:text-white font-bold focus:ring-2 focus:ring-brand-blue-500 focus:border-transparent transition-all outline-none appearance-none"
@@ -82,7 +83,7 @@ export const ExchangeRateCalculatorWidget: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500">
+                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500 dark:text-gray-400">
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
                     <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" fillRule="evenodd"></path>
                   </svg>
@@ -104,11 +105,11 @@ export const ExchangeRateCalculatorWidget: React.FC = () => {
 
             {/* To Currency */}
             <div className="flex-1">
-              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+              <label htmlFor={`${fid}-3`} className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                 {t('common.to')}
               </label>
               <div className="relative">
-                <select
+                <select id={`${fid}-3`}
                   value={toCurrency}
                   onChange={(e) => setToCurrency(e.target.value)}
                   className="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-md pl-3 pr-8 py-2.5 text-gray-900 dark:text-white font-bold focus:ring-2 focus:ring-brand-blue-500 focus:border-transparent transition-all outline-none appearance-none"
@@ -120,7 +121,7 @@ export const ExchangeRateCalculatorWidget: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500">
+                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-gray-500 dark:text-gray-400">
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
                     <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" fillRule="evenodd"></path>
                   </svg>

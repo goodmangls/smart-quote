@@ -2,7 +2,7 @@
 
 > **KS Ways** International Logistics Quoting System
 >
-> Version 3.9.3 | Last Updated: 2026-10-04
+> Version 3.11.1 | Last Updated: 2026-11-19
 
 ---
 
@@ -13,9 +13,10 @@
 3. [Quote Calculator](#3-quote-calculator)
 4. [Quote Results](#4-quote-results)
 5. [Saving & PDF Export](#5-saving--pdf-export)
-6. [Quote History](#6-quote-history)
-7. [Account Settings](#7-account-settings)
-8. [FAQ](#8-faq)
+6. [Documents](#6-documents)
+7. [Quote History](#7-quote-history)
+8. [Account Settings](#8-account-settings)
+9. [FAQ](#9-faq)
 
 ---
 
@@ -208,6 +209,8 @@ The system alerts you to:
 
 > When you save a quote, a notification is automatically sent to the admin team via Slack.
 
+> The saved price uses the margin set for your account. If you save right after changing the shipment, before the price on screen has caught up, the saved amount can differ from the one shown. A notice then tells you the amount that was saved — check the quote in **History**.
+
 ### Duplicate Detection
 
 If you attempt to save the same quote inputs twice, a confirmation dialog appears asking if you want to save again.
@@ -222,7 +225,58 @@ If you attempt to save the same quote inputs twice, a confirmation dialog appear
 
 ---
 
-## 6. Quote History
+## 6. Documents
+
+Open **Documents** in the header (or go to `/documents`) to fill in and print trade and logistics documents. The picker groups them by stage:
+
+| Group | Document | Use it for |
+|---|---|---|
+| Sales & orders | **Quotation** | An itemised price quote with VAT, terms and a signature line |
+| | **Offer Sheet / Sales Contract** | The seller's offer, or a contract signed by both sides — switch with **Document type** |
+| | **Purchase Order** | An order to a supplier, with an optional tax rate |
+| | **Proforma Invoice** | An invoice issued before shipment, for advance payment or an import licence |
+| Shipment | **Commercial Invoice** | The customs invoice: shipper, consignee, Incoterm, HS codes, unit prices and the declared total |
+| | **Packing List** | Packages, net and gross weight, dimensions and CBM for the same shipment |
+| | **Shipping Instruction** | The booking request to the forwarder: pickup, who pays freight and duties, insurance |
+| | **Arrival Notice** | Tells the consignee the cargo has arrived (air: MAWB/HAWB, ocean: B/L), with release charges |
+| | **Delivery Receipt (POD)** | Proof of delivery: what arrived, its condition, and both signatures |
+| Forwarder billing | **Freight Invoice / Debit Note** | Bill freight and local charges in one currency |
+| Customs | **수출입 통관 위임장** | Customs power of attorney (Korean) appointing a licensed customs broker |
+
+### How it works
+
+1. Pick a document. The A4 preview is on the left and the form on the right — the preview changes as you type
+2. Add or remove lines with **Add item** and the bin icon. Totals (amount, VAT, weights, CBM) are calculated for you
+3. Click **Print / Save PDF** and choose **Save as PDF**. Only the document itself is printed. Turn on **Background graphics** to keep the shaded table headings
+
+### Commercial invoice, packing list and shipping instruction share one shipment
+
+Customs compares these documents, so they are filled in from **one record**. The invoice number, parties, shipment details and item lines you enter on one appear on the others. Use the **Invoice · Packing List · Instruction** tabs at the top of the form to switch between them. The shipping instruction adds its own booking fields (forwarder, pickup, payer, insurance) on top.
+
+The **Proforma Invoice** has its own record — it is a separate document issued before shipment. **Copy from commercial invoice** fills its parties, terms and item lines from the shipment record; its own number, date, validity and bank details are kept.
+
+- **CBM** is length × width × height of one package (in cm) ÷ 1,000,000 × the number of packages. Enter the real package size — no packing allowance is added
+- Net and gross weight are the **line totals**, not per package
+
+### Freight invoice and VAT
+
+- Use **one currency** per invoice. If you convert, note the rate in **Exchange rate note**
+- Tick **Subject to VAT** only on lines that carry VAT (local pickup, handling). International freight is usually zero-rated, so it is left unticked — VAT is calculated on the ticked lines only
+- This is a billing statement, **not a Korean tax invoice (세금계산서)**. Issue that through your e-invoicing system as usual
+
+### Customs power of attorney
+
+The 위임장 is a neutral starting form. If your customs broker asks for their own wording, use theirs.
+
+### Saving your work
+
+- Drafts are saved automatically **in this browser only**. Another computer or browser will not see them
+- **Export JSON** downloads the draft as a file; **Import JSON** loads it back (on any computer). A file from a different document type is refused
+- **Reset** clears the document back to the blank template — export first if you want to keep it
+
+---
+
+## 7. Quote History
 
 Access via the **History** tab in the quote calculator.
 
@@ -242,7 +296,7 @@ Access via the **History** tab in the quote calculator.
 
 ---
 
-## 7. Account Settings
+## 8. Account Settings
 
 Click your name in the header to open the account menu, then choose **Account Settings** (on a phone, it is in the ☰ menu).
 
@@ -257,7 +311,7 @@ Press **Escape** to close the settings modal.
 
 ---
 
-## 8. FAQ
+## 9. FAQ
 
 **Q: Why is my quote amount different from yesterday?**
 A: Exchange rates and FSC percentages are fetched live. These values change daily.

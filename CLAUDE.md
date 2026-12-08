@@ -83,6 +83,14 @@ bundle exec rspec spec/requests/api/v1/quotes_spec.rb
         services/              # calculationService.ts (orchestrator), rateTableResolver.ts (carrier/document table select), fedexCalculation.ts, fedexAddonCalculator.ts, dhlAddonCalculator.ts, upsAddonCalculator.ts
         hooks/                 # useSyncToInput (generic data sync hook)
         components/PackingTypeInfo.tsx  # Packing type info panel with live cost preview
+      documents/               # 무역·물류 서류 작성 — 서버 호출 없음, 초안은 브라우저 localStorage
+        types.ts               # DOCUMENT_TYPES + zod 스키마 = 타입 + JSON 가져오기·저장값 검증(로고는 image data URL 만, 길이 상한)
+        calc.ts                # 합계(VAT 별도/포함/없음, 단가×수량, 과세 라인만 VAT, 무게, CBM) — 금액 2자리·무게 3자리 반올림
+        storage.ts             # 범용 DraftSpec: localStorage 저장/로드 + JSON 내보내기·가져오기(kind 로 서류 종류 구분)
+        specs.ts               # 서류별 DraftSpec(저장 키·export kind·스키마·기본값). quotation·trade 는 v1 이름 고정
+        registry.ts            # 선택 화면 메타데이터(제목·설명·그룹·아이콘)
+        useDocumentDraft.ts    # 자동 저장(400ms) + 언마운트 시 미저장분 flush
+        components/            # editors.ts(type→편집기 Record) · documentEditors · DraftEditor · DocumentEditorLayout(미리보기+폼, 인쇄) · sheetParts/formParts(공용 조각) · 서류별 Sheet/Form
       history/
         components/            # QuoteHistoryPage, QuoteHistoryTable, QuoteSearchBar, QuotePagination, QuoteDetailModal
         constants.ts           # Shared constants (STATUS_COLORS)
@@ -98,6 +106,8 @@ bundle exec rspec spec/requests/api/v1/quotes_spec.rb
       SignUpPage.tsx           # Auth signup (/signup)
       CustomerDashboard.tsx    # Dashboard with widgets (/dashboard)
       QuoteCalculator.tsx      # Calculator + history (/quote, /admin)
+      DocumentsPage.tsx        # 서류 선택 (/documents)
+      DocumentEditorPage.tsx   # 서류 편집기 (/documents/:type)
       components/              # CalculatorActionBar, AdminWidgets, MobileStickyBottomBar
     components/
       layout/                  # Header, MobileLayout, NavigationTabs, Footer
@@ -162,10 +172,27 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
 /quote         → QuoteCalculator isPublic=true (ProtectedRoute)
 /admin         → QuoteCalculator isPublic=false (ProtectedRoute requireAdmin)
 /guide         → UserGuidePage (public)
+/documents     → DocumentsPage (ProtectedRoute) — 서류 선택(단계별 그룹)
+/documents/:type → DocumentEditorPage (ProtectedRoute; type = `DOCUMENT_TYPES` 중 하나, 그 외는 /documents 로)
 *              → redirect to /
 ```
 
 Context providers wrap the app: `ThemeProvider > LanguageProvider > BrowserRouter > AuthProvider`
+
+### 서류 작성 (/documents, 2026-10-27)
+
+무역·물류 서류를 폼으로 채우고 A4 미리보기를 인쇄(PDF 저장)한다 — 견적서 · Offer Sheet/Sales Contract · Purchase Order · Proforma Invoice · Commercial Invoice · Packing List · Shipping Instruction · Arrival Notice · Delivery Receipt(POD) · Freight Invoice/Debit Note · 수출입 통관 위임장. 목록의 단일 출처는 `types.ts` 의 `DOCUMENT_TYPES` 다. eliwork.app 견적서 도구의 **화면 패턴**(왼쪽 미리보기·오른쪽 폼·자동 저장·JSON 내보내기/가져오기)을 참고해 새로 만들었다 — 그쪽 코드·템플릿·문구는 가져오지 않았다.
+
+- **서류 추가 순서**: `types.ts`(타입·스키마) → `defaults.ts` → `specs.ts`(DraftSpec) → `registry.ts`(선택 화면) → `components/documentEditors.tsx` + `editors.ts`. `EDITORS` 가 `Record<DocumentType, …>` 라 편집기를 빠뜨리면 컴파일이 깨지고, `DocumentEditorPage.test.tsx` 의 `describe.each(DOCUMENT_TYPES)` 가 모든 서류의 미리보기 렌더를 단언한다.
+- 🔴 **CI · PL · Shipping Instruction 은 한 레코드(`smartQuote.documents.trade`)를 공유한다.** 세관이 서류를 대조하므로 송장번호·당사자·품목이 갈라지면 안 된다. 서류별로 저장소를 나누지 말 것. S/I 전용 필드는 같은 레코드의 `instructions` 에 있다. 탭을 빨리 오가도 마지막 입력이 남도록 `useDocumentDraft` 가 언마운트 시 flush 한다(`DocumentEditorPage.test.tsx` 가 단언). Proforma 는 별도 레코드이고 "Copy from commercial invoice" 로만 가져온다(번호·날짜는 안 가져옴).
+- 🔴 **이미 저장된 초안이 계속 열려야 한다.** 저장값이 스키마를 통과 못 하면 **오류 없이 빈 서류로 떨어져** 사용자 작업이 사라진다. 기존 스키마에 필드를 추가하면 반드시 `.default(...)` 를 줄 것(`instructions` 가 그 예). `quotation`·`trade` 저장 키와 export kind(`quotation`·`trade-shipment`)는 v1 이름이라 바꾸면 안 된다. `__tests__/compat.test.ts` 가 **동결된 v1 픽스처**로 이를 단언한다 — 픽스처를 현재 기본값으로 재생성하지 말 것.
+- **Freight Invoice 는 한 통화만 쓰고, VAT 는 `taxable` 로 표시한 라인에만 붙는다**(국제 운임은 영세율). 세금계산서가 아니다 — 화면·가이드에 그렇게 적어 뒀으니 "세금계산서" 로 부르지 말 것.
+- 계약 조항(준거법·중재 등)과 위임장 문구는 **기본값을 비우거나 최소로** 둔다. 누군가 적은 문구만 인쇄되게 하기 위해서다.
+- ⚠️ **PL 치수에 `applyPackingDimensions` 를 쓰지 말 것.** 그 +10/+10/+15cm 는 포장비 산정용이다. 패킹리스트는 실측 포장 치수를 그대로 적는다 — CBM = L×W×H/1,000,000 × 포장 수.
+- 인쇄는 jsPDF 가 아니라 `window.print()` 다. `index.css` 의 `@media print` 가 `body:has(.document-sheet)` 일 때 시트 외 전부(헤더·폼·Intercom 런처)를 숨긴다. 시트는 다크 모드에서도 흰 바탕·검은 글씨로 고정.
+- 저장된 초안·가져온 JSON 은 신뢰하지 않는다 — `types.ts` 스키마를 통과해야 쓰고, 실패하면 기본값(저장값) 또는 오류 토스트(가져오기)로 떨어진다.
+- **상한 초과는 버리지 않고 잘라낸다** (2026-11-18). `fitToSchema.ts` 가 스키마의 `.max()` 를 읽어 글자 수·숫자·목록 길이를 상한으로 맞춘다. 편집할 때마다(`useDocumentDraft` 의 `fit`), 불러올 때(`loadDraft`), 가져올 때(`importDraft`) 세 곳에 적용한다. 그 전에는 입력칸에 상한이 없어서 2,000자가 넘는 조건이나 VAT 150% 가 그대로 자동 저장됐고, 다음에 열면 서류 **전체**가 빈 서류로 떨어졌다. 하한(음수)과 타입 불일치는 고치지 않는다 — 스키마가 여전히 거부한다. 상한은 `.max()` 로 표현해야 자동 적용된다 — `.refine()` 안에만 적은 상한은 적용되지 않는다. `.max()` 와 `.refine()` 을 함께 가진 문자열(로고)은 **잘라내지 않고 비운다**(잘린 data URL 은 접두사 검사는 통과하지만 깨진 이미지다). 숫자칸은 `NumberField` 의 `max`(기본 = 금액 상한, 비율 칸은 `max={100}`)로 화면 값과 저장 값을 일치시킨다.
+- 견적 계산기에서 저장한 견적을 불러와 채우는 기능은 아직 없다(후속 후보).
 
 ### Role-Based Access
 
@@ -205,7 +232,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 - 🔴 **`resolvedSurcharges` 를 쓰는 픽스처가 0 건이다.** DB 기반 시스템 부가요금(War Risk·PSS·EBS) 경로는 교차 언어 검증이 **얇은 게 아니라 아예 없다.**
 - 🔴 **요율 조회 실패 시 동작이 갈린다.** `carrierRateEngine.ts` 는 **throw** 하고, `ups_cost.rb`·`dhl_cost.rb`·`fedex_cost.rb` 의 `calculate_base_rate` 는 **`0` 을 반환**한다 — 화면은 견적을 거부하는데 저장은 국제구간 base 0 으로 넘어간다. **현재는 도달 불가**다(존 맵이 내놓는 모든 `rateKey` 가 모든 해당 테이블에 존재함을 확인). 존 맵에 국가를 추가하면서 요율 행을 빠뜨리는 순간 살아난다.
-- 🔴 **`transitTime` 은 이미 어긋나 있다.** FE 는 DHL 을 `2-4 Business Days` 로 보여주고 BE 는 `DHL Express 3-7 Days` 를 저장한다. 이력·공유 링크·PDF·파트너 API 가 전부 BE 값을 쓰므로 **고객이 본 일수와 저장된 일수가 다르다.** 금액이 아니라서 픽스처가 못 잡는다.
+- ✅ **`transitTime` 정합 (2026-11-30 해결).** 전엔 FE 히어로(UPS 2-4)·비교 열(UPS 2-5)·BE 저장값(DHL 3-7)이 서로 달랐다. 이제 3사 모두 **2-4 영업일**(사업 결정)이고, 계약은 `shared/test-fixtures/transit-days.json` 하나다 — FE `carrier_metadata.ts`·`rates.ts TRANSIT_TIMES` 는 `src/config/__tests__/transitDays.test.ts`, BE `Constants::Rates::TRANSIT_DAYS` 와 3개 계산기는 `spec/lib/transit_days_parity_spec.rb` 가 단언한다. 소요일을 바꾸면 픽스처·TS·RB 를 함께 고칠 것. Fastest 배지는 소요 범위가 **단독 최선일 때만** 붙는다(동률이면 없음, `carrierRanker.ts`).
 - ⚠️ **`profitAmount`·`profitMargin`·`totalQuoteAmountUSD` 는 양쪽을 대조하지 않는다.** FE 스냅샷만 있고 Ruby 와 비교하는 장치가 없다.
 - ⚠️ **`*_cost_spec.rb` 가 하나도 없다.** `spec/services/calculators/` 에는 애드온 스펙과 `war_risk_unit_spec.rb` 만 있다. 위 `0` 반환이 오래 눈에 안 띈 이유가 이것이다.
 
@@ -392,8 +419,8 @@ Express shipments (UPS/DHL/FedEx) → **DAP only** (no exceptions). AI chatbot e
 ## API Endpoints
 
 ```
-POST   /api/v1/quotes/calculate  # Stateless calculation. 관리자=전체 응답·marginPercent 적용 / 그 외(비로그인·무효 토큰·멤버)=allowlist 응답(PublicQuoteResponse), marginPercent 무시하고 서버 마진 사용, appliedFscPercent 포함. 무효 토큰도 401 이 아니라 공개 형태
-POST   /api/v1/quotes            # Calculate + save
+POST   /api/v1/quotes/calculate  # Stateless calculation. 관리자=전체 응답·marginPercent 적용 / 그 외(비로그인·무효 토큰·멤버)=allowlist 응답(PublicQuoteResponse), marginPercent 무시하고 서버 마진 사용(비로그인·무효 토큰=신원 없는 룰, 로그인 멤버=본인 룰·청구중량 — 저장과 같은 가격), appliedFscPercent 포함. 무효 토큰도 401 이 아니라 공개 형태
+POST   /api/v1/quotes            # Calculate + save. 관리자만 요청의 marginPercent 를 쓴다. 그 외는 서버가 margin_rules 로 정한다(본인 email·nationality·청구중량 — 계산기 화면의 resolve 와 같은 룰). 2026-11-19 이전엔 API 로 0% 저장(원가 견적)이 가능했다
 GET    /api/v1/quotes            # List (page, per_page, q, destination_country, date_from, date_to, status)
 GET    /api/v1/quotes/:id        # Detail
 PATCH  /api/v1/quotes/:id        # Update status/notes/customer
@@ -487,12 +514,12 @@ POST   /api/v1/notifications/slack   # Slack webhook proxy
 
 ## Design System (DESIGN.md)
 
-**UI 작업 시 `docs/02-design/DESIGN.md`를 먼저 참조한다.**
+**UI 작업 시 루트 `PRODUCT.md`(제품 사실) → `DESIGN.md`(시각 규칙) 순서로 먼저 참조한다.** (2026-11-30, v2.0.0 에서 `docs/02-design/` → 루트로 이동)
 
-- BridgeLogis 브랜드 토큰·Semantic 토큰의 단일 진실 공급원(SSOT)
-- YAML 프론트매터 = 기계 참조용 토큰 (`{colors.brand-blue}`, `{colors.navy}` 등)
-- 마크다운 본문 = Do's/Don'ts + 컴포넌트 패턴 + WCAG 검증 쌍
-- **Phase 2 완료** (2026-04-24, DESIGN.md v1.1.0) — 레거시 `jways-*`/`accent-*` 전면 제거. Tailwind 기본 `blue-*`/`sky-*` 도 **사용 금지**
+- BridgeLogis 브랜드 토큰·Semantic 토큰의 단일 진실 공급원(SSOT). 공식 DESIGN.md 형식 — 프런트매터 토큰 + 8개 표준 절(Overview·Colors·Typography·Layout·Elevation & Depth·Shapes·Components·Do's and Don'ts)
+- YAML 프론트매터 = 기계 참조용 토큰 (`{colors.brand-blue}`, `{typography.label}`, `{rounded.xl}` 등). Impeccable 사이드카 `.impeccable/design.json` 은 이 문서에서 생성한다
+- 코드 주석의 `DESIGN.md §8.x`·`§9`·`§10`·`§11` 은 v1.x 절 번호이고, v2 의 절 제목에 그대로 남아 있다 — 번호를 지우거나 재배정하지 말 것
+- 레거시 `jways-*`/`accent-*` 와 Tailwind 기본 `blue-*`/`sky-*`/`purple-*`/`indigo-*`/`violet-*`/`pink-*` **사용 금지**. 아직 남은 이탈은 DESIGN.md "알려진 이탈" 목록 참조
 - 토큰이 없으면 임의 값을 만들지 말고 DESIGN.md 를 먼저 수정한다
 - 차트·SVG 등 HEX 직접 사용 영역은 `src/lib/chartColors.ts` 의 `CHART_COLORS` 상수만 사용
 - Feature 단위 design 문서(`docs/02-design/features/*.design.md`)는 DESIGN.md 토큰을 참조

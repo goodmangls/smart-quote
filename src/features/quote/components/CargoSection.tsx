@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { CargoItem, QuoteInput, ShippingItemType } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Package, Plus, Box, Trash2, Copy, Mail } from 'lucide-react';
@@ -82,6 +82,7 @@ export const CargoSection: React.FC<Props> = ({
   isMobileView,
   overseasCarrier = 'UPS',
 }) => {
+  const fid = useId();
   const [unitSystem, setUnitSystem] = useState<UnitSystem>('metric');
   const { inputClass, cardClass, labelClass } = inputStyles;
   const ic = inputClass(isMobileView);
@@ -180,7 +181,7 @@ export const CargoSection: React.FC<Props> = ({
                 className={`px-2.5 py-1 font-medium transition-colors ${
                   unitSystem === 'metric'
                     ? 'bg-brand-blue-600 text-white'
-                    : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'
+                    : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
                 }`}
               >
                 cm / kg
@@ -192,7 +193,7 @@ export const CargoSection: React.FC<Props> = ({
                 className={`px-2.5 py-1 font-medium transition-colors ${
                   unitSystem === 'imperial'
                     ? 'bg-brand-blue-600 text-white'
-                    : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'
+                    : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
                 }`}
               >
                 in / lb
@@ -225,7 +226,7 @@ export const CargoSection: React.FC<Props> = ({
               className={`px-2.5 py-1 font-medium transition-colors ${
                 !isDocument
                   ? 'bg-brand-blue-600 text-white'
-                  : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'
+                  : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
               }`}
             >
               {t('calc.option.nonDocument')}
@@ -237,7 +238,7 @@ export const CargoSection: React.FC<Props> = ({
               className={`px-2.5 py-1 font-medium transition-colors ${
                 isDocument
                   ? 'bg-brand-blue-600 text-white'
-                  : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'
+                  : 'bg-white dark:bg-gray-700 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600'
               }`}
             >
               {t('calc.option.document')}
@@ -281,7 +282,7 @@ export const CargoSection: React.FC<Props> = ({
           return (
             <div key={item.id}>
               <div className={cargoGrid}>
-                <div className='absolute -top-3 left-3 bg-gray-50 dark:bg-gray-700 px-2 text-xs font-bold text-gray-400 flex items-center'>
+                <div className='absolute -top-3 left-3 bg-gray-50 dark:bg-gray-700 px-2 text-xs font-bold text-gray-500 dark:text-gray-300 flex items-center'>
                   {isDocument ? (
                     <Mail className='w-3 h-3 mr-1' />
                   ) : (
@@ -294,8 +295,8 @@ export const CargoSection: React.FC<Props> = ({
                 <div
                   className={`col-span-4 ${!isMobileView ? (isDocument ? 'sm:col-span-3' : 'sm:col-span-2') : ''}`}
                 >
-                  <label className={cargoLabelClass}>Qty</label>
-                  <input
+                  <label htmlFor={`${fid}-${idx}-1`} className={cargoLabelClass}>Qty</label>
+                  <input id={`${fid}-${idx}-1`}
                     type='number'
                     min='1'
                     step='1'
@@ -312,8 +313,8 @@ export const CargoSection: React.FC<Props> = ({
                 <div
                   className={`col-span-6 ${!isMobileView ? (isDocument ? 'sm:col-span-7' : 'sm:col-span-3') : ''}`}
                 >
-                  <label className={cargoLabelClass}>Weight ({wtLabel})</label>
-                  <input
+                  <label htmlFor={`${fid}-${idx}-2`} className={cargoLabelClass}>Weight ({wtLabel})</label>
+                  <input id={`${fid}-${idx}-2`}
                     type='number'
                     step='0.1'
                     min='0.1'
@@ -357,8 +358,8 @@ export const CargoSection: React.FC<Props> = ({
                 {!isDocument && (
                   <>
                     <div className={`col-span-4 ${!isMobileView ? 'sm:col-span-2' : ''}`}>
-                      <label className={cargoLabelClass}>L ({dimLabel})</label>
-                      <input
+                      <label htmlFor={`${fid}-${idx}-3`} className={cargoLabelClass}>L ({dimLabel})</label>
+                      <input id={`${fid}-${idx}-3`}
                         type='number'
                         step='0.1'
                         min='0.1'
@@ -370,8 +371,8 @@ export const CargoSection: React.FC<Props> = ({
                       />
                     </div>
                     <div className={`col-span-4 ${!isMobileView ? 'sm:col-span-2' : ''}`}>
-                      <label className={cargoLabelClass}>W ({dimLabel})</label>
-                      <input
+                      <label htmlFor={`${fid}-${idx}-4`} className={cargoLabelClass}>W ({dimLabel})</label>
+                      <input id={`${fid}-${idx}-4`}
                         type='number'
                         step='0.1'
                         min='0.1'
@@ -383,8 +384,8 @@ export const CargoSection: React.FC<Props> = ({
                       />
                     </div>
                     <div className={`col-span-4 ${!isMobileView ? 'sm:col-span-2' : ''}`}>
-                      <label className={cargoLabelClass}>H ({dimLabel})</label>
-                      <input
+                      <label htmlFor={`${fid}-${idx}-5`} className={cargoLabelClass}>H ({dimLabel})</label>
+                      <input id={`${fid}-${idx}-5`}
                         type='number'
                         step='0.1'
                         min='0.1'
@@ -403,7 +404,7 @@ export const CargoSection: React.FC<Props> = ({
               {(warnings.length > 0 || hasZeroDims) && (
                 <div className='mt-1.5 space-y-0.5'>
                   {hasZeroDims && (
-                    <p className='text-xs text-gray-400 dark:text-gray-400 pl-1'>
+                    <p className='text-xs text-gray-500 dark:text-gray-400 pl-1'>
                       {isDocument
                         ? 'Enter weight to calculate'
                         : 'Fill in all dimensions and weight to calculate'}
@@ -412,7 +413,7 @@ export const CargoSection: React.FC<Props> = ({
                   {warnings.map((w, i) => (
                     <p
                       key={i}
-                      className='text-xs text-amber-600 dark:text-amber-400 pl-1 flex items-center'
+                      className='text-xs text-amber-700 dark:text-amber-400 pl-1 flex items-center'
                     >
                       <span className='w-1 h-1 bg-amber-500 rounded-full mr-1.5 flex-shrink-0'></span>
                       {w}

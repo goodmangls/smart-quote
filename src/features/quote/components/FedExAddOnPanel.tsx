@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { CargoItem, PackingType } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { AlertTriangle, Info } from 'lucide-react';
@@ -43,6 +43,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
   dbRates,
   destinationCountry,
 }) => {
+  const fid = useId();
   const { language } = useLanguage();
   const isEn = language === 'en';
 
@@ -124,12 +125,12 @@ export const FedExAddOnPanel: React.FC<Props> = ({
       notices={
         <>
           {detected.length > 0 && (
-            <div className='mb-3 rounded-lg bg-purple-100/70 dark:bg-purple-900/20 p-2.5 text-xs'>
-              <div className='flex items-center gap-1.5 font-semibold text-purple-800 dark:text-purple-200 mb-1'>
+            <div className='mb-3 rounded-lg bg-info-50 dark:bg-info-900/20 p-2.5 text-xs'>
+              <div className='flex items-center gap-1.5 font-semibold text-info-800 dark:text-info-200 mb-1'>
                 <AlertTriangle className='w-3.5 h-3.5' />
                 {isEn ? 'Non-standard handling (auto-detected)' : '비표준화물 (자동 감지)'}
               </div>
-              <ul className='space-y-0.5 text-purple-900/90 dark:text-purple-100/90'>
+              <ul className='space-y-0.5 text-info-900 dark:text-info-100'>
                 {detected.map(({ code, count, rate }) => (
                   <li key={code} className='flex justify-between gap-2'>
                     <span>
@@ -142,7 +143,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
                   </li>
                 ))}
               </ul>
-              <p className='mt-1.5 text-[11px] text-purple-800/80 dark:text-purple-200/80'>
+              <p className='mt-1.5 text-xs text-info-800 dark:text-info-200'>
                 {isEn
                   ? 'FedEx charges only the highest of these per package, never the sum.'
                   : '한 패키지가 여러 기준에 해당하면 FedEx는 가장 높은 요금 하나만 부과합니다 (합산 아님).'}
@@ -174,11 +175,11 @@ export const FedExAddOnPanel: React.FC<Props> = ({
         </>
       }
       footer={
-        <div className='mt-3 pt-3 border-t border-purple-200 dark:border-purple-800'>
-          <label className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1'>
+        <div className='mt-3 pt-3 border-t border-cyan-200 dark:border-cyan-800'>
+          <label htmlFor={`${fid}-1`} className='block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1'>
             {isEn ? 'Declared Value (KRW)' : '운송 신고 금액 (원)'}
           </label>
-          <input
+          <input id={`${fid}-1`}
             type='number'
             min={0}
             step={10_000}
@@ -187,12 +188,12 @@ export const FedExAddOnPanel: React.FC<Props> = ({
             placeholder='0'
             className='w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-800 px-2.5 py-1.5 text-sm'
           />
-          <p className='mt-1 text-[11px] text-gray-500 dark:text-gray-400'>
+          <p className='mt-1 text-xs text-gray-500 dark:text-gray-400'>
             {isEn
               ? 'Free up to 115,000 KRW; 1,420 KRW per 115,000 KRW step above it.'
               : '115,000원까지 무료, 초과분은 115,000원당 1,420원(끝자리 절상).'}
             {declaredValueFee > 0 && (
-              <span className='ml-1 font-semibold text-purple-700 dark:text-purple-300'>
+              <span className='ml-1 font-semibold tabular-nums text-cyan-700 dark:text-cyan-300'>
                 +{declaredValueFee.toLocaleString()} KRW
               </span>
             )}

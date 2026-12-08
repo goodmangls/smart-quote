@@ -49,7 +49,7 @@ export const CalculatorActionBar: React.FC<Props> = ({
           </div>
 
           <div className='flex items-center space-x-2 sm:space-x-3'>
-            <div className='hidden md:flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full'>
+            <div className='hidden md:flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-full'>
               <Zap className='w-4 h-4 text-amber-500' />
               <span>Lightning Quote System</span>
             </div>
@@ -74,7 +74,7 @@ export const CalculatorActionBar: React.FC<Props> = ({
                   <div className='relative'>
                     <Smartphone className='w-5 h-5 text-cyan-600' />
                     <span className='absolute -top-1 -right-1 flex h-3 w-3'>
-                      <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75'></span>
+                      <span className='animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75'></span>
                       <span className='relative inline-flex rounded-full h-3 w-3 bg-cyan-500'></span>
                     </span>
                   </div>

@@ -2,8 +2,8 @@ const { fontFamily } = require('tailwindcss/defaultTheme');
 const colors = require('tailwindcss/colors');
 
 //
-// BridgeLogis by Goodman GLS — Tailwind config
-// 디자인 토큰 SSOT: docs/02-design/DESIGN.md (v1.1.0, 2026-04-24)
+// BridgeLogis — Tailwind config
+// 디자인 토큰 SSOT: DESIGN.md (루트, v2.2.0)
 //
 // 토큰 레이어:
 //   1. Brand    — BridgeLogis 브랜드 가이드 정본 (navy/deep-blue/brand-blue/cyan/gold)
@@ -22,17 +22,6 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['Geist', ...fontFamily.sans],
-      },
-      // 진입 전용 모션 (DESIGN.md §10.3) — 펼친 패널·바뀐 캐러셀 페이지가 살짝 내려앉으며 나타난다.
-      // 닫힘·퇴장에는 쓰지 않는다. 사용처는 반드시 motion-reduce:animate-none 을 함께 건다.
-      keyframes: {
-        'enter-fade': {
-          from: { opacity: '0', transform: 'translateY(-4px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'enter-fade': 'enter-fade 200ms ease-out both',
       },
       colors: {
         // ─── Neutral ───
@@ -104,7 +93,40 @@ module.exports = {
           500: '#1D6FD1',
         },
 
-      }
+      },
+
+      // ─── Motion (DESIGN.md §10) ───
+      // Entrances only, opacity + small transform, ease-out-expo. Pair each with
+      // `motion-reduce:animate-fade-in` so reduced motion keeps the fade but
+      // drops the movement.
+      keyframes: {
+        // 진입 전용 모션 (DESIGN.md §10.3). 닫힘·퇴장에는 쓰지 않고, motion-reduce:animate-none 을 함께 건다.
+        'enter-fade': {
+          from: { opacity: '0', transform: 'translateY(-4px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'dialog-in': {
+          from: { opacity: '0', transform: 'scale(0.95)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        'toast-in': {
+          from: { opacity: '0', transform: 'translateX(1rem)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'reveal-down': {
+          from: { opacity: '0', transform: 'translateY(-0.25rem)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        // backwards: transform 이 남으면 패널 안 fixed 대화상자의 기준이 패널로 바뀐다.
+        'enter-fade': 'enter-fade 200ms ease-out backwards',
+        'fade-in': 'fade-in 150ms ease-out',
+        'dialog-in': 'dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'toast-in': 'toast-in 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'reveal-down': 'reveal-down 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+      },
     },
   },
   plugins: [],

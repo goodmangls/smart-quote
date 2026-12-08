@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { Shield, RefreshCw, Plus, Loader2, AlertCircle } from 'lucide-react';
 import { getSurcharges, createSurcharge, updateSurcharge, deleteSurcharge, type SurchargeRule } from '@/api/surchargeApi';
 import { useToast } from '@/components/ui/Toast';
 import { SurchargeForm, SurchargeTable, SurchargeCarrierLinks, SurchargeNotice, EMPTY_FORM } from './surcharge';
+import { headerAction } from './widgetHeaderAction';
 
 export const SurchargeManagementWidget: React.FC = () => {
   const { toast } = useToast();
@@ -115,8 +116,10 @@ export const SurchargeManagementWidget: React.FC = () => {
 
   const activeSurcharges = surcharges.filter(s => s.isActive);
 
+  // Not yet translated: tell screen readers this block is English whatever
+  // language is selected (WCAG 3.1.2). Drop it once the strings go through t().
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
+    <div lang="en" className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden shadow-sm">
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/30 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -124,12 +127,12 @@ export const SurchargeManagementWidget: React.FC = () => {
           <h4 className="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider">
             Surcharge Management
           </h4>
-          <span className="text-[10px] text-gray-400 font-mono">({activeSurcharges.length} active)</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400 font-mono whitespace-nowrap">({activeSurcharges.length} active)</span>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => { setShowAddForm(true); setEditingId(null); setForm(EMPTY_FORM); }}
-            className="flex items-center gap-1 text-[10px] font-semibold text-brand-blue-600 hover:text-brand-blue-700 dark:text-brand-blue-400 transition-colors"
+            className={headerAction.primary}
           >
             <Plus className="w-3.5 h-3.5" />
             Add
@@ -137,7 +140,8 @@ export const SurchargeManagementWidget: React.FC = () => {
           <button
             onClick={fetchData}
             disabled={loading}
-            className="text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 transition-colors"
+            aria-label="Refresh surcharges"
+            className={headerAction.neutral}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -158,17 +162,17 @@ export const SurchargeManagementWidget: React.FC = () => {
 
       {/* Surcharge List */}
       {loadError && surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-red-500">
+        <div className="p-6 text-center text-xs text-red-600">
           <AlertCircle className="w-4 h-4 mx-auto mb-1" />
           {loadError}
           <button onClick={fetchData} className="ml-2 underline hover:no-underline">Retry</button>
         </div>
       ) : loading && surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-gray-400">
+        <div className="p-6 text-center text-xs text-gray-500 dark:text-gray-400">
           <Loader2 className="w-4 h-4 animate-spin mx-auto" />
         </div>
       ) : surcharges.length === 0 ? (
-        <div className="p-6 text-center text-xs text-gray-400">
+        <div className="p-6 text-center text-xs text-gray-500 dark:text-gray-400">
           No surcharges configured. Click &ldquo;Add&rdquo; to create one.
         </div>
       ) : (

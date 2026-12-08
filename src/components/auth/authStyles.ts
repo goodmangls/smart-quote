@@ -1,8 +1,8 @@
 // Shared class strings for the auth pages (login, signup, magic-link verify).
-// Documented in docs/02-design/DESIGN.md §8.8 — change them there first.
+// Documented in DESIGN.md §8.8 — change them there first.
 
 export const authInputClass =
-  'w-full py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-md text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-blue/40 focus:border-brand-blue transition-colors';
+  'w-full py-3 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-md text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/40 focus:border-brand-blue transition-colors';
 
 export const authLabelClass = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5';
 

@@ -32,11 +32,57 @@
   body {
     @apply font-sans bg-gray-50 text-gray-800 dark:bg-gray-950 dark:text-gray-200;
   }
+
+  /* Placeholders must still read (WCAG 1.4.3): gray-500 is 4.7:1 on white,
+     gray-400 is 6:1 on gray-800/900. Preflight's default (gray-400) is 2.5:1. */
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-gray-500 dark:text-gray-400;
+  }
 }
 
 /* Safe area padding for iOS notch/home indicator */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   body {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/*
+ * Document editor printing (/documents/*): only the A4 sheet is printed. The
+ * visibility trick hides everything else — app header, form panel and the
+ * Intercom launcher, which is injected outside the React tree.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body:has(.document-sheet) * {
+    visibility: hidden;
+  }
+  body:has(.document-sheet) .document-sheet,
+  body:has(.document-sheet) .document-sheet * {
+    visibility: visible;
+  }
+  body:has(.document-sheet) .document-sheet {
+    position: absolute;
+    inset: 0 0 auto 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body:has(.document-sheet) {
+    background: #fff;
+  }
+  .document-sheet thead {
+    display: table-header-group;
+  }
+  /* Browsers repeat <tfoot> on every page; a grand total under page 1 of a
+     multi-page invoice reads as that page's total, so print it once. */
+  .document-sheet tfoot {
+    display: table-row-group;
+  }
+  .document-sheet .document-row {
+    break-inside: avoid;
   }
 }

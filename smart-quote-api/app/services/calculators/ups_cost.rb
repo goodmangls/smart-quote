@@ -21,7 +21,7 @@ module Calculators
         intl_base: ups_base,
         intl_war_risk: ups_war_risk,
         applied_zone: zone_info[:label],
-        transit_time: "UPS 2-4 Business Days"
+        transit_time: "UPS #{Constants::Rates.transit_range("UPS")}"
       }
     end
 

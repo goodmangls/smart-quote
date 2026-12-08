@@ -21,7 +21,7 @@ module Calculators
         intl_base: dhl_base,
         intl_war_risk: dhl_war_risk,
         applied_zone: zone_info[:label],
-        transit_time: "DHL Express 3-7 Days"
+        transit_time: "DHL Express #{Constants::Rates.transit_range("DHL")}"
       }
     end
 

@@ -49,7 +49,7 @@ export const AddOnPanelShell: React.FC<AddOnPanelShellProps> = ({
           <Package className={t.icon} />
           <span className={`${t.title} ${isMobileView ? 'text-base' : 'text-sm'}`}>{title}</span>
           {showDbBadge && (
-            <span className='text-[9px] text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-1.5 py-0.5 rounded'>
+            <span className='text-xs text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-1.5 py-0.5 rounded'>
               DB
             </span>
           )}
@@ -94,9 +94,9 @@ export const AddOnPanelShell: React.FC<AddOnPanelShellProps> = ({
                     </span>
                   </div>
                   <div className='flex items-center gap-1 mt-0.5'>
-                    <span className='text-[10px] text-gray-400'>/{formatUnit(addon.unit)}</span>
+                    <span className='text-xs text-gray-500 dark:text-gray-400'>/{formatUnit(addon.unit)}</span>
                     {addon.fscApplicable && (
-                      <span className='text-[10px] text-orange-500 dark:text-orange-400 font-medium'>
+                      <span className='text-xs text-orange-700 dark:text-orange-400 font-medium'>
                         +FSC
                       </span>
                     )}

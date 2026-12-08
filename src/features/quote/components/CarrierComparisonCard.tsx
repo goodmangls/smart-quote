@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteInput, QuoteResult, CarrierComparisonItem, CarrierBadge } from '@/types';
 import { calculateQuote, ZoneNotFoundError } from '@/features/quote/services/calculationService';
 import { assignBadges } from '@/features/quote/services/carrierRanker';
@@ -133,7 +133,7 @@ export const CarrierComparisonCard: React.FC<Props> = ({
           {canToggleCurrency && (
             <button
               onClick={() => setShowKRW((prev) => !prev)}
-              className='flex items-center gap-1 text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
+              className='flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-300 transition-colors'
               aria-label='Toggle currency'
               title='Toggle currency'
             >
@@ -143,7 +143,7 @@ export const CarrierComparisonCard: React.FC<Props> = ({
           )}
         </div>
       </div>
-      <div className='grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-gray-700'>
+      <div className='grid grid-cols-1 sm:grid-cols-3 sm:grid-rows-[auto_auto_1fr] divide-y sm:divide-y-0 sm:divide-x divide-gray-100 dark:divide-gray-700'>
         {ALL_CARRIERS.map((carrier) => {
           const result = resultsByCarrier[carrier];
           if (!result) {
@@ -184,13 +184,18 @@ export const CarrierComparisonCard: React.FC<Props> = ({
  * Renders an explicit notice instead of hiding the carrier, so the user knows
  * why no price is offered.
  */
+// Each column is badges / name / body. On sm+ the columns share the parent's
+// three rows (subgrid), so two badges wrapping in one column push every
+// column's name row down together instead of misaligning them.
+const COLUMN_ROWS = 'sm:grid sm:grid-rows-subgrid sm:row-span-3 content-start';
+
 const NoZoneColumn: React.FC<{ carrier: string }> = ({ carrier }) => {
   const { t } = useLanguage();
   return (
-    <div className='p-4'>
-      <div className='min-h-[20px] mb-2' />
+    <div className={`p-4 ${COLUMN_ROWS}`}>
+      <div className='hidden sm:block min-h-[20px] mb-2' />
       <div className='flex items-center justify-between mb-3'>
-        <span className='text-sm font-bold text-gray-400 dark:text-gray-500'>{carrier}</span>
+        <span className='text-sm font-bold text-gray-500 dark:text-gray-400'>{carrier}</span>
       </div>
       <div className='rounded-lg border border-dashed border-amber-300 dark:border-amber-700 bg-amber-50/60 dark:bg-amber-900/10 px-3 py-4 text-center'>
         <p className='text-xs font-semibold text-amber-700 dark:text-amber-300'>
@@ -266,16 +271,18 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
           .replace('{max}', String(transitDaysMax))
       : result.transitTime;
   return (
-    <div className={`p-4 ${isCurrent ? 'bg-brand-blue-50/50 dark:bg-brand-blue-900/10' : ''}`}>
-      {/* min-h keeps the three columns vertically aligned even when a carrier wins no badge */}
-      <div className='flex flex-wrap gap-1 mb-2 min-h-[20px]'>
+    <div className={`p-4 ${COLUMN_ROWS} ${isCurrent ? 'bg-brand-blue-50/50 dark:bg-brand-blue-900/10' : ''}`}>
+      {/* min-h keeps an empty badge row from collapsing; the subgrid aligns rows across columns */}
+      <div
+        className={`${badges.length === 0 ? 'hidden sm:flex' : 'flex'} flex-wrap content-start items-start gap-1 mb-2 min-h-[20px]`}
+      >
         {badges.map((b) => {
           const cfg = BADGE_STYLE[b];
           const label = t(cfg.i18nKey);
           return (
             <span
               key={b}
-              className={`inline-flex items-center gap-0.5 text-[9px] font-semibold px-1.5 py-0.5 rounded-full ${cfg.className}`}
+              className={`inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full ${cfg.className}`}
               title={label}
             >
               <span>{cfg.icon}</span>
@@ -287,13 +294,13 @@ const CarrierColumn: React.FC<CarrierColumnProps> = ({
       <div className='flex items-center justify-between mb-3'>
         <span className='text-sm font-bold text-gray-900 dark:text-white'>{carrier}</span>
         {isCurrent ? (
-          <span className='flex items-center gap-1 text-[10px] font-semibold text-brand-blue-600 dark:text-brand-blue-400 bg-brand-blue-100 dark:bg-brand-blue-900/30 px-2 py-0.5 rounded-full'>
+          <span className='flex items-center gap-1 text-xs font-semibold text-brand-blue-600 dark:text-brand-blue-400 bg-brand-blue-100 dark:bg-brand-blue-900/30 px-2 py-0.5 rounded-full'>
             <Check className='w-3 h-3' /> Selected
           </span>
         ) : !hideSwitch ? (
           <button
             onClick={onSelect}
-            className='text-[10px] font-semibold text-gray-500 hover:text-brand-blue-600 dark:text-gray-400 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
+            className='text-xs font-semibold text-gray-600 hover:text-brand-blue-600 dark:text-gray-300 dark:hover:text-brand-blue-400 bg-gray-100 hover:bg-brand-blue-50 dark:bg-gray-700 dark:hover:bg-brand-blue-900/30 px-2 py-0.5 rounded-full transition-colors'
           >
             Switch
           </button>

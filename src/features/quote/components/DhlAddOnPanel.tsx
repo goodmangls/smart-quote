@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { CargoItem, PackingType } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { isDhlOversizePiece, isDhlOverWeight } from '@/config/dhl_addons';
@@ -35,6 +35,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
   isMobileView,
   dbRates,
 }) => {
+  const fid = useId();
   const { language } = useLanguage();
   const isEn = language === 'en';
 
@@ -134,7 +135,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
   const notices = hasAutoNotices ? (
     <>
       {autoDetected.osp > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Oversize Piece (OSP)</b> {isEn ? 'auto-detected' : '자동 감지'}: {autoDetected.osp}
@@ -147,7 +148,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
         </div>
       )}
       {autoDetected.owt > 0 && (
-        <div className='flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
+        <div className='flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg px-2.5 py-1.5'>
           <AlertTriangle className='w-3.5 h-3.5 shrink-0' />
           <span>
             <b>Over Weight (&gt;70kg)</b> {isEn ? 'auto-detected' : '자동 감지'}: {autoDetected.owt}
@@ -166,10 +167,10 @@ export const DhlAddOnPanel: React.FC<Props> = ({
   const footer = selectedAddOns.includes('INS') ? (
     <div className='mt-2 flex items-center gap-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2'>
       <Shield className='w-3.5 h-3.5 text-info-500 shrink-0' />
-      <label className='text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap'>
+      <label htmlFor={`${fid}-1`} className='text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap'>
         {isEn ? 'Declared Value' : '물품 신고가'}:
       </label>
-      <input
+      <input id={`${fid}-1`}
         type='number'
         value={declaredValue ?? ''}
         onChange={(e) =>
@@ -180,7 +181,7 @@ export const DhlAddOnPanel: React.FC<Props> = ({
         inputMode='numeric'
       />
       {declaredValue && declaredValue > 0 && insRate && (
-        <span className='text-[10px] text-info-600 dark:text-info-400 font-medium whitespace-nowrap'>
+        <span className='text-xs text-info-600 dark:text-info-400 font-medium whitespace-nowrap'>
           = {calcAddonFee(insRate, 0, declaredValue).toLocaleString()} KRW
         </span>
       )}

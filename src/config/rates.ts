@@ -4,14 +4,16 @@ export const PACKING_MATERIAL_BASE_COST = 15000; // per m2
 export const PACKING_LABOR_UNIT_COST = 50000; // per item
 
 // Transit Time Constants
+// Must match CARRIER_METADATA transit days and shared/test-fixtures/transit-days.json
+// (src/config/__tests__/transitDays.test.ts).
 export const TRANSIT_TIMES = {
   UPS: '2-4 Business Days',
   DHL: '2-4 Business Days',
-  FEDEX: '3-6 Business Days',
+  FEDEX: '2-4 Business Days',
 } as const;
 
 // Market Defaults
-export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-10-06 확인)
+export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-11-24 확인)
 
 // ============================================================
 // FSC 주간 업데이트 — 변경 시 아래 두 파일을 반드시 함께 수정
@@ -24,9 +26,9 @@ export const DEFAULT_EXCHANGE_RATE = 1300; // 적용 기준환율 (2026-10-06 �
 //   출처: https://mydhl.express.dhl/kr/ko/ship/surcharges.html#/fuel_surcharge
 // FedEx FSC : 주간 업데이트 (EMAX 공지)
 // ============================================================
-export const DEFAULT_FSC_PERCENT = 52.5; // UPS FSC, effective 2026-10-12
-export const DEFAULT_FSC_PERCENT_DHL = 49.0; // DHL FSC, effective 2026-10-12
-export const DEFAULT_FSC_PERCENT_FEDEX = 51.75; // FedEx FSC, effective 2026-10-12
+export const DEFAULT_FSC_PERCENT = 44.0; // UPS FSC, effective 2026-12-07
+export const DEFAULT_FSC_PERCENT_DHL = 45.75; // DHL FSC, effective 2026-12-07
+export const DEFAULT_FSC_PERCENT_FEDEX = 43.25; // FedEx FSC, effective 2026-12-07
 
 /**
  * The fuel surcharge to apply when the request carries no fscPercent at all.

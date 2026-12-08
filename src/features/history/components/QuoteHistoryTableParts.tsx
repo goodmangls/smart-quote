@@ -39,7 +39,7 @@ export function StatusPill({ status }: StatusPillProps) {
 export function SurchargeStaleBadge() {
   const { t } = useLanguage();
   return (
-    <span className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>
+    <span className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'>
       <AlertTriangle className='w-2.5 h-2.5' />
       {t('history.badge.recheck')}
     </span>
@@ -59,7 +59,7 @@ export function LowMarginBadge() {
   const { t } = useLanguage();
   return (
     <span
-      className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
+      className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
       title={t('history.badge.lowMarginTitle').replace('{pct}', String(LOW_MARGIN_THRESHOLD_PERCENT))}
     >
       <AlertTriangle className='w-2.5 h-2.5' aria-hidden='true' />
@@ -90,7 +90,7 @@ export function ExpiryBadge({ validityDate, status, variant = 'mobile' }: Expiry
   const { daysLeft, expired, severity } = getExpiryInfo(validityDate);
   const colorClass =
     severity === 'expired'
-      ? 'text-red-500 dark:text-red-400'
+      ? 'text-red-600 dark:text-red-400'
       : severity === 'soon'
         ? 'text-amber-500 dark:text-amber-400'
         : 'text-green-500 dark:text-green-400';
@@ -104,13 +104,13 @@ export function ExpiryBadge({ validityDate, status, variant = 'mobile' }: Expiry
   );
   if (variant === 'mobile') {
     return (
-      <span className={`flex items-center gap-0.5 text-[10px] font-medium ${colorClass}`}>
+      <span className={`flex items-center gap-0.5 text-xs font-medium ${colorClass}`}>
         {content}
       </span>
     );
   }
   return (
-    <div className={`flex items-center gap-0.5 mt-0.5 text-[10px] font-medium ${colorClass}`}>
+    <div className={`flex items-center gap-0.5 mt-0.5 text-xs font-medium ${colorClass}`}>
       {content}
     </div>
   );
@@ -128,7 +128,7 @@ export interface MarginTextProps {
 
 export function MarginText({ profitMargin, className }: MarginTextProps) {
   const low = isLowMargin(profitMargin);
-  const color = low ? 'text-amber-600 dark:text-amber-400' : 'text-green-600 dark:text-green-400';
+  const color = low ? 'text-amber-700 dark:text-amber-400' : 'text-green-600 dark:text-green-400';
   const cls = className ? `${color} ${className}` : color;
 
   // Colour alone carried this before, which is easy to miss in a dense table and
@@ -174,14 +174,14 @@ export function RowActions({ id, refNo, onView, onDelete, variant = 'mobile' }: 
     <div className={wrapperClass}>
       <button
         onClick={() => onView(id)}
-        className={`${btnSize} rounded-md text-gray-400 hover:text-brand-blue-600 hover:bg-brand-blue-50 dark:hover:bg-brand-blue-900/20 transition-colors`}
+        className={`${btnSize} rounded-md text-gray-500 dark:text-gray-400 hover:text-brand-blue-600 hover:bg-brand-blue-50 dark:hover:bg-brand-blue-900/20 transition-colors`}
         aria-label={t('history.action.view')}
       >
         <Eye className={iconSize} />
       </button>
       <button
         onClick={() => onDelete(id, refNo)}
-        className={`${btnSize} rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors`}
+        className={`${btnSize} rounded-md text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors`}
         aria-label={t('history.delete.confirm')}
       >
         <Trash2 className={iconSize} />
