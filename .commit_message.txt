@@ -1,1 +1,1 @@
-📐 Update DESIGN.md to v2.1.0 to match the merged contrast and palette fixes
+♿ Keyboard and ARIA support for admin sections, view tabs and weather carousel
