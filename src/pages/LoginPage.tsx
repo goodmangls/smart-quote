@@ -170,7 +170,7 @@ export const LoginPage: React.FC = () => {
                 <button
                   type='button'
                   onClick={() => setShowPassword((v) => !v)}
-                  className='absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/50'
+                  className='absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/50'
                   aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
                 >
                   {showPassword ? <EyeOff className='w-4 h-4' /> : <Eye className='w-4 h-4' />}

@@ -138,7 +138,7 @@ const SharedQuotePage: React.FC = () => {
               </Field>
             </dl>
             <div
-              className='flex items-center gap-2 text-gray-400 dark:text-gray-500'
+              className='flex items-center gap-2 text-gray-500 dark:text-gray-400'
               aria-hidden='true'
             >
               <div className='w-6 sm:w-10 h-px bg-gray-300 dark:bg-gray-700' />

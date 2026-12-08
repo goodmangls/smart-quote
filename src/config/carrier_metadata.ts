@@ -7,6 +7,11 @@
  * produces actual quality scores.
  *
  * CO2 emission factors follow IATA RP1678 (kg CO2 / tonne-km) — approximate values.
+ *
+ * Transit days are the promised range shown everywhere a quote is shown — the
+ * result hero (TRANSIT_TIMES in rates.ts), these comparison columns, and the saved
+ * quote / PDF / share link (Ruby Constants::Rates::TRANSIT_DAYS). The contract is
+ * shared/test-fixtures/transit-days.json; change all three together.
  */
 
 export interface CarrierMetadata {
@@ -19,7 +24,7 @@ export interface CarrierMetadata {
 export const CARRIER_METADATA: Record<'UPS' | 'DHL' | 'FEDEX', CarrierMetadata> = {
   UPS: {
     transitDaysMin: 2,
-    transitDaysMax: 5,
+    transitDaysMax: 4,
     qualityScore: 4.5,
     emissionFactor: 0.602,
   },
@@ -30,8 +35,8 @@ export const CARRIER_METADATA: Record<'UPS' | 'DHL' | 'FEDEX', CarrierMetadata> 
     emissionFactor: 0.520,
   },
   FEDEX: {
-    transitDaysMin: 3,
-    transitDaysMax: 6,
+    transitDaysMin: 2,
+    transitDaysMax: 4,
     qualityScore: 4.3,
     emissionFactor: 0.645,
   },

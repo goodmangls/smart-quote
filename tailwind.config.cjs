@@ -93,7 +93,33 @@ module.exports = {
           500: '#1D6FD1',
         },
 
-      }
+      },
+
+      // ─── Motion (DESIGN.md §10) ───
+      // Entrances only, opacity + small transform, ease-out-expo. Pair each with
+      // `motion-reduce:animate-fade-in` so reduced motion keeps the fade but
+      // drops the movement.
+      keyframes: {
+        'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'dialog-in': {
+          from: { opacity: '0', transform: 'scale(0.95)' },
+          to: { opacity: '1', transform: 'scale(1)' },
+        },
+        'toast-in': {
+          from: { opacity: '0', transform: 'translateX(1rem)' },
+          to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        'reveal-down': {
+          from: { opacity: '0', transform: 'translateY(-0.25rem)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fade-in 150ms ease-out',
+        'dialog-in': 'dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'toast-in': 'toast-in 250ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'reveal-down': 'reveal-down 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+      },
     },
   },
   plugins: [],

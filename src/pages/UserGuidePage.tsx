@@ -37,6 +37,7 @@ import {
   VolWeightFormula,
   QuoteSaveFlowDiagram,
 } from './guide/GuideVisuals';
+import { LANGUAGE_TAGS } from '@/i18n/translations';
 
 const MEMBER_SECTION_KEYS = [
   'gettingStarted',
@@ -117,30 +118,26 @@ const UserGuidePage: React.FC = () => {
   };
 
   const renderTipBox = (text: string) => (
-    <div className="flex items-start gap-3 bg-info-50 dark:bg-info-900/20 border border-info-200 dark:border-info-800 rounded-lg p-4 my-4">
-      <Lightbulb className="w-5 h-5 text-info-500 dark:text-info-400 flex-shrink-0 mt-0.5" />
-      <div>
-        <span className="text-xs font-bold text-info-600 dark:text-info-400 uppercase tracking-wider">
-          {guide.tipLabel}
-        </span>
-        <p className="text-sm text-info-800 dark:text-info-200 mt-1">{text}</p>
-      </div>
+    <div className="flex items-start gap-3 my-4">
+      <Lightbulb aria-hidden="true" className="w-5 h-5 text-info-600 dark:text-info-400 flex-shrink-0 mt-0.5" />
+      <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-700 dark:text-gray-300">
+        <span className="font-semibold text-info-700 dark:text-info-300">{guide.tipLabel}</span>{' '}
+        {text}
+      </p>
     </div>
   );
 
   const renderNoteBox = (text: string) => (
-    <div className="flex items-start gap-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-4 my-4">
-      <Info className="w-5 h-5 text-amber-500 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-      <div>
-        <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-          {guide.noteLabel}
-        </span>
-        <p className="text-sm text-amber-800 dark:text-amber-200 mt-1">{text}</p>
-      </div>
+    <div className="flex items-start gap-3 my-4">
+      <Info aria-hidden="true" className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+      <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-700 dark:text-gray-300">
+        <span className="font-semibold text-amber-700 dark:text-amber-300">{guide.noteLabel}</span>{' '}
+        {text}
+      </p>
     </div>
   );
 
-  const renderSection = (key: SectionKey, section: GuideSection, index: number) => {
+  const renderSection = (key: SectionKey, section: GuideSection) => {
     const isAdminSection = (ADMIN_SECTION_KEYS as readonly string[]).includes(key);
 
     return (
@@ -156,16 +153,11 @@ const UserGuidePage: React.FC = () => {
               <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-brand-blue-100 dark:bg-brand-blue-900/30 text-brand-blue-600 dark:text-brand-blue-400">
                 {SECTION_ICONS[key]}
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-gray-400 dark:text-gray-500">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white">
-                  {section.title}
-                </h2>
-              </div>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+                {section.title}
+              </h2>
               {isAdminSection && (
-                <span className="ml-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
+                <span className="ml-2 px-2 py-0.5 text-xs font-bold uppercase tracking-wider bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
                   {guide.adminBadge}
                 </span>
               )}
@@ -179,14 +171,14 @@ const UserGuidePage: React.FC = () => {
               .map((item, itemIndex) => (
               <div key={itemIndex} className="px-6 py-5">
                 <div className="flex items-start gap-3">
-                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-500 dark:text-gray-400 flex-shrink-0 mt-0.5">
+                  <span className="flex items-center justify-center w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-800 text-xs font-bold text-gray-600 dark:text-gray-400 flex-shrink-0 mt-0.5">
                     {itemIndex + 1}
                   </span>
                   <div className="flex-1 min-w-0">
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-1.5">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p className="max-w-[56ch] text-pretty [&:lang(ko)]:break-keep text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -289,7 +281,7 @@ const UserGuidePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
+    <div lang={LANGUAGE_TAGS[language]} className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-200">
       <Header />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -324,9 +316,9 @@ const UserGuidePage: React.FC = () => {
               {guide.tocTitle}
             </span>
             {isTocOpen ? (
-              <X className="w-4 h-4 text-gray-500" />
+              <X className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             ) : (
-              <Menu className="w-4 h-4 text-gray-500" />
+              <Menu className="w-4 h-4 text-gray-500 dark:text-gray-400" />
             )}
           </button>
 
@@ -347,12 +339,12 @@ const UserGuidePage: React.FC = () => {
                           : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'
                       }`}
                     >
-                      <span className="text-xs font-mono text-gray-400 dark:text-gray-500 w-5">
+                      <span className="text-xs font-mono text-gray-600 dark:text-gray-400 w-5">
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <span className="flex-1 truncate">{section.title}</span>
                       {isAdminSection && (
-                        <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
+                        <span className="px-1.5 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
                           {guide.adminBadge}
                         </span>
                       )}
@@ -371,11 +363,12 @@ const UserGuidePage: React.FC = () => {
             <div className="sticky top-20">
               <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50">
-                  <h3 className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                  {/* h2, not h3: it follows the page h1 directly (WCAG 1.3.1) */}
+                  <h2 id="guide-toc-title" className="text-sm font-bold text-gray-700 dark:text-gray-200">
                     {guide.tocTitle}
-                  </h3>
+                  </h2>
                 </div>
-                <nav className="py-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
+                <nav aria-labelledby="guide-toc-title" className="py-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
                   {visibleSectionKeys.map((key, index) => {
                     const section = guide.sections[key];
                     const isAdminSection = (ADMIN_SECTION_KEYS as readonly string[]).includes(key);
@@ -391,18 +384,18 @@ const UserGuidePage: React.FC = () => {
                         <button
                           onClick={() => scrollToSection(key)}
                           aria-current={activeSection === key ? 'location' : undefined}
-                          className={`w-full flex items-center gap-2 px-4 py-2 text-left text-[13px] transition-colors group ${
+                          className={`w-full flex items-center gap-2 px-4 py-2 text-left text-sm transition-colors group ${
                             activeSection === key
                               ? 'bg-brand-blue-50 dark:bg-brand-blue-900/20 text-brand-blue-600 dark:text-brand-blue-400 font-semibold border-l-2 border-brand-blue-500'
                               : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 border-l-2 border-transparent'
                           }`}
                         >
-                          <span className="text-[10px] font-mono text-gray-400 dark:text-gray-500 w-4">
+                          <span className="text-xs font-mono text-gray-600 dark:text-gray-400 w-4">
                             {String(index + 1).padStart(2, '0')}
                           </span>
                           <span className="flex-1 truncate">{section.title}</span>
                           {isAdminSection && (
-                            <span className="px-1 py-0.5 text-[8px] font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-500 dark:text-red-400 rounded">
+                            <span className="px-1 py-0.5 text-xs font-bold uppercase bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded">
                               A
                             </span>
                           )}
@@ -422,7 +415,7 @@ const UserGuidePage: React.FC = () => {
 
           {/* Main Content */}
           <main className="flex-1 min-w-0 space-y-6">
-            {visibleSectionKeys.map((key, index) => {
+            {visibleSectionKeys.map((key) => {
               const section = guide.sections[key];
 
               // Insert admin divider
@@ -431,17 +424,17 @@ const UserGuidePage: React.FC = () => {
                   <React.Fragment key={key}>
                     <div className="flex items-center gap-4 pt-4">
                       <div className="flex-1 h-px bg-red-200 dark:bg-red-800" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-red-500 dark:text-red-400 px-3 py-1 bg-red-50 dark:bg-red-900/20 rounded-full">
+                      <span className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 px-3 py-1 bg-red-50 dark:bg-red-900/20 rounded-full">
                         {guide.adminBadge}
                       </span>
                       <div className="flex-1 h-px bg-red-200 dark:bg-red-800" />
                     </div>
-                    {renderSection(key, section, index)}
+                    {renderSection(key, section)}
                   </React.Fragment>
                 );
               }
 
-              return renderSection(key, section, index);
+              return renderSection(key, section);
             })}
           </main>
         </div>

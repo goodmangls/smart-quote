@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { QuoteDetail, QuoteStatus } from '@/types';
 import {
   X,
@@ -24,6 +24,7 @@ import { LowMarginBadge } from './QuoteHistoryTableParts';
 import { MetricCard, Section, Field } from './QuoteDetailSubcomponents';
 import { QuoteCargoTable } from './QuoteCargoTable';
 import { QuoteCostBreakdown } from './QuoteCostBreakdown';
+import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface Props {
   quote: QuoteDetail;
@@ -94,6 +95,9 @@ export const QuoteDetailModal: React.FC<Props> = ({
     const prefill =
       `Hi — I have a question about quote ${quote.referenceNo} ` +
       `(${quote.destinationCountry}, ${carrierLabel}). `;
+    // The messenger opens outside this panel, so the focus trap would keep
+    // keyboard users from reaching it. Close first.
+    onClose();
     showNewMessage(prefill);
   };
 
@@ -129,6 +133,12 @@ export const QuoteDetailModal: React.FC<Props> = ({
     }
   };
 
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  // Start on Close: the status pills come first in DOM order, and a reflexive
+  // Enter on one would change the quote's status.
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  useDialogFocus(true, panelRef, closeRef);
+
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -145,10 +155,10 @@ export const QuoteDetailModal: React.FC<Props> = ({
       aria-labelledby='modal-title'
     >
       {/* Backdrop */}
-      <div className='absolute inset-0 bg-black/50 backdrop-blur-sm' onClick={onClose} />
+      <div className='absolute inset-0 bg-black/50' onClick={onClose} />
 
       {/* Modal */}
-      <div className='relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl'>
+      <div ref={panelRef} className='relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-800 rounded-xl shadow-xl animate-dialog-in motion-reduce:animate-fade-in'>
         {/* Header */}
         <div className='sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 rounded-t-xl'>
           <div>
@@ -169,10 +179,10 @@ export const QuoteDetailModal: React.FC<Props> = ({
                     onClick={() => handleStatusChange(s)}
                     disabled={isUpdating}
                     aria-label={t('history.detail.setStatus').replace('{status}', statusLabel(s))}
-                    className={`text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap transition-all ${
+                    className={`text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap transition-all ${
                       s === currentStatus
                         ? `${STATUS_COLORS[s]} ring-1 ring-current`
-                        : 'text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 bg-gray-50 dark:bg-gray-700/30 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 bg-gray-50 dark:bg-gray-700/30 hover:bg-gray-100 dark:hover:bg-gray-700'
                     } ${isUpdating ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
                     {statusLabel(s)}
@@ -184,7 +194,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
           <div className='flex flex-wrap items-center gap-2'>
             <button
               onClick={handleAskAboutQuote}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-violet-600 hover:text-violet-700 bg-violet-50 hover:bg-violet-100 dark:text-violet-400 dark:hover:text-violet-300 dark:bg-violet-900/30 dark:hover:bg-violet-900/50 transition-colors'
+              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors'
               aria-label={t('history.detail.askLabel')}
               title={t('history.detail.askTitle')}
             >
@@ -202,7 +212,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
             <button
               onClick={handleShareLink}
               disabled={shareLoading}
-              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:text-emerald-400 dark:hover:text-emerald-300 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 transition-colors disabled:opacity-50'
+              className='flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap rounded-lg text-brand-blue-600 hover:text-brand-blue-700 bg-brand-blue-50 hover:bg-brand-blue-100 dark:text-brand-blue-400 dark:hover:text-brand-blue-300 dark:bg-brand-blue-900/30 dark:hover:bg-brand-blue-900/50 transition-colors disabled:opacity-50'
               aria-label={t('history.detail.shareLabel')}
             >
               {shareLoading ? (
@@ -223,9 +233,10 @@ export const QuoteDetailModal: React.FC<Props> = ({
               </button>
             )}
             <button
+              ref={closeRef}
               onClick={onClose}
               aria-label={t('history.detail.close')}
-              className='p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+              className='p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
             >
               <X className='w-5 h-5' />
             </button>
@@ -362,7 +373,7 @@ export const QuoteDetailModal: React.FC<Props> = ({
                 {quote.warnings.map((w, i) => (
                   <li
                     key={i}
-                    className='text-sm text-amber-600 dark:text-amber-400 flex items-start gap-2'
+                    className='text-sm text-amber-700 dark:text-amber-400 flex items-start gap-2'
                   >
                     <span className='shrink-0 mt-0.5'>⚠</span>
                     <span>{w}</span>

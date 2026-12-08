@@ -1,12 +1,12 @@
 import { render } from '@testing-library/react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { CarrierComparisonCard } from '../CarrierComparisonCard';
 import { calculateQuote, ZoneNotFoundError } from '@/features/quote/services/calculationService';
 import { Incoterm, PackingType } from '@/types';
 import type { QuoteInput, QuoteResult } from '@/types';
 import type { ResolvedSurcharge } from '@/api/surchargeApi';
 
-vi.mock('@sentry/browser', () => ({
+vi.mock('@/lib/errorReporting', () => ({
   captureException: vi.fn(),
 }));
 

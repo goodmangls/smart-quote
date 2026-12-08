@@ -9,7 +9,7 @@ import {
 } from '@/types';
 import { request, ApiError, API_URL, AUTH_EXPIRED_EVENT } from './apiClient';
 import { clearAllTokens, getAccessToken } from '@/lib/authStorage';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { quoteInputSchema } from '@/lib/schemas/quoteInput.schema';
 import { quoteListParamsSchema } from '@/lib/schemas/quoteListParams.schema';
 import { zodErrorToString } from '@/lib/schemas/zodError';

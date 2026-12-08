@@ -232,7 +232,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 - 🔴 **`resolvedSurcharges` 를 쓰는 픽스처가 0 건이다.** DB 기반 시스템 부가요금(War Risk·PSS·EBS) 경로는 교차 언어 검증이 **얇은 게 아니라 아예 없다.**
 - 🔴 **요율 조회 실패 시 동작이 갈린다.** `carrierRateEngine.ts` 는 **throw** 하고, `ups_cost.rb`·`dhl_cost.rb`·`fedex_cost.rb` 의 `calculate_base_rate` 는 **`0` 을 반환**한다 — 화면은 견적을 거부하는데 저장은 국제구간 base 0 으로 넘어간다. **현재는 도달 불가**다(존 맵이 내놓는 모든 `rateKey` 가 모든 해당 테이블에 존재함을 확인). 존 맵에 국가를 추가하면서 요율 행을 빠뜨리는 순간 살아난다.
-- 🔴 **`transitTime` 은 이미 어긋나 있다.** FE 는 DHL 을 `2-4 Business Days` 로 보여주고 BE 는 `DHL Express 3-7 Days` 를 저장한다. 이력·공유 링크·PDF·파트너 API 가 전부 BE 값을 쓰므로 **고객이 본 일수와 저장된 일수가 다르다.** 금액이 아니라서 픽스처가 못 잡는다.
+- ✅ **`transitTime` 정합 (2026-11-30 해결).** 전엔 FE 히어로(UPS 2-4)·비교 열(UPS 2-5)·BE 저장값(DHL 3-7)이 서로 달랐다. 이제 3사 모두 **2-4 영업일**(사업 결정)이고, 계약은 `shared/test-fixtures/transit-days.json` 하나다 — FE `carrier_metadata.ts`·`rates.ts TRANSIT_TIMES` 는 `src/config/__tests__/transitDays.test.ts`, BE `Constants::Rates::TRANSIT_DAYS` 와 3개 계산기는 `spec/lib/transit_days_parity_spec.rb` 가 단언한다. 소요일을 바꾸면 픽스처·TS·RB 를 함께 고칠 것. Fastest 배지는 소요 범위가 **단독 최선일 때만** 붙는다(동률이면 없음, `carrierRanker.ts`).
 - ⚠️ **`profitAmount`·`profitMargin`·`totalQuoteAmountUSD` 는 양쪽을 대조하지 않는다.** FE 스냅샷만 있고 Ruby 와 비교하는 장치가 없다.
 - ⚠️ **`*_cost_spec.rb` 가 하나도 없다.** `spec/services/calculators/` 에는 애드온 스펙과 `war_risk_unit_spec.rb` 만 있다. 위 `0` 반환이 오래 눈에 안 띈 이유가 이것이다.
 

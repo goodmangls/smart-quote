@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { sentryEnabled } from './lib/sentryEnabled';
 
 // Sentry는 idle 시점까지 지연 로드 — 메인 번들에서 ~300KB 분리. 첫 1-2초 사이
 // 발생한 에러는 누락되지만, 마케팅 랜딩에서 acceptable.
@@ -13,12 +14,12 @@ function initSentryDeferred() {
       tracesSampleRate: 1.0,
       replaysSessionSampleRate: 0.1,
       replaysOnErrorSampleRate: 1.0,
-      enabled: import.meta.env.PROD || import.meta.env.VITE_ENABLE_SENTRY === 'true',
     });
   });
 }
 
-if (typeof window !== 'undefined') {
+// Not even fetched when this build does not report (no DSN, or dev without opt-in).
+if (typeof window !== 'undefined' && sentryEnabled(import.meta.env)) {
   if ('requestIdleCallback' in window) {
     (window as Window & typeof globalThis).requestIdleCallback(initSentryDeferred, { timeout: 2000 });
   } else {

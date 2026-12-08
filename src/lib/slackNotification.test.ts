@@ -4,7 +4,7 @@ const { request, captureException } = vi.hoisted(() => ({
 }));
 
 vi.mock('@/api/apiClient', () => ({ request }));
-vi.mock('@sentry/browser', () => ({ captureException }));
+vi.mock('@/lib/errorReporting', () => ({ captureException }));
 
 import { sendQuoteSlackNotification } from './slackNotification';
 

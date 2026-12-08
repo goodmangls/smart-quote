@@ -98,7 +98,7 @@ export const ExchangeRateWidget: React.FC = () => {
             {fxDrift.level !== 'ok' && (
               <div
                 role='status'
-                className={`flex items-start gap-2.5 rounded-lg px-3 py-2.5 text-[11px] leading-relaxed ${
+                className={`flex items-start gap-2.5 rounded-lg px-3 py-2.5 text-xs leading-relaxed ${
                   fxDrift.level === 'drift'
                     ? 'bg-destructive-50 text-destructive-800 dark:bg-destructive-900/20 dark:text-destructive-300'
                     : 'bg-warning-50 text-warning-800 dark:bg-warning-900/20 dark:text-warning-300'
@@ -136,7 +136,7 @@ export const ExchangeRateWidget: React.FC = () => {
 
             {/* Exchange Rates */}
             <div>
-              <div className='flex items-center justify-between mb-3 text-[10px] font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wider'>
+              <div className='flex items-center justify-between mb-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                 <span>{t('widget.exchange.currency')}</span>
                 <div className='flex items-center gap-6'>
                   <span className='w-20 text-right'>{t('widget.exchange.rate')}</span>
@@ -158,7 +158,7 @@ export const ExchangeRateWidget: React.FC = () => {
                         <span className='text-sm font-bold text-gray-800 dark:text-gray-100'>
                           {rate.currency}
                         </span>
-                        <span className='text-[10px] text-gray-400 dark:text-gray-400 ml-1.5 hidden sm:inline'>
+                        <span className='text-xs text-gray-500 dark:text-gray-400 ml-1.5 hidden sm:inline'>
                           / KRW
                         </span>
                       </div>
@@ -175,7 +175,7 @@ export const ExchangeRateWidget: React.FC = () => {
                       </div>
 
                       <div
-                        className={`flex items-center gap-0.5 text-[11px] font-semibold px-1.5 py-0.5 rounded-md w-16 justify-end ${trendColors(rate.trend)}`}
+                        className={`flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-md w-16 justify-end ${trendColors(rate.trend)}`}
                       >
                         <TrendIcon trend={rate.trend} />
                         <span className='tabular-nums'>
@@ -194,11 +194,11 @@ export const ExchangeRateWidget: React.FC = () => {
               <div className='flex items-center justify-between mb-3'>
                 <div className='flex items-center gap-1.5'>
                   <Fuel className='w-3.5 h-3.5 text-brand-blue-500' />
-                  <span className='text-[10px] font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider'>
+                  <span className='text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                     {t('widget.fsc.title')}
                   </span>
                 </div>
-                <div className='flex items-center gap-4 text-[10px] font-semibold text-gray-400 uppercase tracking-wider'>
+                <div className='flex items-center gap-4 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
                   <span className='w-12 text-center'>{t('widget.fsc.intl')}</span>
                   <span className='w-12 text-center'>{t('widget.fsc.dom')}</span>
                 </div>
@@ -250,7 +250,7 @@ export const ExchangeRateWidget: React.FC = () => {
         {/* Footer */}
         {!loading && (exchangeData.length > 0 || fscData) && (
           <div className='mt-auto pt-3 border-t border-gray-100 dark:border-gray-700'>
-            <div className='flex justify-between items-center text-[10px] text-gray-400 dark:text-gray-400'>
+            <div className='flex justify-between items-center text-xs text-gray-500 dark:text-gray-400'>
               <span>* {t('widget.exchange.desc')}</span>
               <span className='flex items-center gap-1'>
                 {(ratesLoading || fscLoading) && <RefreshCw className='w-2.5 h-2.5 animate-spin' />}

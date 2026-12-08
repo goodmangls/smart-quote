@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { resolveAddonRates, AddonRate } from '@/api/addonRateApi';
 
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@/lib/errorReporting';
 import { fetchExchangeRates } from '@/api/exchangeRateApi';
 import type { ExchangeRate } from '@/types/dashboard';
 
