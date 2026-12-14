@@ -33,9 +33,9 @@ module Constants
     #   출처: https://mydhl.express.dhl/kr/ko/ship/surcharges.html#/fuel_surcharge
     # FedEx FSC : 주간 업데이트 (EMAX 공지)
     # ============================================================
-    DEFAULT_FSC_PERCENT = 44.00 # UPS FSC, effective 2026-12-07
-    DEFAULT_FSC_PERCENT_DHL = 45.75 # DHL FSC, effective 2026-12-07
-    DEFAULT_FSC_PERCENT_FEDEX = 43.25 # FedEx FSC, effective 2026-12-07
+    DEFAULT_FSC_PERCENT = 42.50 # UPS FSC, effective 2026-12-14
+    DEFAULT_FSC_PERCENT_DHL = 44.00 # DHL FSC, effective 2026-12-14
+    DEFAULT_FSC_PERCENT_FEDEX = 41.75 # FedEx FSC, effective 2026-12-14
     # Two intentional margin ceilings:
     #   MAX_MARGIN_PERCENT      — clamp for ad-hoc marginPercent supplied on a
     #                             quote request (admin manual override headroom)
