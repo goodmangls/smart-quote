@@ -29,6 +29,9 @@ const ResourcesPage = React.lazy(() =>
 const ResourceArticlePage = React.lazy(() =>
   import('./pages/ResourceArticlePage').then((m) => ({ default: m.ResourceArticlePage })),
 );
+const ResourceNotFoundPage = React.lazy(() =>
+  import('./pages/ResourceNotFoundPage').then((m) => ({ default: m.ResourceNotFoundPage })),
+);
 
 const PageSpinner = () => (
   <div className='min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950'>
@@ -46,7 +49,7 @@ function ResourceRoutes() {
           <Routes>
             <Route index element={<ResourcesPage />} />
             <Route path=':slug' element={<ResourceArticlePage />} />
-            <Route path='*' element={<Navigate to='/resources' replace />} />
+            <Route path='*' element={<ResourceNotFoundPage />} />
           </Routes>
         </Suspense>
       </FixedLanguage>

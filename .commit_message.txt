@@ -1,1 +1,1 @@
-✨ Add /resources content hub with logistics insight issue 1 and fold /insights into it
+🐛 Keep mistyped nested /resources addresses on the not-found page

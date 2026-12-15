@@ -81,4 +81,10 @@ describe('/resources/:slug', () => {
     await open('/resources/no-such-article');
     expect(await heading('페이지를 찾을 수 없습니다')).toBeInTheDocument();
   });
+
+  it('keeps a mistyped nested address on the not-found page', async () => {
+    await open('/resources/no/such/page');
+    expect(await heading('페이지를 찾을 수 없습니다')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/resources/no/such/page');
+  });
 });
