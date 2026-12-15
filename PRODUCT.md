@@ -34,7 +34,7 @@ A self-service express quote built on how a Korean express sales agent actually 
 ## Capabilities and Constraints
 
 - **Margin and cost are never shown to Members.** They are excluded from API responses as well as from the UI. Low-margin badges, financial settings, special packing, currency and language toggles are Admin-only.
-- **Public screens are English-only** (`/`, `/login`, `/signup`, `/auth/verify`) without changing the saved language. Inside the app, four languages: en, ko, ja, cn. Locale keys must stay in parity.
+- **Public screens are English-only** (`/`, `/login`, `/signup`, `/auth/verify`) without changing the saved language. Exception: `/resources` (newsletter and logistics articles) is Korean, matching its content. Inside the app, four languages: en, ko, ja, cn. Locale keys must stay in parity.
 - **No fallback zone.** A destination missing from a carrier's zone table shows "zone unavailable" rather than a guessed price.
 - Incoterm for express is DAP only.
 - Light and dark themes are both supported and must stay supported. Printed document sheets stay white with black text in either theme.

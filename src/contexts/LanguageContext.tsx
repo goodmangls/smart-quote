@@ -13,10 +13,10 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-// EnglishOnly screens hold an English lock on the document language while
-// mounted. A counter (not a plain setter) because child effects run before
-// the provider's own effect, which would otherwise overwrite 'en'.
-const EnglishLockContext = createContext<(locked: boolean) => void>(() => {});
+// Fixed-language screens hold a lock on the document language while mounted.
+// A list (not a plain setter) because child effects run before the provider's
+// own effect, which would otherwise overwrite it. Returns the release function.
+const DocumentLanguageLockContext = createContext<(lang: Language) => () => void>(() => () => {});
 
 type TranslationKey = keyof (typeof translations)['en'];
 
@@ -56,24 +56,43 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const t = (key: TranslationKey): string => translate(language, key);
 
-  const [englishLocks, setEnglishLocks] = useState(0);
-  const lockEnglish = useCallback(
-    (locked: boolean) => setEnglishLocks((n) => n + (locked ? 1 : -1)),
-    [],
-  );
+  const [locks, setLocks] = useState<{ lang: Language }[]>([]);
+  const lockDocumentLanguage = useCallback((lang: Language) => {
+    const lock = { lang };
+    setLocks((held) => [...held, lock]);
+    return () => setLocks((held) => held.filter((other) => other !== lock));
+  }, []);
+  const documentLanguage = locks.at(-1)?.lang ?? language;
 
   // WCAG 3.1.1: keep <html lang> in step with what is on screen.
   useEffect(() => {
-    document.documentElement.lang = englishLocks > 0 ? 'en' : LANGUAGE_TAGS[language];
-  }, [language, englishLocks]);
+    document.documentElement.lang = LANGUAGE_TAGS[documentLanguage];
+  }, [documentLanguage]);
 
   return (
-    <EnglishLockContext.Provider value={lockEnglish}>
+    <DocumentLanguageLockContext.Provider value={lockDocumentLanguage}>
       <LanguageContext.Provider value={{ language, setLanguage, t }}>
         {children}
       </LanguageContext.Provider>
-    </EnglishLockContext.Provider>
+    </DocumentLanguageLockContext.Provider>
   );
+};
+
+/** Renders its children in one language whatever language is selected, without
+ *  changing the saved preference. /resources is Korean because its articles are. */
+export const FixedLanguage: React.FC<{ language: Language; children: React.ReactNode }> = ({
+  language,
+  children,
+}) => {
+  const outer = useContext(LanguageContext);
+  const lockDocumentLanguage = useContext(DocumentLanguageLockContext);
+  useEffect(() => lockDocumentLanguage(language), [lockDocumentLanguage, language]);
+  const value: LanguageContextType = {
+    language,
+    setLanguage: outer?.setLanguage ?? (() => {}),
+    t: (key) => translate(language, key),
+  };
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
 
 /**
@@ -84,20 +103,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
  * The saved preference is left alone — an admin who chose Korean gets Korean
  * again once signed in. setLanguage still reaches the outer provider.
  */
-export const EnglishOnly: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const outer = useContext(LanguageContext);
-  const lockEnglish = useContext(EnglishLockContext);
-  useEffect(() => {
-    lockEnglish(true);
-    return () => lockEnglish(false);
-  }, [lockEnglish]);
-  const value: LanguageContextType = {
-    language: 'en',
-    setLanguage: outer?.setLanguage ?? (() => {}),
-    t: (key) => translate('en', key),
-  };
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
-};
+export const EnglishOnly: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <FixedLanguage language='en'>{children}</FixedLanguage>
+);
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const useLanguage = () => {

@@ -14,7 +14,7 @@ Smart Quote System for **KS Ways** - an internal logistics quoting tool that cal
 
 ```bash
 npm run dev          # Dev server on http://localhost:5173
-npm run build        # tsc + vite build + prerender (/, /guide)
+npm run build        # tsc + vite build + prerender (/, /guide, /resources/*)
 npm run lint         # ESLint (--max-warnings 0)
 npm run test         # Vitest in watch mode
 npx vitest run       # Run frontend tests once
@@ -91,6 +91,10 @@ bundle exec rspec spec/requests/api/v1/quotes_spec.rb
         registry.ts            # 선택 화면 메타데이터(제목·설명·그룹·아이콘)
         useDocumentDraft.ts    # 자동 저장(400ms) + 언마운트 시 미저장분 flush
         components/            # editors.ts(type→편집기 Record) · documentEditors · DraftEditor · DocumentEditorLayout(미리보기+폼, 인쇄) · sheetParts/formParts(공용 조각) · 서류별 Sheet/Form
+      resources/               # 콘텐츠 허브 /resources — 글 = content/resources/*.md 파일 하나 (작성법 content/README.md)
+        parseResource.ts       # frontmatter 파싱 + zod 검증(잘못되면 빌드 실패), 최신순 정렬
+        head.ts                # 글별 title·OG·Article JSON-LD → scripts/prerenderHead.ts 가 정적 HTML 에 주입
+        components/            # 전용 헤더(ResourceLayout) — AuthProvider 밖이라 API 가 죽어도 글이 열린다. 사이트 다른 화면과는 <a> 로 이동
       history/
         components/            # QuoteHistoryPage, QuoteHistoryTable, QuoteSearchBar, QuotePagination, QuoteDetailModal
         constants.ts           # Shared constants (STATUS_COLORS)
@@ -172,6 +176,8 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
 /quote         → QuoteCalculator isPublic=true (ProtectedRoute)
 /admin         → QuoteCalculator isPublic=false (ProtectedRoute requireAdmin)
 /guide         → UserGuidePage (public)
+/resources     → ResourcesPage (public, Korean, outside AuthProvider; ?type= filter)
+/resources/:slug → ResourceArticlePage (public; unknown slug → 404)
 /documents     → DocumentsPage (ProtectedRoute) — 서류 선택(단계별 그룹)
 /documents/:type → DocumentEditorPage (ProtectedRoute; type = `DOCUMENT_TYPES` 중 하나, 그 외는 /documents 로)
 *              → redirect to /

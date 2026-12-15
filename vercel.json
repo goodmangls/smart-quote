@@ -113,25 +113,47 @@
       ]
     }
   ],
+  "functions": {
+    "api/sitemap.ts": {
+      "includeFiles": "content/resources/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/insights/:path*",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:slug([a-z0-9-]+).html",
+      "destination": "/resources/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
     {
-      "source": "/insights",
-      "destination": "https://smart-quote-insights.vercel.app/insights"
-    },
-    {
-      "source": "/insights/(.*)",
-      "destination": "https://smart-quote-insights.vercel.app/insights/$1"
-    },
-    {
       "source": "/guide",
       "destination": "/guide.html"
     },
     {
-      "source": "/((?!api/|assets/|robots\\.txt|sitemap.*\\.xml|llms\\.txt|pricing\\.md|favicon|icon|manifest|sw\\.js|goodman-gls.*|naver.*\\.html|data/|insights).*)",
+      "source": "/resources",
+      "destination": "/resources.html"
+    },
+    {
+      "source": "/resources/:slug([a-z0-9-]+)",
+      "destination": "/resources/:slug.html"
+    },
+    {
+      "source": "/((?!api/|assets/|robots\\.txt|sitemap.*\\.xml|llms\\.txt|pricing\\.md|favicon|icon|manifest|sw\\.js|goodman-gls.*|naver.*\\.html|data/|resources).*)",
       "destination": "/index.html"
     }
   ]

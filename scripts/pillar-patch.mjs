@@ -31,8 +31,6 @@ const flagDryRun = args.includes('--dry-run');
 
 const DEFAULT_DIRS = [
   'output/phase3/pillars',
-  'apps/insights/content/ko',
-  'apps/insights/content/en',
 ];
 
 const targetDirs = flagDir

@@ -3,7 +3,7 @@
  * pillar-validate.mjs — 12-point Pillar MDX validator
  *
  * 사용법:
- *   node scripts/pillar-validate.mjs                              # 기본 (output/phase3/pillars + apps/insights/content 모두 검사)
+ *   node scripts/pillar-validate.mjs                              # 기본 (output/phase3/pillars)
  *   node scripts/pillar-validate.mjs --dir=output/phase3/pillars  # 특정 디렉터리만
  *   node scripts/pillar-validate.mjs --strict                     # 경고도 실패로 처리
  *   node scripts/pillar-validate.mjs --json                       # JSON 결과만 출력
@@ -42,8 +42,6 @@ const flagJson = args.includes('--json');
 
 const DEFAULT_DIRS = [
   'output/phase3/pillars',
-  'apps/insights/content/ko',
-  'apps/insights/content/en',
 ];
 
 const targetDirs = flagDir
