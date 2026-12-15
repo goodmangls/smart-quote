@@ -1,1 +1,1 @@
-🐛 Keep every article in the sitemap, redirect .html addresses and keep list numbering
+👷 Run SEO checks on article changes and diff the sitemap against main articles

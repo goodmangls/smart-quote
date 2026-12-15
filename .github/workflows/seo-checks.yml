@@ -19,7 +19,10 @@ on:
       - 'vercel.json'
       - 'index.html'
       - 'src/components/seo/**'
-      - 'apps/insights/**'
+      - 'content/resources/**'
+      - 'scripts/prerender*'
+      - 'scripts/render-sitemap.mts'
+      - 'src/features/resources/**'
       - '.github/workflows/seo-checks.yml'
   workflow_dispatch:
     inputs:
@@ -171,17 +174,13 @@ jobs:
         continue-on-error: true
         run: |
           git fetch origin main
-          git stash
-          # Pull the main-branch version into a separate path so the PR-side
-          # render script (which expects ./api/sitemap.ts) is not clobbered.
-          mkdir -p /tmp/main-api
-          git show origin/main:api/sitemap.ts > /tmp/main-api/sitemap.ts 2>/dev/null || echo "(no main version)"
-          if [ -s /tmp/main-api/sitemap.ts ]; then
-            npx tsx scripts/render-sitemap.mts /tmp/main-api/sitemap.ts > /tmp/sitemap-main.xml || true
-            grep -oP '(?<=<loc>)[^<]+' /tmp/sitemap-main.xml | sort -u > /tmp/urls-main.txt 2>/dev/null || touch /tmp/urls-main.txt
-          else
-            touch /tmp/urls-main.txt
-          fi
+          # A full checkout, rendered from inside it: the handler reads
+          # content/resources from the working directory, so main's handler has
+          # to run next to main's articles or added and removed ones never show.
+          git worktree add --detach /tmp/main-checkout origin/main
+          cd /tmp/main-checkout
+          "$GITHUB_WORKSPACE/node_modules/.bin/tsx" "$GITHUB_WORKSPACE/scripts/render-sitemap.mts" ./api/sitemap.ts > /tmp/sitemap-main.xml || true
+          grep -oP '(?<=<loc>)[^<]+' /tmp/sitemap-main.xml | sort -u > /tmp/urls-main.txt || touch /tmp/urls-main.txt
           echo "Main-side URLs: $(wc -l < /tmp/urls-main.txt)"
 
       - name: Compute diff
