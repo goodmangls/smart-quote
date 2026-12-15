@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { RESOURCES } from '../../src/features/resources/resources';
 
 /**
  * Guards the prerender OUTPUT, not the script.
@@ -70,9 +71,7 @@ describe.skipIf(!built)('prerendered output', () => {
     expect(guide).toBeLessThan(catchAll);
   });
 
-  const articles = fs
-    .readdirSync(path.resolve(process.cwd(), 'content/resources'))
-    .map((file) => file.replace(/\.md$/, ''));
+  const articles = RESOURCES.map(({ slug }) => slug);
 
   it('writes one page per article plus the list and the 404 page', () => {
     expect(fs.readdirSync(path.join(dist, 'resources')).sort()).toEqual(
@@ -136,6 +135,21 @@ describe('resource routing in vercel.json', () => {
     expect(vercel.redirects).toContainEqual({
       source: '/insights/:path*',
       destination: '/resources',
+      permanent: true,
+    });
+  });
+
+  // The static file answers 200 on its own, but the app has no route for it and
+  // would replace the article with the not-found page.
+  it('redirects the .html addresses to the clean ones', () => {
+    expect(vercel.redirects).toContainEqual({
+      source: '/resources.html',
+      destination: '/resources',
+      permanent: true,
+    });
+    expect(vercel.redirects).toContainEqual({
+      source: '/resources/:slug([a-z0-9-]+).html',
+      destination: '/resources/:slug',
       permanent: true,
     });
   });

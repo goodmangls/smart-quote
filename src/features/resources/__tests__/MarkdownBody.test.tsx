@@ -26,6 +26,11 @@ describe('MarkdownBody', () => {
     expect(screen.getByRole('link', { name: '견적' })).not.toHaveAttribute('target');
   });
 
+  it('keeps the first number of a list that continues an earlier one', () => {
+    render(<MarkdownBody>{'4. 넷째\n5. 다섯째'}</MarkdownBody>);
+    expect(screen.getByRole('list')).toHaveAttribute('start', '4');
+  });
+
   it('does not render raw HTML or script links', () => {
     const { container } = render(
       <MarkdownBody>{'<img src=x onerror=alert(1)>\n\n[x](javascript:alert(1))'}</MarkdownBody>,

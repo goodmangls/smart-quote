@@ -17,7 +17,11 @@ const components: Components = {
   ),
   p: ({ children }) => <p className='my-4'>{children}</p>,
   ul: ({ children }) => <ul className='my-4 list-disc space-y-3 pl-5'>{children}</ul>,
-  ol: ({ children }) => <ol className='my-4 list-decimal space-y-3 pl-5'>{children}</ol>,
+  ol: ({ start, children }) => (
+    <ol start={start} className='my-4 list-decimal space-y-3 pl-5'>
+      {children}
+    </ol>
+  ),
   strong: ({ children }) => (
     <strong className='font-semibold text-gray-900 dark:text-white'>{children}</strong>
   ),

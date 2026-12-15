@@ -1,1 +1,1 @@
-🐛 Keep mistyped nested /resources addresses on the not-found page
+🐛 Keep every article in the sitemap, redirect .html addresses and keep list numbering

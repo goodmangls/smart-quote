@@ -42,20 +42,39 @@ const STATIC_PAGES: UrlEntry[] = [
 
 const RESOURCES_LIST: UrlEntry = { loc: '/resources', changefreq: 'weekly', priority: 0.8 };
 
+/** Reads slug and date by the same line rules as src/features/resources/parseResource.ts,
+ *  which has already validated the file at build time. sitemap.test.ts compares the two. */
+function readArticle(raw: string): { slug: string; date: string } {
+  const frontmatter = raw.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n/)?.[1] ?? '';
+  const fields = Object.fromEntries(
+    frontmatter.split('\n').map((line) => {
+      const separator = line.indexOf(':');
+      const value = line.slice(separator + 1).trim();
+      return [line.slice(0, separator).trim(), value.replace(/^(["'])(.*)\1$/, '$2')];
+    }),
+  );
+  const { slug = '', date = '' } = fields;
+  if (!/^[a-z0-9-]+$/.test(slug) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error('slug or date missing');
+  }
+  return { slug, date };
+}
+
 /** The list page plus one entry per article, with its real publication date.
- *  If the files cannot be read the rest of the sitemap is still served, and the
- *  error is logged so the missing articles are noticed. */
+ *  An article that cannot be read is left out and logged; the rest of the
+ *  sitemap is still served. */
 function resourceEntries(): UrlEntry[] {
   try {
     const dir = join(process.cwd(), 'content', 'resources');
     const articles = readdirSync(dir)
       .filter((file) => file.endsWith('.md'))
-      .map((file) => {
-        const frontmatter = readFileSync(join(dir, file), 'utf-8').split(/^---\s*$/m)[1] ?? '';
-        const slug = frontmatter.match(/^slug:\s*["']?([a-z0-9-]+)["']?\s*$/m)?.[1];
-        const date = frontmatter.match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m)?.[1];
-        if (!slug || !date) throw new Error(`${file}: slug or date missing`);
-        return { slug, date };
+      .flatMap((file) => {
+        try {
+          return [readArticle(readFileSync(join(dir, file), 'utf-8'))];
+        } catch (error) {
+          console.error(`sitemap: left out ${file}`, error);
+          return [];
+        }
       })
       .sort((a, b) => b.date.localeCompare(a.date));
 

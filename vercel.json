@@ -123,6 +123,16 @@
       "source": "/insights/:path*",
       "destination": "/resources",
       "permanent": true
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/resources",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:slug([a-z0-9-]+).html",
+      "destination": "/resources/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
