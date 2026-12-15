@@ -3,12 +3,13 @@ import { resolveLoginRedirect } from './safeRedirect';
 
 describe('resolveLoginRedirect', () => {
   // 화이트리스트 통과
-  it('allows /insights/admin', () => {
-    expect(resolveLoginRedirect('/insights/admin')).toBe('/insights/admin');
+  it('allows a nested path', () => {
+    expect(resolveLoginRedirect('/admin/posts/1')).toBe('/admin/posts/1');
   });
 
-  it('allows /insights nested deeper', () => {
-    expect(resolveLoginRedirect('/insights/admin/posts/1')).toBe('/insights/admin/posts/1');
+  // The /insights app was folded into /resources, which needs no sign-in.
+  it('no longer allows /insights/admin', () => {
+    expect(resolveLoginRedirect('/insights/admin')).toBeNull();
   });
 
   it('allows /dashboard', () => {
@@ -24,7 +25,7 @@ describe('resolveLoginRedirect', () => {
   });
 
   it('preserves query string on whitelisted path', () => {
-    expect(resolveLoginRedirect('/insights/admin?tab=stats')).toBe('/insights/admin?tab=stats');
+    expect(resolveLoginRedirect('/admin?tab=stats')).toBe('/admin?tab=stats');
   });
 
   it('preserves hash fragment on whitelisted path', () => {
@@ -45,7 +46,7 @@ describe('resolveLoginRedirect', () => {
   });
 
   it('rejects protocol-relative URL with whitelist-looking path', () => {
-    expect(resolveLoginRedirect('//evil.com/insights/admin')).toBeNull();
+    expect(resolveLoginRedirect('//evil.com/admin')).toBeNull();
   });
 
   it('rejects javascript: scheme', () => {
@@ -66,8 +67,7 @@ describe('resolveLoginRedirect', () => {
   });
 
   it('rejects path that only resembles whitelist (no boundary)', () => {
-    // /insightsxxx 는 /insights 화이트리스트와 별개
-    expect(resolveLoginRedirect('/insightsabc')).toBeNull();
+    expect(resolveLoginRedirect('/adminabc')).toBeNull();
   });
 
   it('rejects relative path without leading slash', () => {

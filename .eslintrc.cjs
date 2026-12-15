@@ -7,7 +7,7 @@ module.exports = {
     'plugin:react-hooks/recommended',
     'plugin:jsx-a11y/recommended',
   ],
-  ignorePatterns: ['dist', '.eslintrc.cjs', 'apps/', 'output/'],
+  ignorePatterns: ['dist', '.eslintrc.cjs', 'output/'],
   parser: '@typescript-eslint/parser',
   plugins: ['react-refresh'],
   rules: {

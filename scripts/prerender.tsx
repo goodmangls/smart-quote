@@ -1,5 +1,6 @@
 /**
- * Build-time prerender for the two public routes.
+ * Build-time prerender for the public routes: /, /guide and everything under
+ * /resources (one HTML file per article in content/resources).
  *
  * Why: the app is a client-rendered SPA, so the HTML every crawler receives is
  * `<div id="root"></div>` — zero visible text. Verified 2026-08-27:
@@ -22,16 +23,27 @@
 import { renderToString } from 'react-dom/server';
 // react-router-dom 7 exports StaticRouter from the main entry; the old
 // `react-router-dom/server` subpath no longer resolves.
-import { StaticRouter } from 'react-router-dom';
+import { Route, Routes, StaticRouter } from 'react-router-dom';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { ThemeProvider } from '../src/contexts/ThemeContext';
-import { LanguageProvider } from '../src/contexts/LanguageContext';
+import { FixedLanguage, LanguageProvider } from '../src/contexts/LanguageContext';
 import { AuthProvider } from '../src/contexts/AuthContext';
 import { LandingPage } from '../src/pages/LandingPage';
 import UserGuidePage from '../src/pages/UserGuidePage';
+import { ResourceArticlePage } from '../src/pages/ResourceArticlePage';
+import { ResourceNotFoundPage } from '../src/pages/ResourceNotFoundPage';
+import { ResourcesPage } from '../src/pages/ResourcesPage';
+import {
+  articleHead,
+  LIST_HEAD,
+  NOT_FOUND_HEAD,
+  type PageHead,
+} from '../src/features/resources/head';
+import { RESOURCES } from '../src/features/resources/resources';
 import { canonicalFor } from '../src/lib/canonical';
+import { applyHead, replaceOnce } from './prerenderHead';
 
 interface Target {
   route: string;
@@ -41,11 +53,49 @@ interface Target {
   /** A phrase that must appear in the output. If it does not, the render
    *  silently produced a shell and the build must fail. */
   expect: string;
+  /** Page-specific head. Without it the page keeps index.html's, apart from the
+   *  canonical. */
+  head?: PageHead;
 }
 
+const korean = (page: React.ReactElement) => <FixedLanguage language='ko'>{page}</FixedLanguage>;
+
 const TARGETS: Target[] = [
-  { route: '/', outFile: 'index.html', element: <LandingPage />, expect: 'Global Freight Networks' },
+  {
+    route: '/',
+    outFile: 'index.html',
+    element: <LandingPage />,
+    expect: 'Global Freight Networks',
+  },
   { route: '/guide', outFile: 'guide.html', element: <UserGuidePage />, expect: 'User Guide' },
+  {
+    route: '/resources',
+    outFile: 'resources.html',
+    element: korean(<ResourcesPage />),
+    expect: '물류 리소스',
+    head: LIST_HEAD,
+  },
+  ...RESOURCES.map((resource) => ({
+    route: `/resources/${resource.slug}`,
+    outFile: `resources/${resource.slug}.html`,
+    element: korean(
+      <Routes>
+        <Route path='/resources/:slug' element={<ResourceArticlePage />} />
+      </Routes>,
+    ),
+    // Only the article page renders this; the not-found page would not.
+    expect: '<article',
+    head: articleHead(resource),
+  })),
+  {
+    // Vercel serves 404.html, with a 404 status, when nothing else matches. Only
+    // paths excluded from the SPA catch-all get here, e.g. an unknown article.
+    route: '/resources/404',
+    outFile: '404.html',
+    element: korean(<ResourceNotFoundPage />),
+    expect: '페이지를 찾을 수 없습니다',
+    head: NOT_FOUND_HEAD,
+  },
 ];
 
 function renderRoute(target: Target): string {
@@ -81,14 +131,18 @@ function main() {
       );
     }
 
-    const page = template
-      .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-      .replace(
-        /<link rel="canonical" href="[^"]*" \/>/,
-        `<link rel="canonical" href="${canonicalFor(target.route)}" />`,
-      );
+    const shell = target.head
+      ? applyHead(template, target.head)
+      : replaceOnce(
+          template,
+          /<link rel="canonical" href="[^"]*" \/>/,
+          `<link rel="canonical" href="${canonicalFor(target.route)}" />`,
+        );
+    const page = replaceOnce(shell, /<div id="root"><\/div>/, `<div id="root">${html}</div>`);
 
-    fs.writeFileSync(path.join(dist, target.outFile), page, 'utf-8');
+    const outPath = path.join(dist, target.outFile);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, page, 'utf-8');
     console.log(`prerender: ${target.route} → dist/${target.outFile} (+${html.length} bytes)`);
   }
 }

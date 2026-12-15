@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { RESOURCES } from '../src/features/resources/resources';
 import handler from './sitemap';
 
 /**
@@ -60,11 +61,34 @@ describe('GET /sitemap.xml', () => {
   });
 
   // A lastmod that is always "today" is a freshness claim the site cannot back,
-  // and Google learns to discount it. No lastmod beats a false one.
-  it('emits no lastmod unless an entry carries a real date', async () => {
+  // and Google learns to discount it. Only articles have a real date.
+  it('dates the articles and nothing else', async () => {
     const { body } = await invoke();
+    const entries = body.split('<url>').slice(1);
+    const entry = (loc: string) => entries.find((e) => e.includes(`<loc>${loc}</loc>`));
 
-    expect(body).not.toContain('<lastmod>');
+    expect(entry('https://bridgelogis.com/')).not.toContain('<lastmod>');
+    expect(entry('https://bridgelogis.com/guide')).not.toContain('<lastmod>');
+    for (const { slug, date } of RESOURCES) {
+      expect(entry(`https://bridgelogis.com/resources/${slug}`)).toContain(
+        `<lastmod>${date}</lastmod>`,
+      );
+    }
+    expect(entry('https://bridgelogis.com/resources')).toContain(
+      `<lastmod>${RESOURCES[0].date}</lastmod>`,
+    );
+  });
+
+  it('still serves the other pages when the articles cannot be read', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue('/nonexistent');
+    const { status, body } = await invoke();
+    cwd.mockRestore();
+
+    expect(status).toBe(200);
+    expect(body).toContain('<loc>https://bridgelogis.com/guide</loc>');
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
   });
 
   it('keeps the sitemap itself out of the index', async () => {

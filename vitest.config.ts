@@ -13,7 +13,7 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    exclude: ['**/node_modules/**', '**/dist/**', 'e2e/**', 'apps/**', 'output/**', '.claude/**'],
+    exclude: ['**/node_modules/**', '**/dist/**', 'e2e/**', 'output/**', '.claude/**'],
     coverage: {
       provider: 'v8',
       // REGRESSION FLOOR — not a target.

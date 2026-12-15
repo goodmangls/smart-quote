@@ -69,4 +69,78 @@ describe.skipIf(!built)('prerendered output', () => {
     expect(vercel.rewrites[guide].destination).toBe('/guide.html');
     expect(guide).toBeLessThan(catchAll);
   });
+
+  const articles = fs
+    .readdirSync(path.resolve(process.cwd(), 'content/resources'))
+    .map((file) => file.replace(/\.md$/, ''));
+
+  it('writes one page per article plus the list and the 404 page', () => {
+    expect(fs.readdirSync(path.join(dist, 'resources')).sort()).toEqual(
+      articles.map((slug) => `${slug}.html`).sort(),
+    );
+    expect(visibleText(read('resources.html'))).toContain('물류 인사이트 제1호');
+    expect(read('404.html')).toContain('<meta name="robots" content="noindex" />');
+  });
+
+  // A failed head replacement would share every article as the landing page.
+  it.each(articles)('%s carries its own head exactly once', (slug) => {
+    const html = read(`resources/${slug}.html`);
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    const url = `https://bridgelogis.com/resources/${slug}`;
+    const only = (selector: string) => {
+      const found = page.querySelectorAll(selector);
+      expect(found, selector).toHaveLength(1);
+      return found[0];
+    };
+
+    const heading = page.querySelector('h1')?.textContent ?? '';
+    expect(heading).not.toBe('');
+    expect(only('title').textContent).toContain(heading);
+    for (const tag of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      expect(only(tag).getAttribute('content')).toContain(heading);
+    }
+    expect(only('link[rel="canonical"]').getAttribute('href')).toBe(url);
+    expect(only('meta[property="og:url"]').getAttribute('content')).toBe(url);
+    expect(only('meta[property="og:type"]').getAttribute('content')).toBe('article');
+    expect(only('meta[property="og:image"]').getAttribute('content')).toMatch(/^https:/);
+    expect(page.documentElement.lang).toBe('ko');
+    expect(visibleText(html).length).toBeGreaterThan(1000);
+  });
+});
+
+describe('resource routing in vercel.json', () => {
+  const vercel = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf-8'),
+  ) as {
+    functions: Record<string, { includeFiles: string }>;
+    redirects: { source: string; destination: string; permanent: boolean }[];
+    rewrites: { source: string; destination: string }[];
+  };
+
+  // Otherwise an unknown article answers 200 with the landing page.
+  it('keeps /resources out of the SPA catch-all so unknown articles are 404', () => {
+    const catchAll = vercel.rewrites.find((r) => r.destination === '/index.html');
+    const pattern = new RegExp(`^${catchAll?.source}$`);
+
+    expect('/resources/no-such-article').not.toMatch(pattern);
+    expect('/resources/no-such-article.html').not.toMatch(pattern);
+    expect('/quote').toMatch(pattern);
+    expect('/admin').toMatch(pattern);
+  });
+
+  it('serves the prerendered files and redirects the old /insights URLs', () => {
+    expect(vercel.rewrites).toContainEqual({
+      source: '/resources',
+      destination: '/resources.html',
+    });
+    expect(vercel.redirects).toContainEqual({
+      source: '/insights/:path*',
+      destination: '/resources',
+      permanent: true,
+    });
+  });
+
+  it('bundles the articles with the sitemap function', () => {
+    expect(vercel.functions['api/sitemap.ts'].includeFiles).toBe('content/resources/**');
+  });
 });
