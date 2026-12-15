@@ -1,1 +1,1 @@
-👷 Run SEO checks on article changes and diff the sitemap against main articles
+📝 Clarify when the Lunar New Year demand is expected in insight issue 1
