@@ -50,7 +50,7 @@ coverAlt: "조명이 켜진 야간 컨테이너 터미널 전경"
 
 ![주차장에 나란히 세워진 화물 트럭을 위에서 내려다본 모습](/photos/truck-yard-1440.webp)
 
-- **2027년 화물자동차 안전위탁운임**이 컨테이너 +2.7%, 시멘트 +2.3%로 의결돼 2027년 1월 1일 적용 예정입니다. 국내 운송비 견적에 반영이 필요하며, 최종 고시를 확인 중입니다.
+- **2027년 화물자동차 안전위탁운임**이 컨테이너 +2.7%, 시멘트 +2.3%로 의결돼 2027년 1월 1일 적용 예정입니다. 화주가 운송사에 지급하는 안전운송운임은 컨테이너 +3.9%, 시멘트 +3.7%입니다. 국내 운송비 견적에 반영이 필요하며, 최종 고시를 확인 중입니다.
 - 유럽 항만 혼잡이 지속되고 라인강 수위 하락으로 로테르담·앤트워프 내륙 수운 여건이 악화되고 있습니다.
 
 ## 한국–베트남 노선 소식
@@ -81,7 +81,7 @@ coverAlt: "조명이 켜진 야간 컨테이너 터미널 전경"
 - [부산일보, 팬스타그룹 PHX 서비스 개시 (2026-12-06)](https://busan.com/view/busan/view.php?code=2026120616134604781)
 - [The Rockit Manifest 005 (2026-12-14)](https://www.rockit-transport.com/post/rockit-manifest-005-med-nears-7000)
 - [CargoLinked, 12월 초 컨테이너·항공 시장 업데이트](https://cargolinked.com/blog/container-and-air-freight-market-update-early-december-2026)
-- [카고프레스](https://www.cargopress.co.kr/korean/index.php)
+- [카고프레스](https://www.cargopress.co.kr/korean/news_view.php?nd=7784)
 - [카고프레스, DGF 설 연휴 수요 전망](https://www.cargopress.co.kr/korean/news_view.php?nd=7782)
 - [카고뉴스, VN-페덱스 항공화물 인프라 협력 (2026-12-14)](https://slv.cargonews.co.kr/news/articleView.html?idxno=61485)
 - [카고뉴스, 美 수입 컨테이너 최고치](https://slv.cargonews.co.kr/news/articleView.html?idxno=61474)
