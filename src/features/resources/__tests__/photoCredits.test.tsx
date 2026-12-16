@@ -10,6 +10,16 @@ describe('photo credits', () => {
     expect(Object.keys(PHOTO_CREDITS).sort()).toEqual([...new Set(photos)].sort());
   });
 
+  it('is plain text when the photo itself is a link', () => {
+    const { container } = render(
+      <FixedLanguage language='en'>
+        <MarkdownBody>{'[![truck](/photos/truck-yard-1440.webp)](/signup)'}</MarkdownBody>
+      </FixedLanguage>,
+    );
+    expect(container).toHaveTextContent('Photo: Marcin Jozwiak / Unsplash');
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/signup');
+  });
+
   it.each([
     ['ko', '사진: Marcin Jozwiak / Unsplash'],
     ['en', 'Photo: Marcin Jozwiak / Unsplash'],

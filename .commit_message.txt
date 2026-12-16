@@ -1,1 +1,1 @@
-🐛 Keep the page head, 404 page and contents links right in both resource languages
+🐛 Start the resource list at its top and keep its menu closed after going back

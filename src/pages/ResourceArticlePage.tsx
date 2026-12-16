@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Link, useNavigationType, useParams } from 'react-router-dom';
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { CategoryBadge } from '@/features/resources/components/CategoryBadge';
 import { CreditedPhoto } from '@/features/resources/components/CreditedPhoto';
 import { MarkdownBody } from '@/features/resources/components/MarkdownBody';
@@ -46,12 +46,6 @@ const Article: React.FC<{ resource: Resource; older?: Resource; newer?: Resource
   const language = useResourceLanguage();
   const { article, minutes } = RESOURCE_TEXT[language];
   useDocumentHead(articleHead(resource, language));
-  // Only when moving from one page to another. On a first visit the reader may
-  // already have scrolled the static HTML, and the browser handles #section links.
-  const navigation = useNavigationType();
-  useEffect(() => {
-    if (navigation !== 'POP') window.scrollTo(0, 0);
-  }, [resource.slug, navigation]);
 
   return (
     <ResourceLayout slug={resource.slug}>

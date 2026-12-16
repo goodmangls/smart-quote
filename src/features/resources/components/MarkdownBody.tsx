@@ -1,6 +1,7 @@
 import React from 'react';
 import Markdown, { type Components } from 'react-markdown';
 import { remarkPlugins } from '../headings';
+import { InsideLink } from '../insideLink';
 import { useResourceLanguage } from '../language';
 import { RESOURCE_TEXT } from '../text';
 import { CreditedPhoto } from './CreditedPhoto';
@@ -64,7 +65,7 @@ const components: Components = {
         className={LINK}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        {children}
+        <InsideLink.Provider value>{children}</InsideLink.Provider>
       </a>
     );
   },

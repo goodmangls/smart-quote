@@ -25,12 +25,19 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
   const filled = RESOURCE_CATEGORIES.filter((category) =>
     articles.some((resource) => resource.category === category),
   );
-  // Tied to the page it was opened on, so following a link closes it.
+  // Tied to the page it was opened on, so following a link closes it at once.
   const { key } = useLocation();
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === key;
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+
+  // Going back to that page must not open the menu again.
+  useEffect(() => {
+    const close = () => setOpenOn(null);
+    window.addEventListener('popstate', close);
+    return () => window.removeEventListener('popstate', close);
+  }, []);
 
   useEffect(() => {
     if (!open) return;

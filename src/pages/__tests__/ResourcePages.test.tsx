@@ -11,6 +11,9 @@ async function open(path: string) {
   });
 }
 
+// heading() alone may wait 5 s, the default limit for a whole test.
+vi.setConfig({ testTimeout: 15_000 });
+
 // Loading the whole app can take seconds on a busy machine. Done here, it does
 // not count against the first test's time limit.
 beforeAll(async () => {
@@ -190,6 +193,42 @@ describe('리소스 menu', () => {
     await userEvent.click(toggle());
     await userEvent.click(await heading('물류 리소스'));
     expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('stays closed when going back to the page it was opened on', async () => {
+    await open('/resources');
+    await heading('물류 리소스');
+    await userEvent.click(toggle());
+    await userEvent.click(screen.getByRole('link', { name: /한 주의 해상/ }));
+    act(() => window.history.back());
+
+    await waitFor(() =>
+      expect(screen.getByRole('link', { name: '전체' })).toHaveAttribute('aria-current', 'page'),
+    );
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('shows the list from its top, while a filter and going back keep the position', async () => {
+    await open(`/resources/${SLUG}`);
+    await heading(/유럽행은 오르고/);
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    await userEvent.click(toggle());
+    await userEvent.click(screen.getByRole('link', { name: '전체 글 보기' }));
+    await heading('물류 리소스');
+    expect(window.scrollTo).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(screen.getByRole('link', { name: '뉴스레터' }));
+    expect(window.location.search).toBe('?type=newsletter');
+    expect(window.scrollTo).toHaveBeenCalledTimes(1);
+
+    await userEvent.click(toggle());
+    await userEvent.click(screen.getByRole('link', { name: '전체 글 보기' }));
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+
+    act(() => window.history.back());
+    await waitFor(() => expect(window.location.search).toBe('?type=newsletter'));
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
   });
 });
 

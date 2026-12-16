@@ -10,6 +10,7 @@ import { resourcesPath, useResourceLanguage } from '@/features/resources/languag
 import { filterResources, RESOURCES } from '@/features/resources/resources';
 import { RESOURCE_TEXT } from '@/features/resources/text';
 import { useDocumentHead } from '@/features/resources/useDocumentHead';
+import { KEEP_SCROLL } from '@/features/resources/useScrollToTop';
 
 export const ResourcesPage: React.FC = () => {
   const language = useResourceLanguage();
@@ -46,6 +47,7 @@ export const ResourcesPage: React.FC = () => {
             <Link
               key={to}
               to={to}
+              state={KEEP_SCROLL}
               aria-current={category === active ? 'page' : undefined}
               className={`inline-flex min-h-[44px] shrink-0 items-center rounded-lg border px-4 text-sm font-medium transition-colors ${
                 category === active

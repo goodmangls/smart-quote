@@ -6,6 +6,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { resourcesPath, useResourceLanguage } from '../language';
 import { hasArticle } from '../resources';
 import { RESOURCE_TEXT } from '../text';
+import { useScrollToTop } from '../useScrollToTop';
 import { ResourceMenu } from './ResourceMenu';
 
 const NAV_LINK =
@@ -25,6 +26,7 @@ export const ResourceLayout: React.FC<{
 }> = ({ children, slug }) => {
   const language = useResourceLanguage();
   const { search } = useLocation();
+  useScrollToTop();
   const text = RESOURCE_TEXT[language].nav;
   const other = language === 'ko' ? 'en' : 'ko';
   const translation =
