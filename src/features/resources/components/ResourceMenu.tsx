@@ -37,11 +37,16 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
   // restores it from its cache, which fires pageshow but not popstate.
   useEffect(() => {
     const close = () => setOpenOn(null);
+    // pageshow also fires at the end of a first load, when a reader on a slow
+    // connection may just have opened the menu.
+    const closeIfRestored = (event: PageTransitionEvent) => {
+      if (event.persisted) close();
+    };
     window.addEventListener('popstate', close);
-    window.addEventListener('pageshow', close);
+    window.addEventListener('pageshow', closeIfRestored);
     return () => {
       window.removeEventListener('popstate', close);
-      window.removeEventListener('pageshow', close);
+      window.removeEventListener('pageshow', closeIfRestored);
     };
   }, []);
 

@@ -200,7 +200,11 @@ describe('리소스 menu', () => {
     await open('/resources');
     await heading('물류 리소스');
     await userEvent.click(toggle());
-    act(() => void window.dispatchEvent(new Event('pageshow')));
+    const show = (persisted: boolean) =>
+      act(() => void window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted })));
+    show(false);
+    expect(toggle()).toHaveAttribute('aria-expanded', 'true');
+    show(true);
     expect(toggle()).toHaveAttribute('aria-expanded', 'false');
   });
 

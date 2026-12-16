@@ -1,1 +1,1 @@
-🐛 Fit the admin header on tablets and close the resources menu after a cached back
+🐛 Close the resources menu only when the page is restored from the browser cache
