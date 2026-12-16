@@ -71,6 +71,8 @@ module Api
         render json: { error: { code: "INVALID_INPUT", message: e.message } }, status: :unprocessable_content
       rescue Calculators::ZoneNotFoundError => e
         render json: { error: { code: "ZONE_NOT_FOUND", message: e.message } }, status: :unprocessable_content
+      rescue Calculators::RateNotFoundError => e
+        render_rate_not_found(e)
       rescue StandardError => e
         Rails.logger.error "[CALCULATE] #{e.class}: #{e.message}"
         render json: { error: { code: "CALCULATION_ERROR", message: "Failed to calculate quote" } }, status: :unprocessable_content
@@ -105,6 +107,8 @@ module Api
         render json: { error: { code: "INVALID_INPUT", message: e.message } }, status: :unprocessable_content
       rescue Calculators::ZoneNotFoundError => e
         render json: { error: { code: "ZONE_NOT_FOUND", message: e.message } }, status: :unprocessable_content
+      rescue Calculators::RateNotFoundError => e
+        render_rate_not_found(e)
       rescue StandardError => e
         Rails.logger.error "[CREATE] #{e.class}: #{e.message}"
         render json: { error: { code: "CALCULATION_ERROR", message: "Failed to create quote" } }, status: :unprocessable_content
@@ -142,6 +146,8 @@ module Api
         render json: { error: { code: "INVALID_INPUT", message: e.message } }, status: :unprocessable_content
       rescue Calculators::ZoneNotFoundError => e
         render json: { error: { code: "ZONE_NOT_FOUND", message: e.message } }, status: :unprocessable_content
+      rescue Calculators::RateNotFoundError => e
+        render_rate_not_found(e)
       rescue StandardError => e
         Rails.logger.error "[QUOTE_API_CREATE] #{e.class}: #{e.message}"
         render json: { error: { code: "CALCULATION_ERROR", message: "Failed to create API quote" } }, status: :unprocessable_content
@@ -271,6 +277,13 @@ module Api
       end
 
       private
+
+      # Unlike a missing zone, a missing rate is a gap in our own tariff data, so
+      # it is logged as an error as well as refused.
+      def render_rate_not_found(error)
+        Rails.logger.error "[RATE_NOT_FOUND] #{error.class}: #{error.message}"
+        render json: { error: { code: "RATE_NOT_FOUND", message: error.message } }, status: :unprocessable_content
+      end
 
       # Draft/sent quotes past validity expire on read, but the transition is a
       # status change like any other — it must leave an audit trail

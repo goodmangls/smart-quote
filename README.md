@@ -17,7 +17,7 @@ The **Smart Quote System** is a full-stack logistics quoting application for **K
 ### Multi-Carrier Quoting (UPS, DHL, FedEx)
 
 - **Zone-based pricing**: Config-driven country-to-zone mapping (Z1-Z10 for UPS, Z1-Z8 for DHL, letter zones A-Y for FedEx) with exact rate tables (0.5-20kg in 0.5kg steps) and range rates (>20kg per-kg)
-- **No fallback zone**: a destination absent from a carrier's official zone table is never priced off a guessed zone — the UI shows a "zone unavailable" notice (result panel, comparison card, country dropdown) and the API rejects the quote with `422 ZONE_NOT_FOUND`
+- **No fallback zone**: a destination absent from a carrier's official zone table is never priced off a guessed zone — the UI shows a "zone unavailable" notice (result panel, comparison card, country dropdown) and the API rejects the quote with `422 ZONE_NOT_FOUND`. A mapped zone with no rate row is refused too (`422 RATE_NOT_FOUND`), never priced at 0
 - **Shared rate lookup**: Common `lookupCarrierRate()` engine for all carriers (exact table -> range table -> fallback), carrier/document-aware table selection via `rateTableResolver`
 - **FedEx Document rates**: Envelope (rated ≤0.5kg) / Pak (≤2.5kg) tables for Document shipments, International Priority (IP) fallback with warning above the cap
 - **UPS Surge Fee**: Auto-detected for Middle East (KRW 2,004/kg) and Israel (KRW 4,722/kg) destinations, FSC applicable

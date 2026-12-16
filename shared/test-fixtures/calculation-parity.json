@@ -1165,7 +1165,245 @@
           "SGF"
         ]
       }
+    },
+    {
+      "name": "ups_us_system_surcharge_half_won",
+      "note": "basic_ups_us_wooden_box plus two surcharges that land on exactly half a won: 12.5% of 658,692 = 82,336.5 and a fixed 4,500.5. Each line rounds half up before summing, so the total is 82,337 + 4,501 = 86,838, not the rounded sum 86,837.",
+      "surchargeRules": [
+        {
+          "code": "EBS",
+          "name": "Emergency Bunker Surcharge",
+          "nameKo": "긴급 유류 할증",
+          "chargeType": "rate",
+          "amount": 12.5,
+          "carrier": "UPS",
+          "countryCodes": ""
+        },
+        {
+          "code": "PSS",
+          "name": "Peak Season Surcharge",
+          "nameKo": "성수기 할증",
+          "chargeType": "fixed",
+          "amount": 4500.5,
+          "carrier": "UPS",
+          "countryCodes": ""
+        }
+      ],
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "US",
+        "destinationZip": "10001",
+        "incoterm": "DAP",
+        "packingType": "WOODEN_BOX",
+        "items": [
+          {
+            "id": "1",
+            "length": 50,
+            "width": 40,
+            "height": 30,
+            "weight": 15,
+            "quantity": 2
+          }
+        ],
+        "marginPercent": 15,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 30,
+        "overseasCarrier": "UPS",
+        "resolvedSurcharges": [
+          {
+            "code": "EBS",
+            "name": "Emergency Bunker Surcharge",
+            "nameKo": "긴급 유류 할증",
+            "chargeType": "rate",
+            "amount": 12.5,
+            "sourceUrl": null
+          },
+          {
+            "code": "PSS",
+            "name": "Peak Season Surcharge",
+            "nameKo": "성수기 할증",
+            "chargeType": "fixed",
+            "amount": 4500.5,
+            "sourceUrl": null
+          }
+        ]
+      },
+      "expected": {
+        "totalQuoteAmount": 1359200,
+        "totalCostAmount": 1230664,
+        "billableWeight": 54,
+        "intlBase": 658692,
+        "carrierAddOnTotal": 109826,
+        "carrierAddOnCodes": [
+          "AHS",
+          "IHF",
+          "SGF"
+        ],
+        "intlSystemSurcharge": 86838,
+        "intlSurge": 86838,
+        "appliedSurcharges": [
+          {
+            "code": "EBS",
+            "appliedAmount": 82337
+          },
+          {
+            "code": "PSS",
+            "appliedAmount": 4501
+          }
+        ]
+      }
+    },
+    {
+      "name": "dhl_de_system_surcharge_country_and_manual",
+      "note": "dhl_eu_with_pickup plus a carrier-neutral rate surcharge (3.33% of 153,482 = 5,110.95 -> 5,111), a DE-only DHL fixed surcharge and a manual surge of 35,000. Neither surcharge takes margin or fuel.",
+      "surchargeRules": [
+        {
+          "code": "EBS",
+          "name": "Emergency Bunker Surcharge",
+          "nameKo": "긴급 유류 할증",
+          "chargeType": "rate",
+          "amount": 3.33,
+          "carrier": null,
+          "countryCodes": ""
+        },
+        {
+          "code": "WAR",
+          "name": "War Risk Surcharge",
+          "nameKo": "전쟁 위험 할증",
+          "chargeType": "fixed",
+          "amount": 15000,
+          "carrier": "DHL",
+          "countryCodes": "FR, DE"
+        }
+      ],
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "DE",
+        "destinationZip": "10115",
+        "incoterm": "CIF",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 30,
+            "width": 20,
+            "height": 15,
+            "weight": 5,
+            "quantity": 1
+          }
+        ],
+        "marginPercent": 20,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 28,
+        "overseasCarrier": "DHL",
+        "pickupInSeoulCost": 50000,
+        "manualSurgeCost": 35000,
+        "resolvedSurcharges": [
+          {
+            "code": "EBS",
+            "name": "Emergency Bunker Surcharge",
+            "nameKo": "긴급 유류 할증",
+            "chargeType": "rate",
+            "amount": 3.33,
+            "sourceUrl": null
+          },
+          {
+            "code": "WAR",
+            "name": "War Risk Surcharge",
+            "nameKo": "전쟁 위험 할증",
+            "chargeType": "fixed",
+            "amount": 15000,
+            "sourceUrl": null
+          }
+        ]
+      },
+      "expected": {
+        "totalQuoteAmount": 340900,
+        "totalCostAmount": 301568,
+        "billableWeight": 5,
+        "intlBase": 153482,
+        "carrierAddOnTotal": 0,
+        "carrierAddOnCodes": [],
+        "intlSystemSurcharge": 20111,
+        "intlSurge": 55111,
+        "appliedSurcharges": [
+          {
+            "code": "EBS",
+            "appliedAmount": 5111
+          },
+          {
+            "code": "WAR",
+            "appliedAmount": 15000
+          }
+        ]
+      }
+    },
+    {
+      "name": "fedex_jp_system_surcharge_all_carriers",
+      "note": "fedex_jp_plain plus a surcharge with no carrier: 7.25% of 163,660 = 11,865.35 -> 11,865. The Surcharge model accepts only UPS and DHL as a carrier, so this is the only way a surcharge reaches FedEx.",
+      "surchargeRules": [
+        {
+          "code": "EBS",
+          "name": "Emergency Bunker Surcharge",
+          "nameKo": "긴급 유류 할증",
+          "chargeType": "rate",
+          "amount": 7.25,
+          "carrier": null,
+          "countryCodes": ""
+        }
+      ],
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "JP",
+        "destinationZip": "100-0001",
+        "incoterm": "DAP",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 40,
+            "width": 30,
+            "height": 30,
+            "weight": 10,
+            "quantity": 1
+          }
+        ],
+        "marginPercent": 15,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1300,
+        "fscPercent": 30,
+        "overseasCarrier": "FEDEX",
+        "resolvedSurcharges": [
+          {
+            "code": "EBS",
+            "name": "Emergency Bunker Surcharge",
+            "nameKo": "긴급 유류 할증",
+            "chargeType": "rate",
+            "amount": 7.25,
+            "sourceUrl": null
+          }
+        ]
+      },
+      "expected": {
+        "totalQuoteAmount": 256600,
+        "totalCostAmount": 224623,
+        "billableWeight": 10.0,
+        "intlBase": 163660,
+        "carrierAddOnTotal": 0.0,
+        "carrierAddOnCodes": [],
+        "intlSystemSurcharge": 11865,
+        "intlSurge": 11865,
+        "appliedSurcharges": [
+          {
+            "code": "EBS",
+            "appliedAmount": 11865
+          }
+        ]
+      }
     }
   ],
-  "note_expected": "Fixtures carrying an `expected` block are asserted to the KRW on BOTH sides. The older fixtures have no `expected` and are structural-only — a shared input file alone does not make the two implementations agree, which is how a 5% UPS gap went unnoticed."
+  "note_expected": "Fixtures carrying an `expected` block are asserted to the KRW on BOTH sides. The older fixtures have no `expected` and are structural-only — a shared input file alone does not make the two implementations agree, which is how a 5% UPS gap went unnoticed.",
+  "note_surcharges": "Fixtures with `resolvedSurcharges` also carry `surchargeRules`, the database rows behind them. The frontend prices the resolved list; the Ruby spec inserts the rules and lets SurchargeResolver find them, then checks that the resolver returns that same list."
 }

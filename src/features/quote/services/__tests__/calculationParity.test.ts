@@ -16,6 +16,9 @@ type ExpectedBlock = {
   intlBase: number;
   carrierAddOnTotal: number;
   carrierAddOnCodes: string[];
+  intlSystemSurcharge?: number;
+  intlSurge?: number;
+  appliedSurcharges?: Array<{ code: string; appliedAmount: number }>;
 };
 
 describe('Calculation Parity Tests (Frontend)', () => {
@@ -34,6 +37,14 @@ describe('Calculation Parity Tests (Frontend)', () => {
         expect((r.breakdown.carrierAddOnDetails ?? []).map((d) => d.code).sort()).toEqual(
           e.carrierAddOnCodes,
         );
+        expect(r.breakdown.intlSystemSurcharge ?? 0).toBe(e.intlSystemSurcharge ?? 0);
+        expect(
+          (r.breakdown.appliedSurcharges ?? []).map(({ code, appliedAmount }) => ({
+            code,
+            appliedAmount,
+          })),
+        ).toEqual(e.appliedSurcharges ?? []);
+        if (e.intlSurge !== undefined) expect(r.breakdown.intlSurge).toBe(e.intlSurge);
       });
     });
 
@@ -65,6 +76,23 @@ describe('Calculation Parity Tests (Frontend)', () => {
         }),
       );
     });
+  });
+
+  it('keeps DB surcharges in the shared contract for every carrier', () => {
+    const carriers = fixtures.fixtures
+      // All three parts are needed: the quote input, the DB rows Ruby resolves, the amounts.
+      .filter(
+        (f) =>
+          'resolvedSurcharges' in f.input &&
+          'surchargeRules' in f &&
+          !!f.surchargeRules?.length &&
+          'expected' in f &&
+          'appliedSurcharges' in f.expected &&
+          !!f.expected.appliedSurcharges?.length,
+      )
+      .map((f) => f.input.overseasCarrier);
+
+    expect(new Set(carriers)).toEqual(new Set(['UPS', 'DHL', 'FEDEX']));
   });
 
   it('includes pickupInSeoulCost in totalCostAmount', () => {
