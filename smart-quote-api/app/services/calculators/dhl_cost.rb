@@ -60,7 +60,7 @@ module Calculators
         end
       end
 
-      0
+      raise RateNotFoundError.new(carrier: "DHL", zone: zone_key, weight: @billable_weight)
     end
 
     def round_to_half(num)

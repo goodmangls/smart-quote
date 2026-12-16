@@ -7,6 +7,27 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
 
   fixtures_data = JSON.parse(File.read(File.expand_path("../../../shared/test-fixtures/calculation-parity.json", __dir__)))
 
+  # Inserts the database rows behind a fixture's resolvedSurcharges, plus rows
+  # that must not apply: another carrier, another country, inactive, expired.
+  def seed_surcharges(fixture)
+    rules = fixture["surchargeRules"] or return
+    carrier = fixture["input"]["overseasCarrier"]
+    decoy = { name: "Decoy", charge_type: "fixed", amount: 999_999, effective_from: 1.month.ago.to_date }
+
+    rules.each do |rule|
+      Surcharge.create!(
+        code: rule["code"], name: rule["name"], name_ko: rule["nameKo"], carrier: rule["carrier"],
+        country_codes: rule["countryCodes"], charge_type: rule["chargeType"], amount: rule["amount"],
+        effective_from: Date.current
+      )
+    end
+    Surcharge.create!(**decoy, code: "X_CARRIER", carrier: carrier == "UPS" ? "DHL" : "UPS")
+    Surcharge.create!(**decoy, code: "X_COUNTRY", country_codes: "IL")
+    Surcharge.create!(**decoy, code: "X_INACTIVE", is_active: false)
+    Surcharge.create!(**decoy, code: "X_EXPIRED", effective_to: 1.day.ago.to_date)
+    SurchargeResolver.invalidate_cache!
+  end
+
   # Every fixture carries an "expected" block asserted to the KRW here and, with
   # the same numbers, in src/features/quote/services/__tests__/calculationParity.test.ts.
   # Sharing an input file does not by itself make two implementations agree —
@@ -14,6 +35,7 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
   # gap was closed 2026-08-17 when the UPS/DHL add-on mirrors landed.)
   fixtures_data["fixtures"].select { |f| f["expected"] }.each do |fixture|
     it "matches the frontend to the KRW: #{fixture['name']}" do
+      seed_surcharges(fixture)
       result = QuoteCalculator.call(fixture["input"])
       expected = fixture["expected"]
 
@@ -25,12 +47,37 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
         .to be_within(0.0001).of(expected["carrierAddOnTotal"])
       expect((result[:breakdown][:carrierAddOnDetails] || []).map { |d| d[:code] }.sort)
         .to eq(expected["carrierAddOnCodes"])
+      expect(result[:breakdown][:intlSystemSurcharge]).to eq(expected["intlSystemSurcharge"] || 0)
+      # The backend names the billed KRW `amount`; the frontend calls it `appliedAmount`.
+      expect(result[:breakdown][:appliedSurcharges].map { |s| { "code" => s[:code], "appliedAmount" => s[:amount] } })
+        .to eq(expected["appliedSurcharges"] || [])
+      expect(result[:breakdown][:intlSurge]).to eq(expected["intlSurge"]) if expected.key?("intlSurge")
+    end
+  end
+
+  # The calculator page prices whatever GET /surcharges/resolve returns for the
+  # carrier and country, so that list has to be the one in the fixture.
+  fixtures_data["fixtures"].select { |f| f["surchargeRules"] }.each do |fixture|
+    it "resolves the surcharges the frontend is given: #{fixture['name']}" do
+      seed_surcharges(fixture)
+      input = fixture["input"]
+
+      resolved = SurchargeResolver.resolve(carrier: input["overseasCarrier"], country: input["destinationCountry"])
+
+      expect(resolved.map { |s|
+        {
+          "code" => s[:code], "name" => s[:name], "nameKo" => s[:name_ko],
+          "chargeType" => s[:charge_type], "amount" => s[:amount], "sourceUrl" => s[:source_url]
+        }
+      }).to eq(input["resolvedSurcharges"])
     end
   end
 
   fixtures_data["fixtures"].each do |fixture|
     context fixture["name"] do
       let(:result) { QuoteCalculator.call(fixture["input"]) }
+
+      before { seed_surcharges(fixture) }
 
       it "produces valid output" do
         expect(result[:totalCostAmount]).to be >= 0

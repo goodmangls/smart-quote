@@ -1,1 +1,1 @@
-🐛 Keep term explanations in view on zoomed screens
+🐛 Refuse quotes when no carrier rate is found and cover DB surcharges in parity tests
