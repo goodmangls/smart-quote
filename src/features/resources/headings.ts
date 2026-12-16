@@ -38,7 +38,8 @@ function uniqueId(id: string, used: Set<string>): string {
 /** Gives each `##` section heading its anchor, and reports it when asked. */
 function remarkSectionIds(report?: (heading: SectionHeading) => void) {
   return (tree: Node) => {
-    const used = new Set<string>();
+    // index.html's own id. Those in the page header cannot match (ResourceMenu.tsx).
+    const used = new Set(['root']);
     for (const node of tree.children ?? []) {
       if (node.type !== 'heading' || node.depth !== 2) continue;
       const text = plainText(node).trim();

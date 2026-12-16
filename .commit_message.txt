@@ -1,1 +1,1 @@
-🐛 Start the resource list at its top and keep its menu closed after going back
+🐛 Close the resources menu only when the page is restored from the browser cache

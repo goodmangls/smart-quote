@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { sectionHeadings } from '@/features/resources/headings';
 
 const SLUG = 'logistics-insight-issue-1-2026-12-15';
 
@@ -195,6 +196,18 @@ describe('리소스 menu', () => {
     expect(toggle()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('is closed when the browser restores the page from its cache', async () => {
+    await open('/resources');
+    await heading('물류 리소스');
+    await userEvent.click(toggle());
+    const show = (persisted: boolean) =>
+      act(() => void window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted })));
+    show(false);
+    expect(toggle()).toHaveAttribute('aria-expanded', 'true');
+    show(true);
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('stays closed when going back to the page it was opened on', async () => {
     await open('/resources');
     await heading('물류 리소스');
@@ -256,6 +269,18 @@ describe('/resources/:slug', () => {
       const id = decodeURIComponent(link.hash.slice(1));
       expect(document.getElementById(id)?.textContent).toBe(link.textContent);
     }
+  });
+
+  // An anchor matching an id in the page header would scroll to the header.
+  it('uses no id that a heading of some article could get', async () => {
+    await open(`/resources/${SLUG}`);
+    await heading(/유럽행은 오르고/);
+    const ids = [...document.querySelectorAll('header [id], main > * > :not(article) [id]')].map(
+      ({ id }) => id,
+    );
+    expect(ids).toContain('resource_menu');
+    for (const id of ids) expect(sectionHeadings(`## ${id}`)[0].id).not.toBe(id);
+    expect(sectionHeadings('## Root')[0].id).toBe('root-2');
   });
 
   it('says so when the article does not exist', async () => {

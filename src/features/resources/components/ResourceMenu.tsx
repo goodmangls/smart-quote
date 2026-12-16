@@ -7,7 +7,8 @@ import { RESOURCES } from '../resources';
 import { RESOURCE_TEXT } from '../text';
 import { ArticlePhoto } from './ArticlePhoto';
 
-const PANEL_ID = 'resource-menu';
+// Underscores, because article heading anchors only have letters, digits and hyphens.
+const PANEL_ID = 'resource_menu';
 const HEADING = 'text-sm font-medium text-gray-600 dark:text-gray-400';
 const ITEM =
   'group block rounded-lg py-2 font-semibold text-gray-900 hover:text-brand-blue-600 dark:text-white dark:hover:text-brand-blue-300';
@@ -32,11 +33,21 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
-  // Going back to that page must not open the menu again.
+  // Going back to that page must not open the menu again, also when the browser
+  // restores it from its cache, which fires pageshow but not popstate.
   useEffect(() => {
     const close = () => setOpenOn(null);
+    // pageshow also fires at the end of a first load, when a reader on a slow
+    // connection may just have opened the menu.
+    const closeIfRestored = (event: PageTransitionEvent) => {
+      if (event.persisted) close();
+    };
     window.addEventListener('popstate', close);
-    return () => window.removeEventListener('popstate', close);
+    window.addEventListener('pageshow', closeIfRestored);
+    return () => {
+      window.removeEventListener('popstate', close);
+      window.removeEventListener('pageshow', closeIfRestored);
+    };
   }, []);
 
   useEffect(() => {
@@ -81,8 +92,8 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
         className='absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900'
       >
         <div className='mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1fr_1fr_1.2fr] lg:px-8'>
-          <section aria-labelledby='resource-menu-read'>
-            <h2 id='resource-menu-read' className={HEADING}>
+          <section aria-labelledby='resource_menu_read'>
+            <h2 id='resource_menu_read' className={HEADING}>
               {menu.read}
             </h2>
             <ul className='mt-3 space-y-2'>
@@ -105,8 +116,8 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
               </li>
             </ul>
           </section>
-          <section aria-labelledby='resource-menu-tools'>
-            <h2 id='resource-menu-tools' className={HEADING}>
+          <section aria-labelledby='resource_menu_tools'>
+            <h2 id='resource_menu_tools' className={HEADING}>
               {menu.tools}
             </h2>
             <ul className='mt-3 space-y-2'>
@@ -132,10 +143,10 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
           </section>
           {latest && (
             <section
-              aria-labelledby='resource-menu-latest'
+              aria-labelledby='resource_menu_latest'
               className='sm:col-span-2 lg:col-span-1 lg:border-l lg:border-gray-200 lg:pl-8 lg:dark:border-gray-800'
             >
-              <h2 id='resource-menu-latest' className={HEADING}>
+              <h2 id='resource_menu_latest' className={HEADING}>
                 {menu.latest}
               </h2>
               <Link
