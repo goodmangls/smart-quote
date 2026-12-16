@@ -105,8 +105,10 @@ class QuoteSerializer
     return false unless quote.status.in?(%w[draft sent])
     return false unless quote.breakdown.is_a?(Hash)
 
-    stored = quote.breakdown["appliedSurcharges"] || []
-    return false if stored.empty?
+    # nil = saved before surcharges were recorded, nothing to compare. An empty
+    # list is compared: a surcharge added since then changes the price.
+    stored = quote.breakdown["appliedSurcharges"]
+    return false if stored.nil?
 
     carrier = quote.breakdown.dig("carrier") || quote.overseas_carrier
     country = quote.destination_country

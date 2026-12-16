@@ -42,6 +42,16 @@ RSpec.describe Surcharge do
     expect(build_surcharge(country_codes: "il, ua").matches_country?("IL")).to be(true)
   end
 
+  it "rejects a zone without any zone key and never reads it as every zone" do
+    [ ",", " , ", "/Asia" ].each do |zone|
+      surcharge = build_surcharge(zone: zone)
+
+      expect(surcharge).not_to be_valid
+      expect(surcharge.matches_zone?("Z5/Americas")).to be(false)
+    end
+    expect(build_surcharge(zone: "")).to be_valid
+  end
+
   it "rejects a zone list longer than the column instead of failing in the database" do
     surcharge = build_surcharge(zone: "Z1,Z2,Z3,Z4")
 

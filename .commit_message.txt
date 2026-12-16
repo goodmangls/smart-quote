@@ -1,1 +1,1 @@
-🐛 Fix surcharge admin save, zone matching and saved-quote surcharge lines
+🐛 Reject zone lists without a zone and flag quotes that gain a surcharge

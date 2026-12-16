@@ -12,6 +12,7 @@ class Surcharge < ApplicationRecord
   validates :zone, length: { maximum: 10 }
 
   validate :effective_date_consistency
+  validate :zone_names_a_zone
 
   scope :active, -> { where(is_active: true) }
   scope :currently_effective, -> {
@@ -37,16 +38,23 @@ class Surcharge < ApplicationRecord
 
   # Check if this surcharge matches a given zone. Both sides may be a rate key
   # ("Z5") or the label quotes carry ("Z5/Americas"); the rule may be a
-  # comma-separated list. Blank means every zone.
+  # comma-separated list. Only a blank rule means every zone.
   def matches_zone?(zone)
-    keys = self.zone.to_s.split(",").map { |z| zone_key(z) }.reject(&:empty?)
-    keys.empty? || keys.include?(zone_key(zone))
+    self.zone.blank? || zone_keys.include?(zone_key(zone))
   end
 
   private
 
+  def zone_keys
+    zone.to_s.split(",").map { |z| zone_key(z) }.reject(&:empty?)
+  end
+
   def zone_key(zone)
     zone.to_s.split("/").first.to_s.strip.upcase
+  end
+
+  def zone_names_a_zone
+    errors.add(:zone, "must name at least one zone or be empty") if zone.present? && zone_keys.empty?
   end
 
   def effective_date_consistency

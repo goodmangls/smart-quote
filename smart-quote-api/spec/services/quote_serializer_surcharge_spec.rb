@@ -51,6 +51,22 @@ RSpec.describe QuoteSerializer, "surchargeStale" do
     expect(stale?(quote)).to be(true)
   end
 
+  it "is stale when a quote saved without surcharges would now get one" do
+    quote = saved_quote
+    quote.update!(breakdown: quote.breakdown.merge("appliedSurcharges" => []))
+
+    expect(stale?(quote)).to be(true)
+    rule.update!(is_active: false)
+    expect(stale?(quote)).to be(false)
+  end
+
+  it "stays quiet for quotes that never recorded their surcharges" do
+    quote = saved_quote
+    quote.update!(breakdown: quote.breakdown.except("appliedSurcharges"))
+
+    expect(stale?(quote)).to be(false)
+  end
+
   it "compares quotes saved before appliedAmount existed by their billed amount" do
     quote = saved_quote
     legacy = quote.breakdown["appliedSurcharges"].map { |s| s.except("appliedAmount").merge("amount" => 82_337) }
