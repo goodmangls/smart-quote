@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { formatKRW, formatUSD } from '@/lib/format';
 import { DEFAULT_EXCHANGE_RATE } from '@/config/rates';
+import { describeSurchargeLine } from '@/features/quote/services/quoteSurcharges';
 import { resultStyles } from './result-styles';
 
 // DESIGN.md §8.5 carrier colours. Before this map the add-on rows used a UPS-or-
@@ -258,10 +259,10 @@ export const CostBreakdownCard: React.FC<Props> = ({
                     <div className='flex items-center'>
                       <Shield className='w-4 h-4 mr-2 flex-shrink-0' />
                       <span>
-                        {localizeSurchargeName(s)} {s.chargeType === 'rate' ? `(${s.amount}%)` : ''}
+                        {localizeSurchargeName(s)}{describeSurchargeLine(s).rateSuffix}
                       </span>
                     </div>
-                    <span className='font-medium'>{formatCurrency(s.appliedAmount)}</span>
+                    <span className='font-medium'>{formatCurrency(describeSurchargeLine(s).billedKrw)}</span>
                   </div>
                 ))}
               {(result.breakdown.intlManualSurge ?? 0) > 0 && (

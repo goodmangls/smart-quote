@@ -8,6 +8,8 @@ class Surcharge < ApplicationRecord
   validates :amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :carrier, inclusion: { in: CARRIERS }, allow_nil: true
   validates :effective_from, presence: true
+  # The column is varchar(10); without this a longer list fails in the database.
+  validates :zone, length: { maximum: 10 }
 
   validate :effective_date_consistency
 
@@ -24,7 +26,7 @@ class Surcharge < ApplicationRecord
 
   # Returns comma-separated country_codes as an array
   def country_codes_array
-    (country_codes || "").split(",").map(&:strip).reject(&:empty?)
+    (country_codes || "").split(",").map { |code| code.strip.upcase }.reject(&:empty?)
   end
 
   # Check if this surcharge matches a given country
@@ -33,12 +35,19 @@ class Surcharge < ApplicationRecord
     codes.empty? || codes.include?(country)
   end
 
-  # Check if this surcharge matches a given zone
-  def matches_zone?(zone_key)
-    self.zone.nil? || self.zone == zone_key
+  # Check if this surcharge matches a given zone. Both sides may be a rate key
+  # ("Z5") or the label quotes carry ("Z5/Americas"); the rule may be a
+  # comma-separated list. Blank means every zone.
+  def matches_zone?(zone)
+    keys = self.zone.to_s.split(",").map { |z| zone_key(z) }.reject(&:empty?)
+    keys.empty? || keys.include?(zone_key(zone))
   end
 
   private
+
+  def zone_key(zone)
+    zone.to_s.split("/").first.to_s.strip.upcase
+  end
 
   def effective_date_consistency
     return unless effective_from && effective_to

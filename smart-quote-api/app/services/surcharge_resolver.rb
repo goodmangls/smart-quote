@@ -1,11 +1,20 @@
 class SurchargeResolver
   CACHE_KEY = "surcharge_resolver_active"
   CACHE_TTL = 5.minutes
+  ZONE_CALCULATORS = {
+    "UPS" => Calculators::UpsZone,
+    "DHL" => Calculators::DhlZone,
+    "FEDEX" => Calculators::FedexZone
+  }.freeze
 
   class << self
     # Resolve all applicable surcharges for a given carrier/country/zone
     # Returns array of { code, name, name_ko, charge_type, amount, source_url }
+    #
+    # Without a zone it is taken from the carrier and country, so the calculator
+    # page (which sends no zone) and a saved quote apply the same rules.
     def resolve(carrier:, country: nil, zone: nil)
+      zone ||= zone_for(carrier, country)
       active_surcharges = cached_active_surcharges
 
       active_surcharges.select { |s|
@@ -54,6 +63,17 @@ class SurchargeResolver
     end
 
     private
+
+    # nil = no country given, do not filter by zone. "" = the carrier has no zone
+    # for the country, so only surcharges without a zone apply.
+    def zone_for(carrier, country)
+      return nil if country.nil?
+
+      calculator = ZONE_CALCULATORS[carrier] or return ""
+      calculator.call(country)[:rate_key]
+    rescue Calculators::ZoneNotFoundError
+      ""
+    end
 
     def cached_active_surcharges
       Rails.cache.fetch(CACHE_KEY, expires_in: CACHE_TTL) do

@@ -121,8 +121,9 @@ export interface CostBreakdown {
     name: string;
     nameKo?: string;
     chargeType: 'fixed' | 'rate';
-    amount: number;
-    appliedAmount: number;
+    amount: number; // Declared value: KRW for fixed, % for rate
+    /** Billed KRW. Quotes saved before 2026-12-17 lack it and hold the KRW in `amount`. */
+    appliedAmount?: number;
     sourceUrl?: string;
   }>;
   destDuty: number;

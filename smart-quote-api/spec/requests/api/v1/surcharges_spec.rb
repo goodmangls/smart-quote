@@ -34,6 +34,24 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
       expect(response).to have_http_status(:forbidden)
     end
 
+    it "takes the zone from the carrier and country when none is given" do
+      Surcharge.create!(valid_params.merge(code: "IN_ZONE", zone: "Z8"))
+      Surcharge.create!(valid_params.merge(code: "OTHER_ZONE", zone: "Z5"))
+      SurchargeResolver.invalidate_cache!
+
+      get "/api/v1/surcharges/resolve", params: { carrier: "UPS", country: "AE" }, headers: user_headers
+      expect(json["surcharges"].map { |s| s["code"] }).to eq([ "IN_ZONE" ])
+    end
+
+    it "applies no zoned surcharge to a country outside the carrier's zone table" do
+      Surcharge.create!(valid_params.merge(code: "IN_ZONE", zone: "Z8"))
+      SurchargeResolver.invalidate_cache!
+
+      get "/api/v1/surcharges/resolve", params: { carrier: "UPS", country: "ZZ" }, headers: user_headers
+      expect(response).to have_http_status(:ok)
+      expect(json["surcharges"]).to eq([])
+    end
+
     it "allows members to resolve" do
       get "/api/v1/surcharges/resolve", params: { carrier: "UPS", country: "IL" }, headers: user_headers
       expect(response).to have_http_status(:ok)
@@ -50,6 +68,17 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
       expect(response).to have_http_status(:created)
       expect(json["code"]).to eq("TEST_SGF")
       expect(Surcharge.find_by(code: "TEST_SGF").created_by).to eq(admin.email)
+    end
+
+    # Same file as src/api/__tests__/surchargeApi.test.ts, so the body the admin
+    # form sends is the body checked here.
+    it "stores every field the admin form sends" do
+      payload = JSON.parse(File.read(Rails.root.join("..", "shared", "test-fixtures", "surcharge-payload.json")))
+
+      post "/api/v1/surcharges", params: payload["request"], headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(json).to include(payload["form"])
     end
 
     it "returns validation errors for an incomplete payload" do

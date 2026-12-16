@@ -146,6 +146,7 @@ export const SurchargeForm: React.FC<SurchargeFormProps> = ({
             onChange={e => onUpdateForm('zone', e.target.value)}
             id={fieldId('zone')}
             className="w-full px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+            maxLength={10}
             placeholder="Z1,Z2 or empty"
           />
         </div>
