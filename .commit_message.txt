@@ -1,1 +1,1 @@
-🐛 Keep term explanations on screen on low displays
+🐛 Keep term explanations in view on zoomed screens

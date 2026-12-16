@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { GLOSSARY } from '../glossary';
 import { useResourceLanguage } from '../language';
@@ -13,16 +13,29 @@ const PANEL_HEIGHT = 200;
 const MARGIN = 16;
 const GAP = 8;
 
+/** The part of the window the reader sees, which is smaller after pinch zoom.
+ *  Same coordinates as getBoundingClientRect. */
+function visibleArea() {
+  const { clientWidth, clientHeight } = document.documentElement;
+  const view = window.visualViewport;
+  if (!view || view.scale <= 1) {
+    return { left: 0, top: 0, right: clientWidth, bottom: clientHeight, scale: 1 };
+  }
+  const { offsetLeft: left, offsetTop: top, width, height, scale } = view;
+  return { left, top, right: left + width, bottom: top + height, scale };
+}
+
 /** Puts the panel under the term, or above it when there is too little room
  *  below and more above. On a low screen it shrinks to that room and scrolls.
  *  Page coordinates, so it moves along with the text. */
 function placePanel(button: HTMLElement, panel: HTMLElement) {
   const term = button.getBoundingClientRect();
-  const { clientWidth, clientHeight } = document.documentElement;
-  const width = Math.min(PANEL_WIDTH, clientWidth - 2 * MARGIN);
-  const left = Math.max(MARGIN, Math.min(term.left, clientWidth - MARGIN - width));
-  const roomBelow = clientHeight - term.bottom - 2 * GAP;
-  const roomAbove = term.top - 2 * GAP;
+  const view = visibleArea();
+  const margin = MARGIN / view.scale;
+  const width = Math.min(PANEL_WIDTH, view.right - view.left - 2 * margin);
+  const left = Math.max(view.left + margin, Math.min(term.left, view.right - margin - width));
+  const roomBelow = view.bottom - term.bottom - 2 * GAP;
+  const roomAbove = term.top - view.top - 2 * GAP;
   const above = roomBelow < PANEL_HEIGHT && roomAbove > roomBelow;
   const top = above ? term.top - GAP : term.bottom + GAP;
   Object.assign(panel.style, {
@@ -34,19 +47,25 @@ function placePanel(button: HTMLElement, panel: HTMLElement) {
   });
 }
 
-/** Safari before 17 and other old browsers cannot open the panel. The static
- *  HTML is written without a browser and gets the buttons. */
-const canOpenPanels = () =>
-  typeof HTMLElement === 'undefined' || 'popover' in HTMLElement.prototype;
+const neverChanges = () => () => {};
+
+/** False in browsers without the Popover API (Safari before 17), and in the
+ *  static HTML, where a click would open the panel before it can be placed. */
+const useCanOpenPanels = () =>
+  useSyncExternalStore(
+    neverChanges,
+    () => 'popover' in HTMLElement.prototype,
+    () => false,
+  );
 
 /** A term in the text. The browser opens and closes the panel (Popover API):
  *  one at a time, above everything else, closed by Escape or a click outside.
- *  Plain text where that is not supported. */
+ *  Plain text where that is not possible. */
 export const GlossaryTerm: React.FC<{ id: string; children?: React.ReactNode }> = ({
   id,
   children,
 }) => {
-  if (!canOpenPanels()) return <>{children}</>;
+  if (!useCanOpenPanels()) return <>{children}</>;
   return (
     <button
       type='button'

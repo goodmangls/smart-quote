@@ -1,4 +1,5 @@
 import { render as renderPlain, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { FixedLanguage } from '@/contexts/LanguageContext';
 import { MarkdownBody } from '../components/MarkdownBody';
 import { GLOSSARY } from '../glossary';
@@ -38,6 +39,33 @@ describe('glossary terms in an article', () => {
     expect(panel).toHaveAttribute('popover', 'auto');
     expect(panel).toHaveTextContent('화물을 실을 수 있는 공간');
     expect(container.querySelector('p')).toHaveTextContent('미주 선복이 부족합니다.');
+  });
+
+  it('keeps the explanation in the visible part of a zoomed screen', () => {
+    vi.stubGlobal('visualViewport', {
+      scale: 2,
+      offsetLeft: 100,
+      offsetTop: 50,
+      width: 195,
+      height: 332,
+    });
+    const container = render('미주 선복이 부족합니다.');
+    screen.getByRole('button', { name: '선복' }).click();
+    const { left, width } = container.querySelector<HTMLElement>('#glossary_space')!.style;
+    expect(left).toBe('108px');
+    expect(width).toBe('179px');
+    vi.unstubAllGlobals();
+  });
+
+  it('has no term buttons in the static HTML, which cannot place the explanation', () => {
+    const html = renderToString(
+      <FixedLanguage language='ko'>
+        <MarkdownBody>미주 선복이 부족합니다.</MarkdownBody>
+      </FixedLanguage>,
+    );
+    expect(html).toContain('미주 ');
+    expect(html).toContain('화물을 실을 수 있는 공간');
+    expect(html).not.toContain('aria-haspopup');
   });
 
   it('marks only the first use', () => {
