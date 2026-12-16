@@ -234,7 +234,7 @@ export const Header: React.FC = () => {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div
-            className={`${row.menu} border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-3 bg-white dark:bg-gray-950`}
+            className={`${row.menu} max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-3 bg-white dark:bg-gray-950`}
           >
             {isAuthenticated ? (
               <>
@@ -272,6 +272,7 @@ export const Header: React.FC = () => {
                 </Link>
                 <a
                   href={resourcesHref}
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   <Newspaper className='w-4 h-4' />
@@ -325,6 +326,7 @@ export const Header: React.FC = () => {
                 </Link>
                 <a
                   href={resourcesHref}
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   <Newspaper className='w-4 h-4' />

@@ -130,6 +130,21 @@ describe('Header', () => {
     expect(dashboardLinks.length).toBeGreaterThanOrEqual(2); // desktop + mobile
   });
 
+  // The browser may restore this page from its cache with the menu still open.
+  it.each([true, false])(
+    'closes the menu when leaving for /resources (signed in: %s)',
+    (signedIn) => {
+      session.signedIn = signedIn;
+      renderHeader();
+      const before = screen.getAllByText('nav.resources').length;
+      fireEvent.click(screen.getByLabelText('Toggle menu'));
+      const links = screen.getAllByText('nav.resources');
+      expect(links).toHaveLength(before + 1);
+      fireEvent.click(links[links.length - 1]);
+      expect(screen.getAllByText('nav.resources')).toHaveLength(before);
+    },
+  );
+
   it('calls logout on logout button click', () => {
     renderHeader();
     fireEvent.click(screen.getByLabelText('Toggle menu'));

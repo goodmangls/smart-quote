@@ -19,14 +19,13 @@ interface Node {
 const plainText = (node: Node): string =>
   node.value ?? node.alt ?? (node.children ?? []).map(plainText).join('');
 
-/** Anchor of a section heading: its words joined by hyphens. Korean is kept. The
- *  prefix keeps it apart from ids elsewhere on the page, such as `resource-menu`. */
+/** Anchor of a section heading: its words joined by hyphens. Korean is kept. */
 function headingId(text: string): string {
   const id = text
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '');
-  return id ? `section-${id}` : 'section';
+  return id || 'section';
 }
 
 /** Adds `-2`, `-3` … when an earlier heading has the same anchor. */
@@ -39,7 +38,8 @@ function uniqueId(id: string, used: Set<string>): string {
 /** Gives each `##` section heading its anchor, and reports it when asked. */
 function remarkSectionIds(report?: (heading: SectionHeading) => void) {
   return (tree: Node) => {
-    const used = new Set<string>();
+    // index.html's own id. Those in the page header cannot match (ResourceMenu.tsx).
+    const used = new Set(['root']);
     for (const node of tree.children ?? []) {
       if (node.type !== 'heading' || node.depth !== 2) continue;
       const text = plainText(node).trim();

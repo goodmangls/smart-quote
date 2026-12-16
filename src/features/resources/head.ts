@@ -40,7 +40,7 @@ export function metaTags(head: PageHead): MetaTag[] {
 }
 
 /** Marks the page's own structured data, next to the site-wide blocks in index.html. */
-export const PAGE_JSON_LD_ID = 'page-json-ld';
+export const PAGE_JSON_LD_ID = 'page_json_ld';
 
 const SHARE_IMAGE: Record<ResourceLanguage, string> = {
   ko: `${SITE_ORIGIN}/og-resources.png`,
