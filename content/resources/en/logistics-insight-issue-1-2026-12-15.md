@@ -49,7 +49,7 @@ coverAlt: "Container terminal lit up at night"
 
 ![Cargo trucks parked side by side, seen from above](/photos/truck-yard-1440.webp)
 
-- Korea's **2027 safe freight rates paid to truck operators** (안전위탁운임) were approved at +2.7% for containers and +2.3% for cement, and are due to apply from January 1, 2027. Quotes for inland transport in Korea need to reflect this. We are checking the final official notice.
+- Korea's **2027 safe consignment rates** (안전위탁운임), the minimum paid to truck owners, were approved at +2.7% for containers and +2.3% for cement, and are due to apply from January 1, 2027. The safe transport rates (안전운송운임) that shippers pay to carriers rise by 3.9% for containers and 3.7% for cement. Quotes for inland transport in Korea need to reflect this. We are checking the final official notice.
 - Congestion at European ports continues, and low water on the Rhine is making inland barge transport from Rotterdam and Antwerp more difficult.
 
 ## Korea–Vietnam lane
@@ -83,7 +83,7 @@ Most sources are in Korean.
 - [Busan Ilbo, PanStar Group starts the PHX service (2026-12-06)](https://busan.com/view/busan/view.php?code=2026120616134604781)
 - [The Rockit Manifest 005 (2026-12-14)](https://www.rockit-transport.com/post/rockit-manifest-005-med-nears-7000)
 - [CargoLinked, container and air freight market update, early December](https://cargolinked.com/blog/container-and-air-freight-market-update-early-december-2026)
-- [Cargopress](https://www.cargopress.co.kr/korean/index.php)
+- [Cargopress](https://www.cargopress.co.kr/korean/news_view.php?nd=7784)
 - [Cargopress, DGF outlook for Lunar New Year demand](https://www.cargopress.co.kr/korean/news_view.php?nd=7782)
 - [Cargo News, Vietnam Airlines and FedEx cooperate on air cargo infrastructure (2026-12-14)](https://slv.cargonews.co.kr/news/articleView.html?idxno=61485)
 - [Cargo News, US container imports at a record high](https://slv.cargonews.co.kr/news/articleView.html?idxno=61474)

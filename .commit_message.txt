@@ -1,1 +1,1 @@
-🐛 Close the resources menu only when the page is restored from the browser cache
+📝 Clarify Korea 2027 trucking rates and link the Cargopress article
