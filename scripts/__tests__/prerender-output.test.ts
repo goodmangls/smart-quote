@@ -94,6 +94,10 @@ describe.skipIf(!built)('prerendered output', () => {
     expect(visibleText(read('resources/en.html'))).toContain('Logistics resources');
     expect(visibleText(read('resources.html'))).toContain('유럽행은 오르고 미주행은 내리는');
     expect(read('404.html')).toContain('<meta name="robots" content="noindex" />');
+    // One file answers for both languages, also where JavaScript does not run.
+    expect(visibleText(read('404.html'))).toContain('페이지를 찾을 수 없습니다');
+    expect(visibleText(read('404.html'))).toContain('Page not found');
+    expect(read('404.html')).toContain('href="/resources/en"');
   });
 
   // A failed head replacement would share every article as the landing page.

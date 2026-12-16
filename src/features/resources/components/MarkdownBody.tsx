@@ -1,21 +1,12 @@
 import React from 'react';
 import Markdown, { type Components } from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { headingId } from '../headings';
+import { remarkPlugins } from '../headings';
 import { useResourceLanguage } from '../language';
 import { RESOURCE_TEXT } from '../text';
 import { CreditedPhoto } from './CreditedPhoto';
 
 const LINK =
   'font-medium text-brand-blue-600 underline underline-offset-2 hover:text-brand-blue-700 dark:text-brand-blue-300 dark:hover:text-brand-blue-200 break-words';
-
-const plainText = (node: React.ReactNode): string => {
-  if (Array.isArray(node)) return node.map(plainText).join('');
-  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
-    return plainText(node.props.children);
-  }
-  return typeof node === 'string' || typeof node === 'number' ? String(node) : '';
-};
 
 // The wrapper scrolls, not the page, when a table is wider than a phone.
 // tabIndex lets keyboard users reach that scroll area.
@@ -38,9 +29,9 @@ const TableRegion: React.FC<{ children?: React.ReactNode }> = ({ children }) => 
 
 const components: Components = {
   h1: ({ children }) => <h2 className='mt-12 mb-4 text-2xl font-semibold'>{children}</h2>,
-  h2: ({ children }) => (
+  h2: ({ id, children }) => (
     <h2
-      id={headingId(plainText(children))}
+      id={id}
       className='mt-12 mb-4 scroll-mt-20 break-keep text-2xl font-semibold tracking-tight text-gray-900 dark:text-white'
     >
       {children}
@@ -101,11 +92,10 @@ const components: Components = {
   ),
 };
 
-/** Article body. Raw HTML is not rendered. `singleTilde` is off because Korean
- *  ranges ("12월 14일~17일 … 20일~22일") would otherwise become strikethrough. */
+/** Article body. Raw HTML is not rendered. */
 export const MarkdownBody: React.FC<{ children: string }> = ({ children }) => (
   <div className='text-base leading-relaxed text-gray-700 dark:text-gray-300'>
-    <Markdown remarkPlugins={[[remarkGfm, { singleTilde: false }]]} components={components}>
+    <Markdown remarkPlugins={remarkPlugins()} components={components}>
       {children}
     </Markdown>
   </div>

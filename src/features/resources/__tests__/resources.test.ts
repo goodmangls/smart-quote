@@ -171,6 +171,22 @@ it('gives every section of an article its own anchor', () => {
   }
 });
 
+it('reads headings the way the body is rendered', () => {
+  const body = [
+    '## [Freight](https://example.com)',
+    '## Rates & `space`',
+    '## Freight',
+    '```\n## not a heading\n```',
+    '## 🚢',
+  ].join('\n\n');
+  expect(sectionHeadings(body)).toEqual([
+    { id: 'freight', text: 'Freight' },
+    { id: 'rates-space', text: 'Rates & space' },
+    { id: 'freight-2', text: 'Freight' },
+    { id: 'section', text: '🚢' },
+  ]);
+});
+
 it('preloads only pages under /resources', async () => {
   for (const path of ['/', '/quote', '/admin', '/login', '/resourcesx']) {
     expect(preloadResourcePage(path), path).toBeNull();

@@ -113,6 +113,44 @@ describe('/resources/en', () => {
     await open('/resources/en/no-such-article');
     expect(await heading('Page not found')).toBeInTheDocument();
   });
+
+  it('replaces the whole head when moving between pages', async () => {
+    const content = (key: string) =>
+      [...document.head.querySelectorAll(`meta[property="${key}"], meta[name="${key}"]`)].map(
+        (tag) => tag.getAttribute('content'),
+      );
+    const alternates = () =>
+      [...document.head.querySelectorAll('link[hreflang]')].map((tag) => tag.getAttribute('href'));
+    const jsonLd = () => document.head.querySelectorAll('script[type="application/ld+json"]');
+    const site = 'https://bridgelogis.com/resources';
+
+    await open('/resources/en/no-such-article');
+    await waitFor(() => expect(content('robots')).toEqual(['noindex']));
+
+    await userEvent.click(screen.getByRole('link', { name: '전체 글 보기' }));
+    await heading('물류 리소스');
+    await waitFor(() => expect(content('og:url')).toEqual([site]));
+    expect(content('robots')).toEqual([]);
+    expect(alternates()).toEqual([site, `${site}/en`]);
+
+    await userEvent.click(screen.getByRole('link', { name: /유럽행은 오르고/ }));
+    await heading(/유럽행은 오르고/);
+    await userEvent.click(screen.getByRole('link', { name: 'English' }));
+    await heading(/Two markets/);
+    await waitFor(() => expect(content('og:url')).toEqual([`${site}/en/${SLUG}`]));
+    expect(content('og:locale')).toEqual(['en_US']);
+    expect(content('og:type')).toEqual(['article']);
+    expect(alternates()).toEqual([`${site}/${SLUG}`, `${site}/en/${SLUG}`]);
+    expect(jsonLd()).toHaveLength(1);
+    expect(JSON.parse(jsonLd()[0].textContent ?? '')).toMatchObject({
+      inLanguage: 'en',
+      headline: expect.stringContaining('Two markets'),
+    });
+
+    await userEvent.click(screen.getByRole('link', { name: 'All articles' }));
+    await heading('Logistics resources');
+    await waitFor(() => expect(jsonLd()).toHaveLength(0));
+  });
 });
 
 describe('리소스 menu', () => {

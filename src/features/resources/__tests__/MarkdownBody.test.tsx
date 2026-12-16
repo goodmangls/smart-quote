@@ -1,6 +1,7 @@
 import { render as renderPlain, screen } from '@testing-library/react';
 import { FixedLanguage } from '@/contexts/LanguageContext';
 import { MarkdownBody } from '../components/MarkdownBody';
+import { sectionHeadings } from '../headings';
 import { RESOURCES } from '../resources';
 
 const render = (body: React.ReactElement) =>
@@ -19,6 +20,14 @@ describe('MarkdownBody', () => {
     const { container } = render(<MarkdownBody>{text}</MarkdownBody>);
     expect(container.querySelector('del')).toBeNull();
     expect(container).toHaveTextContent(text);
+  });
+
+  it('anchors linked and repeated headings where the table of contents points', () => {
+    const body = '## [Freight](https://example.com)\n\n## Freight\n\n## 항공 **화물**';
+    const { container } = render(<MarkdownBody>{body}</MarkdownBody>);
+    const ids = [...container.querySelectorAll('h2')].map(({ id }) => id);
+    expect(ids).toEqual(['freight', 'freight-2', '항공-화물']);
+    expect(sectionHeadings(body).map(({ id }) => id)).toEqual(ids);
   });
 
   it('opens external links in a new tab and internal links in place', () => {
