@@ -178,6 +178,7 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
 /guide         → UserGuidePage (public)
 /resources     → ResourcesPage (public, Korean, outside AuthProvider; ?type= filter)
 /resources/:slug → ResourceArticlePage (public; unknown slug → 404)
+/resources/en, /resources/en/:slug → same pages in English (content/resources/en/*.md, same slug)
 /documents     → DocumentsPage (ProtectedRoute) — 서류 선택(단계별 그룹)
 /documents/:type → DocumentEditorPage (ProtectedRoute; type = `DOCUMENT_TYPES` 중 하나, 그 외는 /documents 로)
 *              → redirect to /

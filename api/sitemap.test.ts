@@ -73,14 +73,15 @@ describe('GET /sitemap.xml', () => {
 
     expect(entry('https://bridgelogis.com/')).not.toContain('<lastmod>');
     expect(entry('https://bridgelogis.com/guide')).not.toContain('<lastmod>');
-    for (const { slug, date } of RESOURCES) {
-      expect(entry(`https://bridgelogis.com/resources/${slug}`)).toContain(
-        `<lastmod>${date}</lastmod>`,
-      );
+    for (const [list, articles] of [
+      ['https://bridgelogis.com/resources', RESOURCES.ko],
+      ['https://bridgelogis.com/resources/en', RESOURCES.en],
+    ] as const) {
+      for (const { slug, date } of articles) {
+        expect(entry(`${list}/${slug}`)).toContain(`<lastmod>${date}</lastmod>`);
+      }
+      expect(entry(list)).toContain(`<lastmod>${articles[0].date}</lastmod>`);
     }
-    expect(entry('https://bridgelogis.com/resources')).toContain(
-      `<lastmod>${RESOURCES[0].date}</lastmod>`,
-    );
   });
 
   it('still serves the other pages when the articles cannot be read', async () => {

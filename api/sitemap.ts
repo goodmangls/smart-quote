@@ -40,7 +40,11 @@ const STATIC_PAGES: UrlEntry[] = [
   { loc: '/guide', changefreq: 'monthly', priority: 0.6 },
 ];
 
-const RESOURCES_LIST: UrlEntry = { loc: '/resources', changefreq: 'weekly', priority: 0.8 };
+// Korean articles sit at /resources, their English translations at /resources/en.
+const RESOURCE_SECTIONS = [
+  { path: '/resources', folder: ['content', 'resources'] },
+  { path: '/resources/en', folder: ['content', 'resources', 'en'] },
+];
 
 /** Reads slug and date by the same line rules as src/features/resources/parseResource.ts,
  *  which has already validated the file at build time. sitemap.test.ts compares the two. */
@@ -60,12 +64,13 @@ function readArticle(raw: string): { slug: string; date: string } {
   return { slug, date };
 }
 
-/** The list page plus one entry per article, with its real publication date.
+/** A list page plus one entry per article, with its real publication date.
  *  An article that cannot be read is left out and logged; the rest of the
  *  sitemap is still served. */
-function resourceEntries(): UrlEntry[] {
+function resourceEntries({ path, folder }: (typeof RESOURCE_SECTIONS)[number]): UrlEntry[] {
+  const list: UrlEntry = { loc: path, changefreq: 'weekly', priority: 0.8 };
   try {
-    const dir = join(process.cwd(), 'content', 'resources');
+    const dir = join(process.cwd(), ...folder);
     const articles = readdirSync(dir)
       .filter((file) => file.endsWith('.md'))
       .flatMap((file) => {
@@ -79,17 +84,17 @@ function resourceEntries(): UrlEntry[] {
       .sort((a, b) => b.date.localeCompare(a.date));
 
     return [
-      { ...RESOURCES_LIST, lastmod: articles[0]?.date },
+      { ...list, lastmod: articles[0]?.date },
       ...articles.map(({ slug, date }): UrlEntry => ({
-        loc: `/resources/${slug}`,
+        loc: `${path}/${slug}`,
         changefreq: 'monthly',
         priority: 0.7,
         lastmod: date,
       })),
     ];
   } catch (error) {
-    console.error('sitemap: could not read content/resources', error);
-    return [RESOURCES_LIST];
+    console.error('sitemap: could not read ' + folder.join('/'), error);
+    return [list];
   }
 }
 
@@ -127,7 +132,7 @@ function buildUrlNode(entry: UrlEntry): string {
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   try {
-    const allEntries: UrlEntry[] = [...STATIC_PAGES, ...resourceEntries()];
+    const allEntries: UrlEntry[] = [...STATIC_PAGES, ...RESOURCE_SECTIONS.flatMap(resourceEntries)];
 
     const xml =
       '<?xml version="1.0" encoding="UTF-8"?>\n' +

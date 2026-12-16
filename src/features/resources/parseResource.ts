@@ -6,17 +6,31 @@ function isCalendarDate(value: string): boolean {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().startsWith(value);
 }
 
-const frontmatterSchema = z.object({
-  title: z.string().min(1),
-  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use lowercase letters, digits and hyphens'),
-  // Kept as a string: a Date would shift by a day for readers west of Korea.
-  date: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD')
-    .refine(isCalendarDate, 'not a real date'),
-  category: z.enum(RESOURCE_CATEGORIES),
-  summary: z.string().min(1),
-});
+const frontmatterSchema = z
+  .object({
+    title: z.string().min(1),
+    slug: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use lowercase letters, digits and hyphens')
+      .refine((slug) => slug !== 'en', '/resources/en is the English list'),
+    // Kept as a string: a Date would shift by a day for readers west of Korea.
+    date: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD')
+      .refine(isCalendarDate, 'not a real date'),
+    category: z.enum(RESOURCE_CATEGORIES),
+    summary: z.string().min(1),
+    /** Photo for the article header and its card. See components/ArticlePhoto.tsx. */
+    cover: z
+      .string()
+      .regex(/^\/photos\/[a-z0-9-]+-1440\.webp$/, 'use /photos/<name>-1440.webp')
+      .optional(),
+    coverAlt: z.string().min(1).optional(),
+  })
+  .refine((fields) => !fields.cover || fields.coverAlt, {
+    path: ['coverAlt'],
+    message: 'describe the cover photo',
+  });
 
 export type Resource = z.infer<typeof frontmatterSchema> & { body: string };
 

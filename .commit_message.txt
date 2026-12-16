@@ -1,1 +1,1 @@
-👷 Run SEO checks on article changes and diff the sitemap against main articles
+🐛 Start the resource list at its top and keep its menu closed after going back
