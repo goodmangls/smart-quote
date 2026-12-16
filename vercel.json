@@ -130,6 +130,11 @@
       "permanent": true
     },
     {
+      "source": "/resources/en/:slug([a-z0-9-]+).html",
+      "destination": "/resources/en/:slug",
+      "permanent": true
+    },
+    {
       "source": "/resources/:slug([a-z0-9-]+).html",
       "destination": "/resources/:slug",
       "permanent": true
@@ -147,6 +152,10 @@
     {
       "source": "/resources",
       "destination": "/resources.html"
+    },
+    {
+      "source": "/resources/en/:slug([a-z0-9-]+)",
+      "destination": "/resources/en/:slug.html"
     },
     {
       "source": "/resources/:slug([a-z0-9-]+)",

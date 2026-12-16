@@ -10,6 +10,8 @@ slug: lowercase-with-hyphens
 date: 2026-12-15
 category: newsletter
 summary: "One or two sentences. Used as the meta description and the share text."
+cover: /photos/port-1440.webp
+coverAlt: "What the photo shows"
 ---
 
 Body in GitHub-flavoured Markdown. Start headings at `##`; the title is the page's `h1`.
@@ -17,5 +19,26 @@ Body in GitHub-flavoured Markdown. Start headings at `##`; the title is the page
 
 - `category`: `newsletter`, `ocean`, `air` or `market`.
 - `date`: `YYYY-MM-DD`. `slug`: becomes `/resources/<slug>` and must be unique.
+- `cover` and `coverAlt` (optional, together): photo under the title and on the list card.
+- Photos go in `public/photos/` as 16:9 WebP in two sizes, `<name>-1440.webp` (1440×810) and
+  `<name>-880.webp` (880×495). In the body write `![What it shows](/photos/<name>-1440.webp)`;
+  the small size is picked automatically. Avoid photos with readable carrier logos.
 - A missing or malformed field fails `npm run build` and the tests, with the file name.
 - Raw HTML in the body is shown as text, not rendered.
+
+## Languages
+
+Articles are in Korean (`content/resources/*.md`, shown at `/resources`) and English
+(`content/resources/en/*.md`, shown at `/resources/en`). To translate an article, add a file with
+the same `slug`, `date`, `category` and photos to `en/`. The language link in the header then opens
+it, and search engines are told the two pages belong together. A Korean article without a
+translation is fine: it is simply missing from the English list. End the English text with a
+`## Sources` section, as the Korean one ends with `## 출처`. Interface text for both languages is in
+`src/features/resources/text.ts`.
+
+## Photo sources
+
+Originals are in Dropbox `Unsplash_Logistics/` as `<photographer>-<id>-unsplash.jpg`, downloaded
+under the company's Unsplash+ subscription. Add every new photo to
+`src/features/resources/photoCredits.ts`: the article page shows the photographer and a link under
+the photo, and a test fails if a photo has no credit.

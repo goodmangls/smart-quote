@@ -26,7 +26,7 @@ describe('replaceOnce', () => {
 
 describe('applyHead', () => {
   const document = new DOMParser().parseFromString(
-    applyHead(template, articleHead(resource)),
+    applyHead(template, articleHead(resource, 'ko')),
     'text/html',
   );
   const content = (selector: string) => document.querySelector(selector)?.getAttribute('content');

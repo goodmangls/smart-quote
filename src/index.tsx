@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import { preloadResourcePage } from './features/resources/pages';
 import { sentryEnabled } from './lib/sentryEnabled';
 
 // Sentry는 idle 시점까지 지연 로드 — 메인 번들에서 ~300KB 분리. 첫 1-2초 사이
@@ -32,12 +33,19 @@ if (!rootElement) {
   throw new Error("Could not find root element to mount to");
 }
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const mount = () =>
+  ReactDOM.createRoot(rootElement).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  );
+
+// An article is already on screen as static HTML. Mounting replaces it, so wait
+// for the page's code rather than swap the text for a spinner on a slow phone.
+// Every other page mounts at once, as does this one if its code fails to load.
+const pending = preloadResourcePage(window.location.pathname);
+if (pending) pending.then(mount, mount);
+else mount();
 
 // Register service worker for offline caching
 if ('serviceWorker' in navigator && import.meta.env.PROD) {

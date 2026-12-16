@@ -9,6 +9,12 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './components/ui/Toast';
 import { Intercom } from './components/Intercom';
 import { CanonicalLink } from './components/CanonicalLink';
+import type { ResourceLanguage } from './features/resources/language';
+import {
+  ResourceArticlePage,
+  ResourceNotFoundPage,
+  ResourcesPage,
+} from './features/resources/pages';
 
 const LandingPage = React.lazy(() =>
   import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })),
@@ -23,16 +29,6 @@ const SharedQuotePage = React.lazy(() => import('./pages/SharedQuotePage'));
 const MagicLinkVerifyPage = React.lazy(() => import('./pages/MagicLinkVerifyPage'));
 const DocumentsPage = React.lazy(() => import('./pages/DocumentsPage'));
 const DocumentEditorPage = React.lazy(() => import('./pages/DocumentEditorPage'));
-const ResourcesPage = React.lazy(() =>
-  import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage })),
-);
-const ResourceArticlePage = React.lazy(() =>
-  import('./pages/ResourceArticlePage').then((m) => ({ default: m.ResourceArticlePage })),
-);
-const ResourceNotFoundPage = React.lazy(() =>
-  import('./pages/ResourceNotFoundPage').then((m) => ({ default: m.ResourceNotFoundPage })),
-);
-
 const PageSpinner = () => (
   <div className='min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950'>
     <div className='w-8 h-8 border-4 border-gray-200 dark:border-gray-700 border-t-brand-blue-500 rounded-full animate-spin' />
@@ -41,10 +37,10 @@ const PageSpinner = () => (
 
 /** Content pages. Kept outside AuthProvider, which shows a spinner until the API
  *  answers the session check — articles must open while the API is down. */
-function ResourceRoutes() {
+function ResourceRoutes({ language }: { language: ResourceLanguage }) {
   return (
     <ErrorBoundary>
-      <FixedLanguage language='ko'>
+      <FixedLanguage language={language}>
         <Suspense fallback={<PageSpinner />}>
           <Routes>
             <Route index element={<ResourcesPage />} />
@@ -190,7 +186,8 @@ function App() {
             <BrowserRouter>
               <CanonicalLink />
               <Routes>
-                <Route path='/resources/*' element={<ResourceRoutes />} />
+                <Route path='/resources/en/*' element={<ResourceRoutes language='en' />} />
+                <Route path='/resources/*' element={<ResourceRoutes language='ko' />} />
                 <Route path='*' element={<QuoteApp />} />
               </Routes>
             </BrowserRouter>

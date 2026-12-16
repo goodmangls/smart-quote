@@ -1,6 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { render as renderPlain, screen } from '@testing-library/react';
+import { FixedLanguage } from '@/contexts/LanguageContext';
 import { MarkdownBody } from '../components/MarkdownBody';
 import { RESOURCES } from '../resources';
+
+const render = (body: React.ReactElement) =>
+  renderPlain(<FixedLanguage language='ko'>{body}</FixedLanguage>);
 
 describe('MarkdownBody', () => {
   it('renders tables inside their own scroll area', () => {
@@ -31,6 +35,23 @@ describe('MarkdownBody', () => {
     expect(screen.getByRole('list')).toHaveAttribute('start', '4');
   });
 
+  it('offers both sizes of a site photo and reserves its space', () => {
+    render(<MarkdownBody>{'![항만](/photos/port-1440.webp)'}</MarkdownBody>);
+    const photo = screen.getByRole('img', { name: '항만' });
+    expect(photo).toHaveAttribute(
+      'srcset',
+      '/photos/port-880.webp 880w, /photos/port-1440.webp 1440w',
+    );
+    expect(photo).toHaveAttribute('width', '1440');
+    expect(photo).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('shows other images without guessing their size', () => {
+    render(<MarkdownBody>{'![표](https://example.com/a.png)'}</MarkdownBody>);
+    expect(screen.getByRole('img', { name: '표' })).not.toHaveAttribute('srcset');
+    expect(screen.getByRole('img', { name: '표' })).not.toHaveAttribute('width');
+  });
+
   it('does not render raw HTML or script links', () => {
     const { container } = render(
       <MarkdownBody>{'<img src=x onerror=alert(1)>\n\n[x](javascript:alert(1))'}</MarkdownBody>,
@@ -41,8 +62,11 @@ describe('MarkdownBody', () => {
 
   // Korean particles right after `**` can stop emphasis from closing, which
   // leaves literal asterisks on the page.
-  it.each(RESOURCES.map((r) => [r.slug, r.body]))('%s leaves no Markdown syntax', (_, body) => {
-    const { container } = render(<MarkdownBody>{body}</MarkdownBody>);
-    expect(container.textContent).not.toMatch(/\*\*|\|---|\]\(|^#+ /m);
-  });
+  it.each([...RESOURCES.ko, ...RESOURCES.en].map((r) => [r.slug, r.body]))(
+    '%s leaves no Markdown syntax',
+    (_, body) => {
+      const { container } = render(<MarkdownBody>{body}</MarkdownBody>);
+      expect(container.textContent).not.toMatch(/\*\*|\|---|\]\(|^#+ /m);
+    },
+  );
 });

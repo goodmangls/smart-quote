@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { Globe, Moon, Sun, LogOut, Menu, X, BookOpen, FileText } from 'lucide-react';
+import { Globe, Moon, Sun, LogOut, Menu, X, BookOpen, FileText, Newspaper } from 'lucide-react';
+import { resourcesPath, toResourceLanguage } from '@/features/resources/language';
 import { AccountSettingsModal } from '@/features/dashboard/components/AccountSettingsModal';
 import { AccountMenu } from './AccountMenu';
 import { markSignedOut } from '@/pages/loginRedirect';
@@ -20,6 +21,7 @@ export const Header: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const { isDarkMode, toggleDarkMode } = useTheme();
   const navigate = useNavigate();
+  const resourcesHref = resourcesPath(toResourceLanguage(language));
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
@@ -88,6 +90,16 @@ export const Header: React.FC = () => {
                     <FileText className='w-4 h-4' />
                     {t('nav.documents')}
                   </Link>
+                  {/* Plain <a>: /resources is public and runs outside the app's auth shell. */}
+                  <a
+                    href={resourcesHref}
+                    title={t('nav.resources')}
+                    className='text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white transition-colors flex items-center gap-1'
+                  >
+                    <Newspaper className='w-4 h-4' />
+                    {/* Icon only on tablets: the signed-in row has no room for the word. */}
+                    <span className='sr-only lg:not-sr-only'>{t('nav.resources')}</span>
+                  </a>
                   <Link
                     to='/guide'
                     className='text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white transition-colors flex items-center gap-1'
@@ -110,6 +122,13 @@ export const Header: React.FC = () => {
                   >
                     {t('nav.signup')}
                   </Link>
+                  <a
+                    href={resourcesHref}
+                    className='text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1'
+                  >
+                    <Newspaper className='w-4 h-4' />
+                    {t('nav.resources')}
+                  </a>
                   <Link
                     to='/guide'
                     className='text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1'
@@ -207,7 +226,7 @@ export const Header: React.FC = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className='sm:hidden border-t border-gray-200 dark:border-gray-800 px-4 py-3 space-y-2 bg-white dark:bg-gray-950'>
+          <div className='sm:hidden border-t border-gray-200 dark:border-gray-800 px-4 py-3 bg-white dark:bg-gray-950'>
             {isAuthenticated ? (
               <>
                 <div className='pb-2 mb-2 border-b border-gray-200 dark:border-gray-800'>
@@ -220,7 +239,7 @@ export const Header: React.FC = () => {
                 <Link
                   to='/dashboard'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='block py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   {t('nav.dashboard')}
                 </Link>
@@ -228,7 +247,7 @@ export const Header: React.FC = () => {
                   <Link
                     to='/admin'
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className='block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                    className='block py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                   >
                     {t('nav.admin')}
                   </Link>
@@ -237,15 +256,22 @@ export const Header: React.FC = () => {
                 <Link
                   to='/documents'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='flex items-center gap-1.5 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   <FileText className='w-4 h-4' />
                   {t('nav.documents')}
                 </Link>
+                <a
+                  href={resourcesHref}
+                  className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                >
+                  <Newspaper className='w-4 h-4' />
+                  {t('nav.resources')}
+                </a>
                 <Link
                   to='/guide'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='flex items-center gap-1.5 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   <BookOpen className='w-4 h-4' />
                   {t('nav.guide')}
@@ -255,7 +281,7 @@ export const Header: React.FC = () => {
                     setIsSettingsOpen(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className='block w-full text-left py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='block w-full text-left py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   {t('settings.account.title')}
                 </button>
@@ -277,21 +303,28 @@ export const Header: React.FC = () => {
                 <Link
                   to='/login'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='block py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='block py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   {t('nav.login')}
                 </Link>
                 <Link
                   to='/signup'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='block py-2 text-sm font-semibold text-brand-blue-600 dark:text-brand-blue-300'
+                  className='block py-3 text-sm font-semibold text-brand-blue-600 dark:text-brand-blue-300'
                 >
                   {t('nav.signup')}
                 </Link>
+                <a
+                  href={resourcesHref}
+                  className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                >
+                  <Newspaper className='w-4 h-4' />
+                  {t('nav.resources')}
+                </a>
                 <Link
                   to='/guide'
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className='flex items-center gap-1.5 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
+                  className='flex items-center gap-1.5 py-3 text-sm text-gray-700 dark:text-gray-300 hover:text-brand-blue-600 dark:hover:text-white'
                 >
                   <BookOpen className='w-4 h-4' />
                   {t('nav.guide')}

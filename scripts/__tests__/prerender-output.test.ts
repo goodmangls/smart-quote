@@ -71,21 +71,36 @@ describe.skipIf(!built)('prerendered output', () => {
     expect(guide).toBeLessThan(catchAll);
   });
 
-  const articles = RESOURCES.map(({ slug }) => slug);
+  const articles = RESOURCES.ko.map(({ slug }) => ({
+    slug,
+    path: `resources/${slug}`,
+    lang: 'ko',
+  }));
+  const translations = RESOURCES.en.map(({ slug }) => ({
+    slug,
+    path: `resources/en/${slug}`,
+    lang: 'en',
+  }));
 
   it('writes one page per article plus the list and the 404 page', () => {
-    expect(fs.readdirSync(path.join(dist, 'resources')).sort()).toEqual(
-      articles.map((slug) => `${slug}.html`).sort(),
+    const pages = (folder: string) =>
+      fs.readdirSync(path.join(dist, folder)).filter((file) => file.endsWith('.html'));
+    expect(pages('resources').sort()).toEqual(
+      ['en.html', ...articles.map(({ slug }) => `${slug}.html`)].sort(),
     );
-    expect(visibleText(read('resources.html'))).toContain('물류 인사이트 제1호');
+    expect(pages('resources/en').sort()).toEqual(
+      translations.map(({ slug }) => `${slug}.html`).sort(),
+    );
+    expect(visibleText(read('resources/en.html'))).toContain('Logistics resources');
+    expect(visibleText(read('resources.html'))).toContain('유럽행은 오르고 미주행은 내리는');
     expect(read('404.html')).toContain('<meta name="robots" content="noindex" />');
   });
 
   // A failed head replacement would share every article as the landing page.
-  it.each(articles)('%s carries its own head exactly once', (slug) => {
-    const html = read(`resources/${slug}.html`);
+  it.each([...articles, ...translations])('$path carries its own head exactly once', (article) => {
+    const html = read(`${article.path}.html`);
     const page = new DOMParser().parseFromString(html, 'text/html');
-    const url = `https://bridgelogis.com/resources/${slug}`;
+    const url = `https://bridgelogis.com/${article.path}`;
     const only = (selector: string) => {
       const found = page.querySelectorAll(selector);
       expect(found, selector).toHaveLength(1);
@@ -102,7 +117,13 @@ describe.skipIf(!built)('prerendered output', () => {
     expect(only('meta[property="og:url"]').getAttribute('content')).toBe(url);
     expect(only('meta[property="og:type"]').getAttribute('content')).toBe('article');
     expect(only('meta[property="og:image"]').getAttribute('content')).toMatch(/^https:/);
-    expect(page.documentElement.lang).toBe('ko');
+    expect(page.documentElement.lang).toBe(article.lang);
+    if (translations.some(({ slug }) => slug === article.slug)) {
+      const alternate = (lang: string) =>
+        only(`link[rel="alternate"][hreflang="${lang}"]`).getAttribute('href');
+      expect(alternate('ko')).toBe(`https://bridgelogis.com/resources/${article.slug}`);
+      expect(alternate('en')).toBe(`https://bridgelogis.com/resources/en/${article.slug}`);
+    }
     expect(visibleText(html).length).toBeGreaterThan(1000);
   });
 });
@@ -135,6 +156,18 @@ describe('resource routing in vercel.json', () => {
     expect(vercel.redirects).toContainEqual({
       source: '/insights/:path*',
       destination: '/resources',
+      permanent: true,
+    });
+  });
+
+  it('serves and cleans the English article addresses', () => {
+    expect(vercel.rewrites).toContainEqual({
+      source: '/resources/en/:slug([a-z0-9-]+)',
+      destination: '/resources/en/:slug.html',
+    });
+    expect(vercel.redirects).toContainEqual({
+      source: '/resources/en/:slug([a-z0-9-]+).html',
+      destination: '/resources/en/:slug',
       permanent: true,
     });
   });

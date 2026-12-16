@@ -11,16 +11,22 @@ vi.mock('react-router-dom', async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
+const session = vi.hoisted(() => ({ signedIn: true, language: 'en' }));
+
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
-    user: { id: 1, email: 'test@example.com', role: 'admin' },
-    isAuthenticated: true,
+    user: session.signedIn ? { id: 1, email: 'test@example.com', role: 'admin' } : null,
+    isAuthenticated: session.signedIn,
     logout: mockLogout,
   }),
 }));
 
 vi.mock('@/contexts/LanguageContext', () => ({
-  useLanguage: () => ({ language: 'en', setLanguage: mockSetLanguage, t: (key: string) => key }),
+  useLanguage: () => ({
+    language: session.language,
+    setLanguage: mockSetLanguage,
+    t: (key: string) => key,
+  }),
 }));
 
 vi.mock('@/contexts/ThemeContext', () => ({
@@ -42,6 +48,7 @@ function renderHeader() {
 describe('Header', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    Object.assign(session, { signedIn: true, language: 'en' });
   });
 
   it('renders the app title', () => {
@@ -80,6 +87,21 @@ describe('Header', () => {
   it('shows admin link for admin users', () => {
     renderHeader();
     expect(screen.getByText('nav.admin')).toBeInTheDocument();
+  });
+
+  it.each([
+    [true, 'en', '/resources/en'],
+    [false, 'en', '/resources/en'],
+    [true, 'ko', '/resources'],
+    [true, 'ja', '/resources/en'],
+  ])('links to the articles (signed in: %s, language: %s)', (signedIn, language, href) => {
+    Object.assign(session, { signedIn, language });
+    renderHeader();
+    fireEvent.click(screen.getByLabelText('Toggle menu'));
+
+    const links = screen.getAllByRole('link', { name: 'nav.resources' });
+    expect(links).toHaveLength(2); // desktop + mobile
+    links.forEach((link) => expect(link).toHaveAttribute('href', href));
   });
 
   it('shows user email prefix and role', () => {

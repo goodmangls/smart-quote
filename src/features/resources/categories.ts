@@ -2,13 +2,6 @@ export const RESOURCE_CATEGORIES = ['newsletter', 'ocean', 'air', 'market'] as c
 
 export type ResourceCategory = (typeof RESOURCE_CATEGORIES)[number];
 
-export const CATEGORY_LABELS: Record<ResourceCategory, string> = {
-  newsletter: '뉴스레터',
-  ocean: '해상',
-  air: '항공',
-  market: '시장 분석',
-};
-
 // DESIGN.md §8.11 — kind badges take brand-blue, cyan, emerald, amber in order.
 export const CATEGORY_BADGES: Record<ResourceCategory, string> = {
   newsletter:

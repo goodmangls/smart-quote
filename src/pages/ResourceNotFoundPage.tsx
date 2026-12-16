@@ -1,23 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ResourceLayout } from '@/features/resources/components/ResourceLayout';
-import { NOT_FOUND_HEAD } from '@/features/resources/head';
+import { notFoundHead } from '@/features/resources/head';
+import { resourcesPath, useResourceLanguage } from '@/features/resources/language';
+import { RESOURCE_TEXT } from '@/features/resources/text';
 import { useDocumentHead } from '@/features/resources/useDocumentHead';
 
 export const ResourceNotFoundPage: React.FC = () => {
-  useDocumentHead(NOT_FOUND_HEAD);
+  const language = useResourceLanguage();
+  const { notFound, list } = RESOURCE_TEXT[language];
+  useDocumentHead(notFoundHead(language));
   return (
     <ResourceLayout>
       <div className='mx-auto max-w-3xl px-4 py-24 sm:px-6'>
         <h1 className='text-3xl font-semibold tracking-tight text-gray-900 dark:text-white'>
-          페이지를 찾을 수 없습니다
+          {notFound.title}
         </h1>
-        <p className='mt-3 text-gray-600 dark:text-gray-300'>글이 없거나 주소가 바뀌었습니다.</p>
+        <p className='mt-3 text-gray-600 dark:text-gray-300'>{notFound.text}</p>
         <Link
-          to='/resources'
+          to={resourcesPath(language)}
           className='mt-6 inline-block font-medium text-brand-blue-600 underline dark:text-brand-blue-300'
         >
-          전체 글 보기
+          {list.viewAll}
         </Link>
       </div>
     </ResourceLayout>

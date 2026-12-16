@@ -35,13 +35,14 @@ import UserGuidePage from '../src/pages/UserGuidePage';
 import { ResourceArticlePage } from '../src/pages/ResourceArticlePage';
 import { ResourceNotFoundPage } from '../src/pages/ResourceNotFoundPage';
 import { ResourcesPage } from '../src/pages/ResourcesPage';
+import { articleHead, listHead, notFoundHead, type PageHead } from '../src/features/resources/head';
 import {
-  articleHead,
-  LIST_HEAD,
-  NOT_FOUND_HEAD,
-  type PageHead,
-} from '../src/features/resources/head';
+  RESOURCE_LANGUAGES,
+  resourcesPath,
+  type ResourceLanguage,
+} from '../src/features/resources/language';
 import { RESOURCES } from '../src/features/resources/resources';
+import { RESOURCE_TEXT } from '../src/features/resources/text';
 import { canonicalFor } from '../src/lib/canonical';
 import { applyHead, replaceOnce } from './prerenderHead';
 
@@ -58,7 +59,32 @@ interface Target {
   head?: PageHead;
 }
 
-const korean = (page: React.ReactElement) => <FixedLanguage language='ko'>{page}</FixedLanguage>;
+const inLanguage = (language: ResourceLanguage, page: React.ReactElement) => (
+  <FixedLanguage language={language}>{page}</FixedLanguage>
+);
+
+const resourceTargets = (language: ResourceLanguage): Target[] => [
+  {
+    route: resourcesPath(language),
+    outFile: `${resourcesPath(language).slice(1)}.html`,
+    element: inLanguage(language, <ResourcesPage />),
+    expect: RESOURCE_TEXT[language].list.title,
+    head: listHead(language),
+  },
+  ...RESOURCES[language].map((resource) => ({
+    route: resourcesPath(language, resource.slug),
+    outFile: `${resourcesPath(language, resource.slug).slice(1)}.html`,
+    element: inLanguage(
+      language,
+      <Routes>
+        <Route path={`${resourcesPath(language)}/:slug`} element={<ResourceArticlePage />} />
+      </Routes>,
+    ),
+    // Only the article page renders this; the not-found page would not.
+    expect: '<article',
+    head: articleHead(resource, language),
+  })),
+];
 
 const TARGETS: Target[] = [
   {
@@ -68,33 +94,15 @@ const TARGETS: Target[] = [
     expect: 'Global Freight Networks',
   },
   { route: '/guide', outFile: 'guide.html', element: <UserGuidePage />, expect: 'User Guide' },
-  {
-    route: '/resources',
-    outFile: 'resources.html',
-    element: korean(<ResourcesPage />),
-    expect: '물류 리소스',
-    head: LIST_HEAD,
-  },
-  ...RESOURCES.map((resource) => ({
-    route: `/resources/${resource.slug}`,
-    outFile: `resources/${resource.slug}.html`,
-    element: korean(
-      <Routes>
-        <Route path='/resources/:slug' element={<ResourceArticlePage />} />
-      </Routes>,
-    ),
-    // Only the article page renders this; the not-found page would not.
-    expect: '<article',
-    head: articleHead(resource),
-  })),
+  ...RESOURCE_LANGUAGES.flatMap(resourceTargets),
   {
     // Vercel serves 404.html, with a 404 status, when nothing else matches. Only
     // paths excluded from the SPA catch-all get here, e.g. an unknown article.
     route: '/resources/404',
     outFile: '404.html',
-    element: korean(<ResourceNotFoundPage />),
-    expect: '페이지를 찾을 수 없습니다',
-    head: NOT_FOUND_HEAD,
+    element: inLanguage('ko', <ResourceNotFoundPage />),
+    expect: RESOURCE_TEXT.ko.notFound.title,
+    head: notFoundHead('ko'),
   },
 ];
 

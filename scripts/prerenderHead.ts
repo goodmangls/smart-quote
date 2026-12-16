@@ -25,7 +25,7 @@ export function applyHead(template: string, head: PageHead): string {
     new RegExp(`<meta ${attribute}="${key}" content="[^"]*" />`);
 
   const replaced: [RegExp, string][] = [
-    [/<html lang="[^"]*">/, '<html lang="ko">'],
+    [/<html lang="[^"]*">/, `<html lang="${head.language}">`],
     [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
     [/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${head.canonical}" />`],
     [metaPattern('name', 'description'), meta('name', 'description', description)],
@@ -38,11 +38,16 @@ export function applyHead(template: string, head: PageHead): string {
   ];
 
   const added = [
-    meta('property', 'og:locale', 'ko_KR'),
+    // The font files come from here; connecting early saves a round trip.
+    '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />',
+    meta('property', 'og:locale', head.language === 'ko' ? 'ko_KR' : 'en_US'),
     meta('property', 'og:image', head.image),
     meta('property', 'og:image:width', '1200'),
     meta('property', 'og:image:height', '630'),
     meta('name', 'twitter:image', head.image),
+    ...Object.entries(head.alternates ?? {}).map(
+      ([language, url]) => `<link rel="alternate" hreflang="${language}" href="${url}" />`,
+    ),
     ...(head.noindex ? [meta('name', 'robots', 'noindex')] : []),
     ...(head.jsonLd
       ? [
