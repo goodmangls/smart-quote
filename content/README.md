@@ -36,6 +36,13 @@ translation is fine: it is simply missing from the English list. End the English
 `## Sources` section, as the Korean one ends with `## 출처`. Interface text for both languages is in
 `src/features/resources/text.ts`.
 
+## Glossary
+
+Readers can click a term for a short explanation. The terms are in
+`src/features/resources/glossary.ts`, in both languages. Add an entry there and the first use in
+every article becomes clickable; article files need no markup. Headings and links are left alone.
+`match` lists every spelling to look for. Do not add everyday words, which would match by accident.
+
 ## Photo sources
 
 Originals are in Dropbox `Unsplash_Logistics/` as `<photographer>-<id>-unsplash.jpg`, downloaded

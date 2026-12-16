@@ -39,6 +39,7 @@ interface ResourceText {
     newer: string;
     table: string;
     photo: string;
+    close: string;
   };
   notFound: { title: string; text: string; description: string };
   cta: { title: string; text: string; button: string };
@@ -99,6 +100,7 @@ export const RESOURCE_TEXT: Record<ResourceLanguage, ResourceText> = {
       newer: '다음 글',
       table: '표',
       photo: '사진',
+      close: '닫기',
     },
     notFound: {
       title: '페이지를 찾을 수 없습니다',
@@ -165,6 +167,7 @@ export const RESOURCE_TEXT: Record<ResourceLanguage, ResourceText> = {
       newer: 'Next article',
       table: 'Table',
       photo: 'Photo',
+      close: 'Close',
     },
     notFound: {
       title: 'Page not found',

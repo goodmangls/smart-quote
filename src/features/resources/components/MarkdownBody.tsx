@@ -1,10 +1,13 @@
 import React from 'react';
 import Markdown, { type Components } from 'react-markdown';
+import { GLOSSARY } from '../glossary';
 import { remarkPlugins } from '../headings';
 import { InsideLink } from '../insideLink';
 import { useResourceLanguage } from '../language';
+import { remarkGlossary } from '../remarkGlossary';
 import { RESOURCE_TEXT } from '../text';
 import { CreditedPhoto } from './CreditedPhoto';
+import { GlossaryPanel, GlossaryTerm } from './Glossary';
 
 const LINK =
   'font-medium text-brand-blue-600 underline underline-offset-2 hover:text-brand-blue-700 dark:text-brand-blue-300 dark:hover:text-brand-blue-200 break-words';
@@ -77,6 +80,9 @@ const components: Components = {
       imageClassName='h-auto max-w-full rounded-xl'
     />
   ),
+  // Only remarkGlossary makes these two; raw HTML never becomes an element.
+  button: ({ value, children }) => <GlossaryTerm id={String(value)}>{children}</GlossaryTerm>,
+  aside: ({ id }) => <GlossaryPanel id={String(id)} />,
   table: ({ children }) => <TableRegion>{children}</TableRegion>,
   thead: ({ children }) => (
     <thead className='bg-gray-50 text-gray-700 dark:bg-gray-800 dark:text-gray-200'>
@@ -96,7 +102,10 @@ const components: Components = {
 /** Article body. Raw HTML is not rendered. */
 export const MarkdownBody: React.FC<{ children: string }> = ({ children }) => (
   <div className='text-base leading-relaxed text-gray-700 dark:text-gray-300'>
-    <Markdown remarkPlugins={remarkPlugins()} components={components}>
+    <Markdown
+      remarkPlugins={[...remarkPlugins(), [remarkGlossary, GLOSSARY, useResourceLanguage()]]}
+      components={components}
+    >
       {children}
     </Markdown>
   </div>
