@@ -1,1 +1,1 @@
-📝 Clarify Korea 2027 trucking rates and link the Cargopress article
+🐛 Keep term explanations on screen on low displays
