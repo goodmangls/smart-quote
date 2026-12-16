@@ -80,7 +80,16 @@ describe('Calculation Parity Tests (Frontend)', () => {
 
   it('keeps DB surcharges in the shared contract for every carrier', () => {
     const carriers = fixtures.fixtures
-      .filter((f) => 'resolvedSurcharges' in f.input)
+      // All three parts are needed: the quote input, the DB rows Ruby resolves, the amounts.
+      .filter(
+        (f) =>
+          'resolvedSurcharges' in f.input &&
+          'surchargeRules' in f &&
+          !!f.surchargeRules?.length &&
+          'expected' in f &&
+          'appliedSurcharges' in f.expected &&
+          !!f.expected.appliedSurcharges?.length,
+      )
       .map((f) => f.input.overseasCarrier);
 
     expect(new Set(carriers)).toEqual(new Set(['UPS', 'DHL', 'FEDEX']));

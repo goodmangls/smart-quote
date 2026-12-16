@@ -12,6 +12,7 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
   def seed_surcharges(fixture)
     rules = fixture["surchargeRules"] or return
     carrier = fixture["input"]["overseasCarrier"]
+    other_country = fixture["input"]["destinationCountry"] == "IL" ? "US" : "IL"
     decoy = { name: "Decoy", charge_type: "fixed", amount: 999_999, effective_from: 1.month.ago.to_date }
 
     rules.each do |rule|
@@ -22,7 +23,7 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
       )
     end
     Surcharge.create!(**decoy, code: "X_CARRIER", carrier: carrier == "UPS" ? "DHL" : "UPS")
-    Surcharge.create!(**decoy, code: "X_COUNTRY", country_codes: "IL")
+    Surcharge.create!(**decoy, code: "X_COUNTRY", country_codes: other_country)
     Surcharge.create!(**decoy, code: "X_INACTIVE", is_active: false)
     Surcharge.create!(**decoy, code: "X_EXPIRED", effective_to: 1.day.ago.to_date)
     SurchargeResolver.invalidate_cache!
