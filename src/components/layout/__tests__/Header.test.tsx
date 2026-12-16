@@ -11,11 +11,11 @@ vi.mock('react-router-dom', async () => {
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
-const session = vi.hoisted(() => ({ signedIn: true, language: 'en' }));
+const session = vi.hoisted(() => ({ signedIn: true, role: 'admin', language: 'en' }));
 
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({
-    user: session.signedIn ? { id: 1, email: 'test@example.com', role: 'admin' } : null,
+    user: session.signedIn ? { id: 1, email: 'test@example.com', role: session.role } : null,
     isAuthenticated: session.signedIn,
     logout: mockLogout,
   }),
@@ -48,7 +48,7 @@ function renderHeader() {
 describe('Header', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    Object.assign(session, { signedIn: true, language: 'en' });
+    Object.assign(session, { signedIn: true, role: 'admin', language: 'en' });
   });
 
   it('renders the app title', () => {
@@ -108,6 +108,18 @@ describe('Header', () => {
     renderHeader();
     expect(screen.getByText('test')).toBeInTheDocument();
     expect(screen.getByText('admin')).toBeInTheDocument();
+  });
+
+  // Measured in a browser: the admin row is wider than a 640 to 1023px screen.
+  it.each([
+    ['admin', 'lg:'],
+    ['member', 'sm:'],
+  ])('swaps the links for the menu button at the same width (%s)', (role, breakpoint) => {
+    session.role = role;
+    renderHeader();
+    const links = screen.getByText('nav.dashboard').parentElement;
+    expect(links).toHaveClass('hidden', `${breakpoint}flex`);
+    expect(screen.getByLabelText('Toggle menu')).toHaveClass(`${breakpoint}hidden`);
   });
 
   it('opens mobile menu on hamburger click', () => {

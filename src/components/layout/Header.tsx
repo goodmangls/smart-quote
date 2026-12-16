@@ -23,6 +23,13 @@ export const Header: React.FC = () => {
   const navigate = useNavigate();
   const resourcesHref = resourcesPath(toResourceLanguage(language));
 
+  // Admins have more links than a tablet can hold in one row, so they keep the
+  // menu button up to `lg`. Whole class names, because Tailwind scans for them.
+  const row =
+    user?.role === 'admin'
+      ? { links: 'hidden lg:flex', account: 'hidden lg:block', menu: 'lg:hidden' }
+      : { links: 'hidden sm:flex', account: 'hidden sm:block', menu: 'sm:hidden' };
+
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -67,7 +74,7 @@ export const Header: React.FC = () => {
             <div className='flex items-center space-x-2 sm:space-x-4'>
               {/* Desktop Auth Buttons */}
               {isAuthenticated ? (
-                <div className='hidden sm:flex items-center space-x-3'>
+                <div className={`${row.links} items-center space-x-3`}>
                   {user?.role === 'admin' && (
                     <Link
                       to='/admin'
@@ -198,7 +205,7 @@ export const Header: React.FC = () => {
 
               {/* Account menu — settings + logout live here on desktop */}
               {isAuthenticated && user && (
-                <div className='hidden sm:block'>
+                <div className={row.account}>
                   <AccountMenu
                     name={displayName}
                     email={user.email}
@@ -215,7 +222,7 @@ export const Header: React.FC = () => {
                   only way to reach navigation at all. */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className='sm:hidden p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all'
+                className={`${row.menu} p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all`}
                 aria-label='Toggle menu'
               >
                 {isMobileMenuOpen ? <X className='w-5 h-5' /> : <Menu className='w-5 h-5' />}
@@ -226,7 +233,9 @@ export const Header: React.FC = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className='sm:hidden border-t border-gray-200 dark:border-gray-800 px-4 py-3 bg-white dark:bg-gray-950'>
+          <div
+            className={`${row.menu} border-t border-gray-200 dark:border-gray-800 px-4 sm:px-6 py-3 bg-white dark:bg-gray-950`}
+          >
             {isAuthenticated ? (
               <>
                 <div className='pb-2 mb-2 border-b border-gray-200 dark:border-gray-800'>

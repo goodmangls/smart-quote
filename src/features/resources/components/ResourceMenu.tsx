@@ -32,11 +32,16 @@ export const ResourceMenu: React.FC<{ className: string }> = ({ className }) => 
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
-  // Going back to that page must not open the menu again.
+  // Going back to that page must not open the menu again, also when the browser
+  // restores it from its cache, which fires pageshow but not popstate.
   useEffect(() => {
     const close = () => setOpenOn(null);
     window.addEventListener('popstate', close);
-    return () => window.removeEventListener('popstate', close);
+    window.addEventListener('pageshow', close);
+    return () => {
+      window.removeEventListener('popstate', close);
+      window.removeEventListener('pageshow', close);
+    };
   }, []);
 
   useEffect(() => {

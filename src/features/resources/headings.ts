@@ -19,13 +19,14 @@ interface Node {
 const plainText = (node: Node): string =>
   node.value ?? node.alt ?? (node.children ?? []).map(plainText).join('');
 
-/** Anchor of a section heading: its words joined by hyphens. Korean is kept. */
+/** Anchor of a section heading: its words joined by hyphens. Korean is kept. The
+ *  prefix keeps it apart from ids elsewhere on the page, such as `resource-menu`. */
 function headingId(text: string): string {
   const id = text
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-|-$/g, '');
-  return id || 'section';
+  return id ? `section-${id}` : 'section';
 }
 
 /** Adds `-2`, `-3` … when an earlier heading has the same anchor. */

@@ -195,6 +195,14 @@ describe('리소스 menu', () => {
     expect(toggle()).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('is closed when the browser restores the page from its cache', async () => {
+    await open('/resources');
+    await heading('물류 리소스');
+    await userEvent.click(toggle());
+    act(() => void window.dispatchEvent(new Event('pageshow')));
+    expect(toggle()).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('stays closed when going back to the page it was opened on', async () => {
     await open('/resources');
     await heading('물류 리소스');

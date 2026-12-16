@@ -180,9 +180,9 @@ it('reads headings the way the body is rendered', () => {
     '## 🚢',
   ].join('\n\n');
   expect(sectionHeadings(body)).toEqual([
-    { id: 'freight', text: 'Freight' },
-    { id: 'rates-space', text: 'Rates & space' },
-    { id: 'freight-2', text: 'Freight' },
+    { id: 'section-freight', text: 'Freight' },
+    { id: 'section-rates-space', text: 'Rates & space' },
+    { id: 'section-freight-2', text: 'Freight' },
     { id: 'section', text: '🚢' },
   ]);
 });

@@ -26,7 +26,7 @@ describe('MarkdownBody', () => {
     const body = '## [Freight](https://example.com)\n\n## Freight\n\n## 항공 **화물**';
     const { container } = render(<MarkdownBody>{body}</MarkdownBody>);
     const ids = [...container.querySelectorAll('h2')].map(({ id }) => id);
-    expect(ids).toEqual(['freight', 'freight-2', '항공-화물']);
+    expect(ids).toEqual(['section-freight', 'section-freight-2', 'section-항공-화물']);
     expect(sectionHeadings(body).map(({ id }) => id)).toEqual(ids);
   });
 
