@@ -15,7 +15,22 @@ const render = (body: string, language: ResourceLanguage = 'ko') =>
 const terms = (container: HTMLElement) =>
   [...container.querySelectorAll('button[aria-haspopup]')].map((button) => button.textContent);
 
+// jsdom has no Popover API.
+beforeEach(() => {
+  Object.defineProperty(HTMLElement.prototype, 'popover', { value: null, configurable: true });
+});
+
+const removePopoverApi = () => Reflect.deleteProperty(HTMLElement.prototype, 'popover');
+afterEach(removePopoverApi);
+
 describe('glossary terms in an article', () => {
+  it('shows plain text in a browser that cannot open the explanation', () => {
+    removePopoverApi();
+    const container = render('미주 선복이 부족합니다.');
+    expect(terms(container)).toEqual([]);
+    expect(container.querySelector('p')).toHaveTextContent('미주 선복이 부족합니다.');
+  });
+
   it('opens the explanation of the term', () => {
     const container = render('미주 선복이 부족합니다.');
     const target = screen.getByRole('button', { name: '선복' }).getAttribute('popovertarget');

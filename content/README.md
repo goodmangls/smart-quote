@@ -43,6 +43,17 @@ Readers can click a term for a short explanation. The terms are in
 every article becomes clickable; article files need no markup. Headings and links are left alone.
 `match` lists every spelling to look for. Do not add everyday words, which would match by accident.
 
+### Planned: glossary page
+
+Build it when `glossary.ts` reaches 30 terms. Whoever adds the 30th term starts this work.
+
+- Pages: `/resources/glossary` and `/resources/en/glossary`, both reading `glossary.ts`, so each
+  explanation is written once. Reserve the slug `glossary` in `parseResource.ts`, as `en` is.
+- Groups: freight indices, units and cargo, rates and charges, sailings and booking. This needs a
+  new `group` field on each entry. Add a search box and an anchor per term.
+- The panel in an article gets a link to the term on the page.
+- Prerender both pages and add them to `sitemap.xml`, the header menu and the language link.
+
 ## Photo sources
 
 Originals are in Dropbox `Unsplash_Logistics/` as `<photographer>-<id>-unsplash.jpg`, downloaded

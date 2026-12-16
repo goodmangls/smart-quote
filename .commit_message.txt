@@ -1,1 +1,1 @@
-📖 Explain freight terms on click in resource articles
+🐛 Keep term explanations on screen on low displays
