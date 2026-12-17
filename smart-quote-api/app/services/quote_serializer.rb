@@ -105,21 +105,26 @@ class QuoteSerializer
     return false unless quote.status.in?(%w[draft sent])
     return false unless quote.breakdown.is_a?(Hash)
 
-    stored = quote.breakdown["appliedSurcharges"] || []
-    return false if stored.empty?
+    # nil = saved before surcharges were recorded, nothing to compare. An empty
+    # list is compared: a surcharge added since then changes the price.
+    stored = quote.breakdown["appliedSurcharges"]
+    return false if stored.nil?
 
     carrier = quote.breakdown.dig("carrier") || quote.overseas_carrier
     country = quote.destination_country
     zone = quote.applied_zone
 
-    current = SurchargeResolver.resolve(carrier: carrier, country: country, zone: zone)
+    current = SurchargeResolver.calculate_total(
+      carrier: carrier, country: country, zone: zone, intl_base: quote.breakdown["intlBase"].to_f
+    )[:applied]
 
     stored_codes = stored.map { |s| s["code"] }.sort
     current_codes = current.map { |s| s[:code] }.sort
 
     return true if stored_codes != current_codes
 
-    stored_total = stored.sum { |s| s["appliedAmount"].to_f }
+    # Quotes saved before 2026-12-17 hold the billed KRW in `amount`.
+    stored_total = stored.sum { |s| (s["appliedAmount"] || s["amount"]).to_f }
     current_total = current.sum { |s| s[:applied_amount].to_f }
     stored_total != current_total
   rescue => e

@@ -1258,7 +1258,8 @@
           "chargeType": "fixed",
           "amount": 4500.5,
           "carrier": "UPS",
-          "countryCodes": ""
+          "countryCodes": "",
+          "zone": "Z5"
         }
       ],
       "input": {
@@ -1349,7 +1350,8 @@
           "chargeType": "fixed",
           "amount": 15000,
           "carrier": "DHL",
-          "countryCodes": "FR, DE"
+          "countryCodes": "FR, DE",
+          "zone": "Z5,Z6"
         }
       ],
       "input": {
@@ -1749,5 +1751,5 @@
     }
   ],
   "note_expected": "Fixtures carrying an `expected` block are asserted to the KRW on BOTH sides. The older fixtures have no `expected` and are structural-only — a shared input file alone does not make the two implementations agree, which is how a 5% UPS gap went unnoticed.",
-  "note_surcharges": "Fixtures with `resolvedSurcharges` also carry `surchargeRules`, the database rows behind them. The frontend prices the resolved list; the Ruby spec inserts the rules and lets SurchargeResolver find them, then checks that the resolver returns that same list."
+  "note_surcharges": "Fixtures with `resolvedSurcharges` also carry `surchargeRules`, the database rows behind them. The frontend prices the resolved list; the Ruby spec inserts the rules and lets SurchargeResolver find them, then checks that the resolver returns that same list. `zone` on a rule is optional: a rate key or a comma-separated list, and it needs no counterpart in the input because both sides take the zone from carrier and country."
 }

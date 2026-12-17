@@ -33,6 +33,27 @@ export interface ResolvedSurcharge {
   effective_to: string | null;
 }
 
+/**
+ * The API answers in camelCase but permits snake_case only, and drops any other
+ * key without an error. Keys left undefined are omitted by JSON.stringify.
+ */
+const toRequestBody = (data: Partial<SurchargeRule>): string =>
+  JSON.stringify({
+    code: data.code,
+    name: data.name,
+    name_ko: data.nameKo,
+    description: data.description,
+    carrier: data.carrier,
+    zone: data.zone,
+    country_codes: data.countryCodes?.join(','),
+    charge_type: data.chargeType,
+    amount: data.amount,
+    effective_from: data.effectiveFrom,
+    effective_to: data.effectiveTo,
+    is_active: data.isActive,
+    source_url: data.sourceUrl,
+  });
+
 // Admin CRUD
 export const getSurcharges = async (): Promise<{ surcharges: SurchargeRule[] }> => {
   return request<{ surcharges: SurchargeRule[] }>('/api/v1/surcharges');
@@ -41,14 +62,14 @@ export const getSurcharges = async (): Promise<{ surcharges: SurchargeRule[] }> 
 export const createSurcharge = async (data: Partial<SurchargeRule>): Promise<SurchargeRule> => {
   return request<SurchargeRule>('/api/v1/surcharges', {
     method: 'POST',
-    body: JSON.stringify(data),
+    body: toRequestBody(data),
   });
 };
 
 export const updateSurcharge = async (id: number, data: Partial<SurchargeRule>): Promise<SurchargeRule> => {
   return request<SurchargeRule>(`/api/v1/surcharges/${id}`, {
     method: 'PUT',
-    body: JSON.stringify(data),
+    body: toRequestBody(data),
   });
 };
 

@@ -3,6 +3,9 @@ import type { ResolvedSurcharge } from '@/api/surchargeApi';
 
 type AppliedSurcharges = NonNullable<CostBreakdown['appliedSurcharges']>;
 
+/** A freshly calculated line; only saved quotes can lack the billed amount. */
+type CalculatedSurcharges = Array<AppliedSurcharges[number] & { appliedAmount: number }>;
+
 export interface SystemSurchargeResult {
   total: number;
   /**
@@ -10,8 +13,20 @@ export interface SystemSurchargeResult {
    * optional and consumers (PDF, detail modal, saved-quote payload) distinguish
    * "no surcharge section" from "an empty one".
    */
-  applied?: AppliedSurcharges;
+  applied?: CalculatedSurcharges;
 }
+
+/**
+ * Rate suffix and billed KRW of one surcharge line, for screens and PDFs that also
+ * show saved quotes. Older saved quotes have no `appliedAmount`: their `amount` is the
+ * billed KRW and the declared rate is unknown, so no suffix is shown.
+ */
+export const describeSurchargeLine = (
+  s: AppliedSurcharges[number],
+): { rateSuffix: string; billedKrw: number } =>
+  s.appliedAmount === undefined
+    ? { rateSuffix: '', billedKrw: s.amount }
+    : { rateSuffix: s.chargeType === 'rate' ? ` (${s.amount}%)` : '', billedKrw: s.appliedAmount };
 
 /**
  * Resolves DB-driven surcharges (War Risk, PSS, EBS, …) against a carrier base rate.
@@ -27,7 +42,7 @@ export const computeSystemSurcharges = (
 ): SystemSurchargeResult => {
   if (!resolved || resolved.length === 0) return { total: 0 };
 
-  const applied: AppliedSurcharges = resolved.map((s) => ({
+  const applied: CalculatedSurcharges = resolved.map((s) => ({
     code: s.code,
     name: s.name,
     nameKo: s.nameKo ?? undefined,

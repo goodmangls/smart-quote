@@ -8,7 +8,7 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
   fixtures_data = JSON.parse(File.read(File.expand_path("../../../shared/test-fixtures/calculation-parity.json", __dir__)))
 
   # Inserts the database rows behind a fixture's resolvedSurcharges, plus rows
-  # that must not apply: another carrier, another country, inactive, expired.
+  # that must not apply: another carrier, country or zone, inactive, expired.
   def seed_surcharges(fixture)
     rules = fixture["surchargeRules"] or return
     carrier = fixture["input"]["overseasCarrier"]
@@ -18,12 +18,13 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
     rules.each do |rule|
       Surcharge.create!(
         code: rule["code"], name: rule["name"], name_ko: rule["nameKo"], carrier: rule["carrier"],
-        country_codes: rule["countryCodes"], charge_type: rule["chargeType"], amount: rule["amount"],
+        country_codes: rule["countryCodes"], zone: rule["zone"], charge_type: rule["chargeType"], amount: rule["amount"],
         effective_from: Date.current
       )
     end
     Surcharge.create!(**decoy, code: "X_CARRIER", carrier: carrier == "UPS" ? "DHL" : "UPS")
     Surcharge.create!(**decoy, code: "X_COUNTRY", country_codes: other_country)
+    Surcharge.new(**decoy, code: "X_ZONE", zone: "Z99").save!(validate: false) # a row from before validation
     Surcharge.create!(**decoy, code: "X_INACTIVE", is_active: false)
     Surcharge.create!(**decoy, code: "X_EXPIRED", effective_to: 1.day.ago.to_date)
     SurchargeResolver.invalidate_cache!
@@ -52,9 +53,11 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
       expect(result[:profitMargin]).to eq(expected.fetch("profitMargin"))
       expect(result[:totalQuoteAmountUSD]).to be_within(0.000001).of(expected.fetch("totalQuoteAmountUSD"))
       expect(result[:breakdown][:intlSystemSurcharge]).to eq(expected["intlSystemSurcharge"] || 0)
-      # The backend names the billed KRW `amount`; the frontend calls it `appliedAmount`.
-      expect(result[:breakdown][:appliedSurcharges].map { |s| { "code" => s[:code], "appliedAmount" => s[:amount] } })
+      expect(result[:breakdown][:appliedSurcharges].map { |s| { "code" => s[:code], "appliedAmount" => s[:appliedAmount] } })
         .to eq(expected["appliedSurcharges"] || [])
+      # `amount` stays the declared value (KRW or %), as on the frontend.
+      expect(result[:breakdown][:appliedSurcharges].map { |s| s[:amount] })
+        .to eq((fixture["input"]["resolvedSurcharges"] || []).map { |s| s["amount"] })
       expect(result[:breakdown][:intlSurge]).to eq(expected["intlSurge"]) if expected.key?("intlSurge")
     end
   end

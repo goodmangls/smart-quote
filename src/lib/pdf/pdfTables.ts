@@ -1,5 +1,6 @@
 import type { jsPDF } from 'jspdf';
 import { QuoteInput, QuoteResult, PackingType } from '@/types';
+import { describeSurchargeLine } from '@/features/quote/services/quoteSurcharges';
 import { applyPackingDimensions } from '../packing-utils';
 import { formatNum, formatNumDec } from '../format';
 import {
@@ -95,8 +96,8 @@ const buildSurchargeRows = (
 ): (string | number)[][] => {
   if (bd.appliedSurcharges && bd.appliedSurcharges.length > 0) {
     const rows: (string | number)[][] = bd.appliedSurcharges.map((s) => {
-      const suffix = s.chargeType === 'rate' ? ` (${s.amount}%)` : '';
-      return [`  ${s.name}${suffix}`, fmtAmt(s.appliedAmount)];
+      const { rateSuffix, billedKrw } = describeSurchargeLine(s);
+      return [`  ${s.name}${rateSuffix}`, fmtAmt(billedKrw)];
     });
     if ((bd.intlManualSurge ?? 0) > 0) rows.push(['  Manual Surge', fmtAmt(bd.intlManualSurge!)]);
     return rows;

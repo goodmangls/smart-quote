@@ -203,7 +203,7 @@ class QuoteCalculator
         intlManualSurge: @manual_surge_cost,
         intlSystemSurcharge: @system_surcharge_total,
         appliedSurcharges: @applied_surcharges.map { |s|
-          { code: s[:code], name: s[:name], nameKo: s[:name_ko], amount: s[:applied_amount], chargeType: s[:charge_type], sourceUrl: s[:source_url] }
+          { code: s[:code], name: s[:name], nameKo: s[:name_ko], amount: s[:amount], appliedAmount: s[:applied_amount], chargeType: s[:charge_type], sourceUrl: s[:source_url] }
         },
         pickupInSeoul: @pickup_in_seoul,
         destDuty: @dest_duty,

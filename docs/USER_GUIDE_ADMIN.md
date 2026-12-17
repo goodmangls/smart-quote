@@ -237,10 +237,13 @@ Full CRUD for carrier-specific surcharges.
 |-------|-------------|
 | Code | Unique surcharge code (e.g., `UPS_AHS`) |
 | Name / Name (KO) | English and Korean surcharge names |
-| Carrier | UPS, DHL, FedEx, or ALL |
-| Charge Type | Per-shipment, per-piece, or percentage |
+| Carrier | UPS, DHL, or All Carriers (All Carriers includes FedEx) |
+| Type | Fixed (KRW per shipment) or Rate (% of the base freight) |
 | Amount | Surcharge amount in KRW or % |
-| Active | Enable/disable toggle |
+| Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Needs a carrier, because zone numbers differ by carrier; each entry must be one of that carrier's zones. Saved as zone keys (`Z1/Asia` becomes `Z1`) |
+| Country Codes | Optional. Comma-separated, e.g. `IL, UA`. Empty = every country |
+| Active | Unticking it stops the surcharge and removes it from the list, as Delete does. Add the same code again to bring it back; it starts from blank fields, so fill in every value again |
+| Effective From / To | The surcharge applies from the first date to the last, both included. Empty end date = no end |
 
 ### Sub-Components
 
