@@ -236,7 +236,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 #### 미러가 실제로 보장하는 범위 (2026-09-19 점검)
 
-**두 구현을 잇는 계약은 `shared/test-fixtures/calculation-parity.json` 의 `expected` 블록 하나뿐이고, 그 블록에 적힌 항목만 단언한다**(`totalQuoteAmount` · `totalCostAmount` · `billableWeight` · `intlBase` · `carrierAddOnTotal` · `carrierAddOnCodes`, 그리고 2026-12-16 부터 `intlSystemSurcharge` · `intlSurge` · `appliedSurcharges`). 금액 parity 자체는 원 단위로 견고하다. 문제는 **결과의 나머지가 계약 밖**이라는 것이다. 아래는 전부 실측으로 확인했다 — ✅ 는 해결, 🔴·⚠️ 는 **아직 고치지 않은 것**이다.
+**두 구현을 잇는 계약은 `shared/test-fixtures/calculation-parity.json` 의 `expected` 블록 하나뿐이고, 그 블록에 적힌 항목만 단언한다**(`totalQuoteAmount` · `totalCostAmount` · `billableWeight` · `intlBase` · `carrierAddOnTotal` · `carrierAddOnCodes`, 2026-12-16 부터 `intlSystemSurcharge` · `intlSurge` · `appliedSurcharges`, 2026-12-17 부터 `profitAmount` · `profitMargin` · `totalQuoteAmountUSD`). 금액 parity 자체는 원 단위로 견고하다. 문제는 **결과의 나머지가 계약 밖**이라는 것이다. 아래는 전부 실측으로 확인했다 — ✅ 는 해결, 🔴·⚠️ 는 **아직 고치지 않은 것**이다.
 
 - ✅ **DB 시스템 부가요금(War Risk·PSS·EBS) 금액 대조 (2026-12-16).** `resolvedSurcharges` 픽스처가 세 캐리어 모두에 있다. 같은 픽스처의 `surchargeRules` 는 그 뒤의 DB 행이다 — Ruby 스펙이 이를 넣고 `SurchargeResolver` 가 같은 목록을 찾아내는지까지 단언한다(다른 캐리어·다른 국가·비활성·만료 행은 빠져야 한다). 부가요금 픽스처를 추가할 때 둘을 함께 적고, 행은 `code` 순으로 둘 것(서버 정렬 순서).
 - 🔴 **존을 지정한 부가요금은 화면과 서버가 반대로 계산한다 (2026-12-16 실측).** 화면(`useSurcharges`)은 존을 보내지 않아 **모든 국가**에 더하고, 서버는 저장된 `Z5` 를 라벨 `Z5/Americas` 와 비교해 **어디에도 더하지 않는다.** 관리자 폼의 안내 문구(`Z1,Z2 or empty`)와 달리 쉼표 목록도 지원하지 않는다. 고치기 전에는 존 칸을 비워 둘 것. 위 픽스처는 캐리어·국가 조건만 보장한다.
@@ -244,7 +244,8 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 - 🔴 **관리자 부가요금 폼의 저장이 서버 형식과 맞지 않는다 (2026-12-16 요청 스펙으로 실측).** `SurchargeManagementWidget` 은 `chargeType`·`effectiveFrom`·`countryCodes` 로 보내는데 `surcharges_controller` 는 snake_case 만 permit 한다. 신규 등록은 `Effective from can't be blank` 422, 수정은 200 이지만 요금 유형·국가·종료일이 **조용히 무시된다.**
 - ✅ **요율 조회 실패 시 양쪽 모두 거부한다 (2026-12-16).** `carrierRateEngine.ts` 는 throw, `*_cost.rb` 는 `Calculators::RateNotFoundError` → API `422 RATE_NOT_FOUND`(계산·저장·파트너 API 모두, 저장 안 함, 오류 로그 남김). 전엔 Ruby 가 `0` 을 반환해 국제구간 0원으로 저장될 수 있었다. `carrier_cost_spec.rb` 가 모든 존 × 경계 중량에 요율이 있음을 단언하므로, 존 맵에 국가를 추가하고 요율 행을 빠뜨리면 테스트가 실패한다.
 - ✅ **`transitTime` 정합 (2026-11-30 해결).** 전엔 FE 히어로(UPS 2-4)·비교 열(UPS 2-5)·BE 저장값(DHL 3-7)이 서로 달랐다. 이제 3사 모두 **2-4 영업일**(사업 결정)이고, 계약은 `shared/test-fixtures/transit-days.json` 하나다 — FE `carrier_metadata.ts`·`rates.ts TRANSIT_TIMES` 는 `src/config/__tests__/transitDays.test.ts`, BE `Constants::Rates::TRANSIT_DAYS` 와 3개 계산기는 `spec/lib/transit_days_parity_spec.rb` 가 단언한다. 소요일을 바꾸면 픽스처·TS·RB 를 함께 고칠 것. Fastest 배지는 소요 범위가 **단독 최선일 때만** 붙는다(동률이면 없음, `carrierRanker.ts`).
-- ⚠️ **`profitAmount`·`profitMargin`·`totalQuoteAmountUSD` 는 양쪽을 대조하지 않는다.** FE 스냅샷만 있고 Ruby 와 비교하는 장치가 없다.
+- ✅ **`profitAmount`·`profitMargin`·`totalQuoteAmountUSD` 대조 (2026-12-17).** 모든 픽스처의 `expected` 에 세 값이 있고 FE·Ruby 가 같은 숫자를 단언한다(빠진 픽스처가 있으면 FE 가드 테스트와 Ruby `fetch` 가 실패). 기존 픽스처가 거치지 않던 분기도 픽스처로 잡았다 — 마진 상한 80% 적용(`ups_us_margin_above_cap_clamped`, 입력 95), 마진 미입력 → 15%(`dhl_sg_margin_omitted_defaults_15`). FSC·환율 미입력 분기는 **일부러 픽스처로 만들지 않았다** — 기본 FSC 는 매주, 기준환율은 `/fx-update` 때마다 상수만 바뀌어 기대값이 그때마다 깨진다. 기준환율 상수의 TS↔RB 일치는 `tariffParity.test.ts` 가 따로 본다.
+- ⚠️ **소수 셋째 자리 마진은 `profitMargin` 반올림이 갈린다 (2026-12-17 실측, 미수정).** FE 는 `Math.round(m * 100) / 100`, Ruby 는 `m.round(2)` 다. `1.005` 를 넣으면 FE 는 `1`, Ruby 는 `1.01`(저장값 `profit_margin` 도 1.01). 금액(`profitAmount`·총액)은 반올림 전 마진으로 계산해 같다. 입력칸은 `step='0.1'` 이라 보통 안 나오지만 직접 타이핑하거나 파트너 API 로 들어오면 도달한다. 그래서 이 경우는 픽스처에 넣지 않았다.
 
 #### Ruby 는 TS 가 공유 모듈로 뽑아낸 것을 캐리어별로 복사해 뒀다
 
