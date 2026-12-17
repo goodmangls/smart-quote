@@ -63,6 +63,12 @@ RSpec.describe Surcharge do
       expect(surcharge.matches_zone?("Z2/Japan")).to be(false)
       expect(surcharge.matches_zone?("Z2/JP-VN")).to be(false)
     end
+
+    it "compares an old carrier-less rule as typed, without case folding or splitting" do
+      expect(legacy_surcharge(code: "LOWER", zone: "z2/japan").matches_zone?("Z2/Japan")).to be(false)
+      expect(legacy_surcharge(code: "LIST", zone: "Z2,Z3").matches_zone?("Z2")).to be(false)
+      expect(legacy_surcharge(code: "EXACT", zone: "Z2/Japan").matches_zone?("Z2/Japan")).to be(true)
+    end
   end
 
   describe "zone validation" do

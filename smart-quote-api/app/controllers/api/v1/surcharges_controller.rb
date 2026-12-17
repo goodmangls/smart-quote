@@ -7,10 +7,6 @@ module Api
       before_action :require_admin!, except: [ :resolve ]
       before_action :set_surcharge, only: [ :update, :destroy ]
 
-      NEW_SURCHARGE_DEFAULTS = Surcharge.column_defaults
-                                        .except("id", "code", "created_at", "updated_at")
-                                        .merge("effective_from" => nil).freeze
-
       # GET /api/v1/surcharges
       def index
         surcharges = Surcharge.where(is_active: true).by_code
@@ -22,15 +18,21 @@ module Api
         # Codes are unique and inactive rows are not listed, so adding the code of
         # a deactivated surcharge brings that row back, starting from the values a
         # new surcharge gets so nothing the request leaves out survives.
-        surcharge = Surcharge.find_or_initialize_by(code: surcharge_params[:code], is_active: false)
-        if surcharge.persisted?
-          surcharge.assign_attributes(NEW_SURCHARGE_DEFAULTS)
-          surcharge.revived = true
+        # The row lock makes a second request for the same code wait, then find no
+        # inactive row and fail as a duplicate instead of overwriting the first.
+        surcharge = nil
+        saved = Surcharge.transaction do
+          surcharge = Surcharge.lock.find_or_initialize_by(code: surcharge_params[:code], is_active: false)
+          if surcharge.persisted?
+            surcharge.assign_attributes(new_surcharge_defaults)
+            surcharge.revived = true
+          end
+          surcharge.assign_attributes({ is_active: true }.merge(surcharge_params.to_h.symbolize_keys))
+          surcharge.created_by = current_user.email
+          surcharge.save
         end
-        surcharge.assign_attributes({ is_active: true }.merge(surcharge_params.to_h.symbolize_keys))
-        surcharge.created_by = current_user.email
 
-        if surcharge.save
+        if saved
           SurchargeResolver.invalidate_cache!
           track_surcharges_updated!
           audit_log!("surcharge.created", surcharge)
@@ -92,6 +94,13 @@ module Api
       def validation_error(surcharge)
         messages = surcharge.errors.full_messages
         { error: { code: "VALIDATION_ERROR", message: messages.to_sentence, messages: messages } }
+      end
+
+      # Read per request, not at load time, so booting never needs the database.
+      def new_surcharge_defaults
+        Surcharge.column_defaults
+                 .except("id", "code", "created_at", "updated_at")
+                 .merge("effective_from" => nil)
       end
 
       def surcharge_params

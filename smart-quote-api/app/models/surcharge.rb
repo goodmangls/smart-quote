@@ -41,16 +41,16 @@ class Surcharge < ApplicationRecord
   # Check if this surcharge matches a given zone label ("Z5/Americas") or rate
   # key ("Z5"). The rule is a comma-separated list; only a blank one means every
   # zone. A rule with a carrier is read by rate key, so "Z1" also matches DHL's
-  # "Z1/Asia (S.China=CN)". An old carrier-less rule matches its exact text alone,
-  # as it did before zones were validated, because zone numbers differ by carrier
-  # (Z2 is Japan for DHL, Japan and Vietnam for UPS).
+  # "Z1/Asia (S.China=CN)". An old carrier-less rule matches its text exactly as
+  # typed, with no case folding or list splitting, as it did before zones were
+  # validated, because zone numbers differ by carrier (Z2 is Japan for DHL,
+  # Japan and Vietnam for UPS).
   def matches_zone?(zone)
     return true if self.zone.blank?
+    return self.zone == zone.to_s if carrier.blank?
 
-    label = zone.to_s.strip.upcase
-    zone_entries.any? do |entry|
-      carrier.blank? ? entry == label : zone_key(entry) == zone_key(label)
-    end
+    key = zone_key(zone.to_s.strip.upcase)
+    zone_entries.any? { |entry| zone_key(entry) == key }
   end
 
   # Set when an inactive row is reused for a re-added code, so it is checked like
