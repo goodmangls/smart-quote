@@ -27,19 +27,16 @@ module Calculators
 
       @items.each_with_index do |item, index|
         # item is likely a hash or object. Assuming hash from JSON.
-        l = item[:length].to_f
-        w = item[:width].to_f
-        h = item[:height].to_f
-        weight = item[:weight].to_f
         quantity = item[:quantity].to_i
 
-        # Packing impact
-        if @packing_type != "NONE"
-          l += 10
-          w += 10
-          h += 15
-          weight = weight * PACKING_WEIGHT_BUFFER + PACKING_WEIGHT_ADDITION
+        # Packed size and weight come from the helper the add-on mirrors use, so
+        # billable weight and add-on thresholds see the same box (FE shares
+        # applyPackingDimensions the same way).
+        packed = CarrierAddonSupport.packed_dimensions(item, @packing_type)
+        l, w, h, weight = packed.values_at(:l, :w, :h, :weight)
 
+        # Packing cost
+        if @packing_type != "NONE"
           surface_area_m2 = (2 * (l*w + l*h + w*h)) / 10000.0
           packing_material_cost += surface_area_m2 * PACKING_MATERIAL_BASE_COST * quantity
           labor_per_item = @packing_type == "VACUUM" ? PACKING_LABOR_UNIT_COST * 1.5 : PACKING_LABOR_UNIT_COST
