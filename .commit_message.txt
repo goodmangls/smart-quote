@@ -1,1 +1,1 @@
-🐛 Refuse to run the golden script unless the connected database is a test database
+♻️ Move margin, FSC and rounding into Calculators::QuotePricing and round profitMargin the frontend way

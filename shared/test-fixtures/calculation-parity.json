@@ -1669,6 +1669,83 @@
         "profitMargin": 15,
         "totalQuoteAmountUSD": 308.2307692307692
       }
+    },
+    {
+      "name": "ups_us_margin_three_decimals_rounds_like_frontend",
+      "note": "profitMargin is rounded the frontend way, Math.round(m * 100) / 100, on both sides.",
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "US",
+        "destinationZip": "10001",
+        "incoterm": "DAP",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 40,
+            "width": 30,
+            "height": 20,
+            "weight": 7.3,
+            "quantity": 1
+          }
+        ],
+        "marginPercent": 1.005,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 30,
+        "overseasCarrier": "UPS"
+      },
+      "expected": {
+        "totalQuoteAmount": 196100,
+        "totalCostAmount": 194206,
+        "billableWeight": 7.3,
+        "intlBase": 140828,
+        "carrierAddOnTotal": 11130,
+        "carrierAddOnCodes": [
+          "IHF",
+          "SGF"
+        ],
+        "profitAmount": 1415.3213999999862,
+        "profitMargin": 1,
+        "totalQuoteAmountUSD": 140.07142857142858
+      }
+    },
+    {
+      "name": "dhl_sg_margin_three_decimals_rounds_like_frontend",
+      "note": "profitMargin is rounded the frontend way, Math.round(m * 100) / 100, on both sides.",
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "SG",
+        "destinationZip": "018956",
+        "incoterm": "DAP",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 40,
+            "width": 30,
+            "height": 20,
+            "weight": 7.3,
+            "quantity": 1
+          }
+        ],
+        "marginPercent": 1.015,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 30,
+        "overseasCarrier": "DHL"
+      },
+      "expected": {
+        "totalQuoteAmount": 132700,
+        "totalCostAmount": 131305,
+        "billableWeight": 7.3,
+        "intlBase": 101004,
+        "carrierAddOnTotal": 0,
+        "carrierAddOnCodes": [],
+        "profitAmount": 1025.1906000000163,
+        "profitMargin": 1.01,
+        "totalQuoteAmountUSD": 94.78571428571429
+      }
     }
   ],
   "note_expected": "Fixtures carrying an `expected` block are asserted to the KRW on BOTH sides. The older fixtures have no `expected` and are structural-only — a shared input file alone does not make the two implementations agree, which is how a 5% UPS gap went unnoticed.",
