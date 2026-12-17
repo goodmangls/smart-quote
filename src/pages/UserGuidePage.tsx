@@ -190,32 +190,32 @@ const UserGuidePage: React.FC = () => {
           {/* Section-specific visual diagrams */}
           {key === 'dashboard' && (
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-              <DashboardLayoutDiagram lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+              <DashboardLayoutDiagram lang={language} />
             </div>
           )}
           {key === 'quoteCalculator' && (
             <>
               <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-                <QuoteFlowDiagram lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+                <QuoteFlowDiagram lang={language} />
               </div>
               <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-                <VolWeightFormula lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+                <VolWeightFormula lang={language} />
               </div>
             </>
           )}
           {key === 'savingQuotes' && (
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-              <QuoteSaveFlowDiagram lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+              <QuoteSaveFlowDiagram lang={language} />
             </div>
           )}
           {key === 'adminOverview' && (
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-              <CarrierComparisonVisual lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+              <CarrierComparisonVisual lang={language} />
             </div>
           )}
           {key === 'marginRules' && (
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-800/50">
-              <MarginPriorityDiagram lang={language as 'en' | 'ko' | 'cn' | 'ja'} />
+              <MarginPriorityDiagram lang={language} />
             </div>
           )}
 
@@ -225,10 +225,6 @@ const UserGuidePage: React.FC = () => {
               {renderTipBox(
                 language === 'ko'
                   ? '물류 네트워크(WCA, MPL, EAN, JCtrans) 가입 여부를 선택하면 맞춤형 서비스를 받을 수 있습니다.'
-                  : language === 'ja'
-                  ? '物流ネットワーク（WCA、MPL、EAN、JCtrans）の会員資格を選択すると、カスタマイズされたサービスを受けられます。'
-                  : language === 'cn'
-                  ? '选择您的物流网络会员身份（WCA、MPL、EAN、JCtrans）可获得定制化服务。'
                   : 'Selecting your freight network membership (WCA, MPL, EAN, JCtrans) enables customized services for your organization.'
               )}
             </div>
@@ -239,10 +235,6 @@ const UserGuidePage: React.FC = () => {
               {renderNoteBox(
                 language === 'ko'
                   ? '부피중량은 L x W x H / 5000으로 자동 계산됩니다. 실중량과 부피중량 중 큰 값이 적용됩니다.'
-                  : language === 'ja'
-                  ? '容積重量はL x W x H / 5000で自動計算されます。実重量と容積重量の大きい方が適用されます。'
-                  : language === 'cn'
-                  ? '体积重量按 L x W x H / 5000自动计算。实际重量和体积重量中较大值将被采用。'
                   : 'Volumetric weight is auto-calculated as L x W x H / 5000. The greater of actual vs volumetric weight is used.'
               )}
             </div>
@@ -253,10 +245,6 @@ const UserGuidePage: React.FC = () => {
               {renderTipBox(
                 language === 'ko'
                   ? '견적 참조번호(SQ-YYYY-NNNN)를 고객에게 전달하면 추후 조회가 용이합니다.'
-                  : language === 'ja'
-                  ? '見積もり参照番号（SQ-YYYY-NNNN）を顧客に伝えると、後の照会が容易になります。'
-                  : language === 'cn'
-                  ? '将报价参考编号（SQ-YYYY-NNNN）提供给客户，便于后续查询。'
                   : 'Share the quote reference number (SQ-YYYY-NNNN) with your customer for easy future lookup.'
               )}
             </div>
@@ -267,10 +255,6 @@ const UserGuidePage: React.FC = () => {
               {renderNoteBox(
                 language === 'ko'
                   ? 'P100이 최고 우선순위입니다. 특정 사용자에 대한 고정 마진이 필요하면 P100 규칙을 생성하세요.'
-                  : language === 'ja'
-                  ? 'P100が最高優先順位です。特定ユーザーに固定マージンが必要な場合はP100ルールを作成してください。'
-                  : language === 'cn'
-                  ? 'P100具有最高优先级。如需为特定用户设置固定利润，请创建P100规则。'
                   : 'P100 has the highest priority. Create a P100 rule when you need a fixed margin for a specific user.'
               )}
             </div>

@@ -58,7 +58,7 @@ bundle exec rspec spec/requests/api/v1/quotes_spec.rb
       noticeApi.ts             # Company announcements
     types.ts                   # Core TypeScript types & enums (QuoteInput, QuoteResult, Incoterm, etc.)
     types/dashboard.ts         # Dashboard types (ExchangeRate, PortWeather, LogisticsNews)
-    i18n/translations.ts       # 4-language dictionary (en/ko/cn/ja, 390+ keys)
+    i18n/translations.ts       # 2-language dictionary (en/ko, 390+ keys; ja/cn dropped 2026-12-17)
     config/                    # Rate tables, business rules, UI constants
       ups_tariff.ts            # UPS Z1-Z10 rate tables (synced with backend)
       dhl_tariff.ts            # DHL Z1-Z8 rate tables (synced with backend)

@@ -12,8 +12,6 @@ import { markSignedOut } from '@/pages/loginRedirect';
 const LANGUAGES = [
   { code: 'en' as const, label: 'English', flag: '🇺🇸' },
   { code: 'ko' as const, label: '한국어', flag: '🇰🇷' },
-  { code: 'ja' as const, label: '日本語', flag: '🇯🇵' },
-  { code: 'cn' as const, label: '中文', flag: '🇨🇳' },
 ];
 
 export const Header: React.FC = () => {

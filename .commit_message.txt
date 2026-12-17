@@ -1,1 +1,1 @@
-✅ Check profit, margin and USD amounts against the backend in every parity fixture
+🌐 Drop Japanese and Chinese UI languages; saved ja/cn preference falls back to English

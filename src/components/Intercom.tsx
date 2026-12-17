@@ -21,14 +21,12 @@ const FORCED_INTERCOM_LANGUAGE: string | null = 'en';
 /**
  * Map our in-app language codes to Intercom Messenger `language_override` codes.
  * Kept for when we re-enable multi-language Messenger (set FORCED_INTERCOM_LANGUAGE
- * to `null` to activate). Intercom uses IETF tags; our `cn` maps to `zh-CN`.
+ * to `null` to activate). Intercom uses IETF tags.
  * @see https://www.intercom.com/help/en/articles/180-localize-intercom-to-work-with-multiple-languages
  */
 const INTERCOM_LANG_MAP: Record<Language, string> = {
   en: 'en',
   ko: 'ko',
-  ja: 'ja',
-  cn: 'zh-CN',
 };
 
 function resolveIntercomLanguage(language: Language): string {

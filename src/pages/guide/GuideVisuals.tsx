@@ -19,7 +19,7 @@ import {
   Ship,
 } from 'lucide-react';
 
-type Lang = 'en' | 'ko' | 'cn' | 'ja';
+type Lang = 'en' | 'ko';
 
 interface VisualProps {
   lang: Lang;
@@ -34,23 +34,23 @@ const t = (dict: Record<Lang, string>, lang: Lang) => dict[lang] || dict.en;
 export const QuoteFlowDiagram: React.FC<VisualProps> = ({ lang }) => {
   const steps = [
     {
-      label: { en: 'Route Setup', ko: '경로 설정', cn: '路线设置', ja: 'ルート設定' },
+      label: { en: 'Route Setup', ko: '경로 설정' },
       icon: <Truck className="w-5 h-5" />,
     },
     {
-      label: { en: 'Cargo Input', ko: '화물 입력', cn: '货物输入', ja: '貨物入力' },
+      label: { en: 'Cargo Input', ko: '화물 입력' },
       icon: <Package className="w-5 h-5" />,
     },
     {
-      label: { en: 'Auto Calculate', ko: '자동 계산', cn: '自动计算', ja: '自動計算' },
+      label: { en: 'Auto Calculate', ko: '자동 계산' },
       icon: <Calculator className="w-5 h-5" />,
     },
     {
-      label: { en: 'View Results', ko: '결과 확인', cn: '查看结果', ja: '結果確認' },
+      label: { en: 'View Results', ko: '결과 확인' },
       icon: <BarChart3 className="w-5 h-5" />,
     },
     {
-      label: { en: 'Save / PDF', ko: '저장 / PDF', cn: '保存 / PDF', ja: '保存 / PDF' },
+      label: { en: 'Save / PDF', ko: '저장 / PDF' },
       icon: <FileText className="w-5 h-5" />,
     },
   ];
@@ -86,13 +86,13 @@ export const QuoteFlowDiagram: React.FC<VisualProps> = ({ lang }) => {
    ═══════════════════════════════════════════ */
 export const DashboardLayoutDiagram: React.FC<VisualProps> = ({ lang }) => {
   const labels = {
-    recentQuotes: { en: 'Recent Quotes', ko: '최근 견적', cn: '最近报价', ja: '最近の見積' },
-    weather: { en: 'Weather', ko: '날씨', cn: '天气', ja: '天気' },
-    news: { en: 'News', ko: '뉴스', cn: '新闻', ja: 'ニュース' },
-    exchange: { en: 'Exchange Rates', ko: '환율', cn: '汇率', ja: '為替レート' },
-    calculator: { en: 'Currency Calc', ko: '환율 계산기', cn: '汇率计算器', ja: '通貨計算機' },
-    mainArea: { en: 'Main Area (2/3)', ko: '메인 영역 (2/3)', cn: '主区域 (2/3)', ja: 'メインエリア (2/3)' },
-    sidebar: { en: 'Sidebar (1/3)', ko: '사이드바 (1/3)', cn: '侧栏 (1/3)', ja: 'サイドバー (1/3)' },
+    recentQuotes: { en: 'Recent Quotes', ko: '최근 견적' },
+    weather: { en: 'Weather', ko: '날씨' },
+    news: { en: 'News', ko: '뉴스' },
+    exchange: { en: 'Exchange Rates', ko: '환율' },
+    calculator: { en: 'Currency Calc', ko: '환율 계산기' },
+    mainArea: { en: 'Main Area (2/3)', ko: '메인 영역 (2/3)' },
+    sidebar: { en: 'Sidebar (1/3)', ko: '사이드바 (1/3)' },
   };
 
   return (
@@ -160,16 +160,16 @@ export const DashboardLayoutDiagram: React.FC<VisualProps> = ({ lang }) => {
    ═══════════════════════════════════════════ */
 export const CarrierComparisonVisual: React.FC<VisualProps> = ({ lang }) => {
   const labels = {
-    zones: { en: 'Zones', ko: '존', cn: '区域', ja: 'ゾーン' },
-    type: { en: 'Type', ko: '유형', cn: '类型', ja: '種類' },
-    tier: { en: 'Tier', ko: '등급', cn: '等级', ja: '等級' },
-    global: { en: 'Global', ko: '글로벌', cn: '全球', ja: 'グローバル' },
-    express: { en: 'Express', ko: '특송', cn: '快递', ja: 'エクスプレス' },
-    perCountry: { en: 'Per-country', ko: '국가별', cn: '按国家', ja: '国別' },
-    cnVnOnly: { en: 'CN/VN only', ko: 'CN/VN 전용', cn: '仅限CN/VN', ja: 'CN/VNのみ' },
-    standard: { en: 'Standard', ko: '표준', cn: '标准', ja: '標準' },
-    premium: { en: 'Premium', ko: '프리미엄', cn: '高级', ja: 'プレミアム' },
-    economy: { en: 'Economy', ko: '이코노미', cn: '经济', ja: 'エコノミー' },
+    zones: { en: 'Zones', ko: '존' },
+    type: { en: 'Type', ko: '유형' },
+    tier: { en: 'Tier', ko: '등급' },
+    global: { en: 'Global', ko: '글로벌' },
+    express: { en: 'Express', ko: '특송' },
+    perCountry: { en: 'Per-country', ko: '국가별' },
+    cnVnOnly: { en: 'CN/VN only', ko: 'CN/VN 전용' },
+    standard: { en: 'Standard', ko: '표준' },
+    premium: { en: 'Premium', ko: '프리미엄' },
+    economy: { en: 'Economy', ko: '이코노미' },
   };
 
   const carriers = [
@@ -233,37 +233,37 @@ export const MarginPriorityDiagram: React.FC<VisualProps> = ({ lang }) => {
   const levels = [
     {
       code: 'P100',
-      label: { en: 'Per-user flat', ko: '사용자별 고정', cn: '用户固定', ja: 'ユーザー固定' },
+      label: { en: 'Per-user flat', ko: '사용자별 고정' },
       color: 'bg-red-500 dark:bg-red-600',
       textColor: 'text-white',
       width: 'w-[45%]',
     },
     {
       code: 'P90',
-      label: { en: 'Per-user weight', ko: '사용자별 중량', cn: '用户重量', ja: 'ユーザー重量' },
+      label: { en: 'Per-user weight', ko: '사용자별 중량' },
       color: 'bg-orange-400 dark:bg-orange-500',
       textColor: 'text-white',
       width: 'w-[60%]',
     },
     {
       code: 'P50',
-      label: { en: 'Nationality', ko: '국적별', cn: '国籍', ja: '国籍別' },
+      label: { en: 'Nationality', ko: '국적별' },
       color: 'bg-amber-300 dark:bg-amber-500',
       textColor: 'text-amber-900 dark:text-white',
       width: 'w-[75%]',
     },
     {
       code: 'P0',
-      label: { en: 'Default', ko: '기본값', cn: '默认', ja: 'デフォルト' },
+      label: { en: 'Default', ko: '기본값' },
       color: 'bg-gray-300 dark:bg-gray-600',
       textColor: 'text-gray-700 dark:text-gray-200',
       width: 'w-full',
     },
   ];
 
-  const priorityLabel = { en: 'Priority', ko: '우선순위', cn: '优先级', ja: '優先順位' };
-  const highLabel = { en: 'High', ko: '높음', cn: '高', ja: '高' };
-  const lowLabel = { en: 'Low', ko: '낮음', cn: '低', ja: '低' };
+  const priorityLabel = { en: 'Priority', ko: '우선순위' };
+  const highLabel = { en: 'High', ko: '높음' };
+  const lowLabel = { en: 'Low', ko: '낮음' };
 
   return (
     <div className="py-2">
@@ -298,8 +298,6 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
   const volWeightLabel = {
     en: 'Volumetric Weight',
     ko: '부피중량',
-    cn: '体积重量',
-    ja: '容積重量',
   };
 
   return (
@@ -360,8 +358,8 @@ export const VolWeightFormula: React.FC<VisualProps> = ({ lang }) => {
    6. IncotermsVisual
    ═══════════════════════════════════════════ */
 export const IncotermsVisual: React.FC<VisualProps> = ({ lang }) => {
-  const sellerLabel = { en: 'Seller', ko: '매도인', cn: '卖方', ja: '売主' };
-  const buyerLabel = { en: 'Buyer', ko: '매수인', cn: '买方', ja: '買主' };
+  const sellerLabel = { en: 'Seller', ko: '매도인' };
+  const buyerLabel = { en: 'Buyer', ko: '매수인' };
 
   const terms = [
     { code: 'EXW', sellerPct: 10 },
@@ -432,21 +430,21 @@ export const IncotermsVisual: React.FC<VisualProps> = ({ lang }) => {
 export const QuoteSaveFlowDiagram: React.FC<VisualProps> = ({ lang }) => {
   const steps = [
     {
-      label: { en: 'Save Quote', ko: '견적 저장', cn: '保存报价', ja: '見積保存' },
+      label: { en: 'Save Quote', ko: '견적 저장' },
       icon: <Save className="w-5 h-5" />,
     },
     {
-      label: { en: 'Add Notes', ko: '메모 추가', cn: '添加备注', ja: 'メモ追加' },
+      label: { en: 'Add Notes', ko: '메모 추가' },
       icon: <StickyNote className="w-5 h-5" />,
     },
     {
-      label: { en: 'SQ-YYYY-NNNN', ko: 'SQ-YYYY-NNNN', cn: 'SQ-YYYY-NNNN', ja: 'SQ-YYYY-NNNN' },
+      label: { en: 'SQ-YYYY-NNNN', ko: 'SQ-YYYY-NNNN' },
       icon: <Hash className="w-5 h-5" />,
     },
     {
-      label: { en: 'Slack Alert', ko: 'Slack 알림', cn: 'Slack 通知', ja: 'Slack通知' },
+      label: { en: 'Slack Alert', ko: 'Slack 알림' },
       icon: <Bell className="w-5 h-5" />,
-      note: { en: 'Member only', ko: 'Member 전용', cn: '仅限Member', ja: 'Memberのみ' },
+      note: { en: 'Member only', ko: 'Member 전용' },
     },
   ];
 

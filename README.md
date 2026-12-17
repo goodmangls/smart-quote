@@ -84,7 +84,7 @@ When a **Member** saves a quote, a Slack notification is automatically sent to t
 
 ### Internationalization (i18n)
 
-- 4 languages: English, Korean, Chinese, Japanese
+- 2 languages: English, Korean
 - Context-based language switching with localStorage persistence
 - 390+ translation keys covering all UI strings
 
@@ -134,7 +134,7 @@ When a **Member** saves a quote, a Slack notification is automatically sent to t
   src/
     api/                       # API clients (apiClient, quoteApi, marginRuleApi, exchangeRateApi, weatherApi, noticeApi)
     types.ts                   # Core TypeScript types & enums
-    i18n/translations.ts       # 4-language translation dictionary (en/ko/cn/ja)
+    i18n/translations.ts       # 2-language translation dictionary (en/ko)
     config/                    # Rate tables, business rules, shared utilities
       ups_zones.ts / dhl_zones.ts / fedex_zones.ts  # Config-driven zone mappings (FedEx: letter zones A-Y; no fallback — unmapped → ZoneNotFoundError)
       ups_tariff.ts / dhl_tariff.ts / fedex_tariff.ts  # Rate tables (FedEx: IP + Envelope + Pak)
