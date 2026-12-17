@@ -10,7 +10,8 @@
 # Inputs: UPS/DHL/FEDEX x NON_DOCUMENT/DOCUMENT x every country in the UPS,
 # FedEx and DHL zone maps (plus "ZZ") x WEIGHTS x packing NONE/WOODEN_BOX/VACUUM
 # (DOCUMENT only unpacked, up to 5 kg, in a flat envelope so the document-only
-# rate rows are reached), then every parity fixture with its
+# rate rows are reached), then a pricing matrix (margin, FSC, exchange rate,
+# incoterm, add-ons, edited DB FSC row), then every parity fixture with its
 # surcharge rows. Errors are recorded by class, so a lookup that starts raising
 # shows up in the diff. Everything runs in a rolled-back transaction.
 require "json"
@@ -56,6 +57,29 @@ ActiveRecord::Base.transaction do
                  quantity: weight > 100 ? 2 : 1 } ]
     }.deep_stringify_keys)
   end
+
+  # Pricing matrix: margin, FSC, exchange rate, incoterm and the add-on inputs,
+  # so margin/FSC/rounding changes show up. FscRate.rates_hash seeds the
+  # default rows on first read, so the two passes are "seeded default rows"
+  # and "DHL row edited to 27.25"; the constant fallback is not reached here.
+  FscRate.delete_all
+  [ false, true ].each do |db_fsc|
+    # rates_hash seeds the defaults on first read, so update the DHL row in place.
+    FscRate.find_or_initialize_by(carrier: "DHL").update!(international: 27.25, domestic: 27.25, source: "manual") if db_fsc
+    %w[UPS DHL FEDEX].product([ nil, -5, 0, 1.005, 1.015, 9.99, 10, 15, 33.333, 80, 95 ],
+                              [ nil, 0, 30, 12.75 ], [ nil, 1385.5 ], %w[DAP DDP EXW FOB], [ false, true ])
+                     .each do |carrier, margin, fsc, fx, incoterm, extras|
+      input = {
+        originCountry: "KR", destinationCountry: "US", incoterm: incoterm, packingType: "NONE",
+        overseasCarrier: carrier, marginPercent: margin, exchangeRate: fx, fscPercent: fsc,
+        dutyTaxEstimate: incoterm == "DDP" ? 123_457 : 0,
+        manualSurgeCost: extras ? 4_321 : nil, pickupInSeoulCost: extras ? 55_000 : nil,
+        items: [ { id: "1", length: 40, width: 30, height: 20, weight: 7.3, quantity: 1 } ]
+      }.compact
+      run.call("pricing|#{db_fsc}|#{carrier}|#{margin}|#{fsc}|#{fx}|#{incoterm}|#{extras}", input.deep_stringify_keys)
+    end
+  end
+  FscRate.delete_all
 
   JSON.parse(File.read(FIXTURES))["fixtures"].each do |f|
     Surcharge.delete_all
