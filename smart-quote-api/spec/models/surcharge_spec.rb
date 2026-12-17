@@ -53,6 +53,16 @@ RSpec.describe Surcharge do
       expect(surcharge.matches_zone?("Z2/Japan")).to be(true)
       expect(surcharge.matches_zone?("Z2/JP-VN")).to be(false)
     end
+
+    # Before zones were validated a carrier-less rule matched only its exact text.
+    # Reading "Z2" by key would add it to DHL Japan and UPS Japan-Vietnam at once.
+    it "keeps an old carrier-less key rule to that exact value" do
+      surcharge = legacy_surcharge(zone: "Z2")
+
+      expect(surcharge.matches_zone?("Z2")).to be(true)
+      expect(surcharge.matches_zone?("Z2/Japan")).to be(false)
+      expect(surcharge.matches_zone?("Z2/JP-VN")).to be(false)
+    end
   end
 
   describe "zone validation" do

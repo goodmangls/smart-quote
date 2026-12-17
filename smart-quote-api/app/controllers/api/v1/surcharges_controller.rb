@@ -23,7 +23,10 @@ module Api
         # a deactivated surcharge brings that row back, starting from the values a
         # new surcharge gets so nothing the request leaves out survives.
         surcharge = Surcharge.find_or_initialize_by(code: surcharge_params[:code], is_active: false)
-        surcharge.assign_attributes(NEW_SURCHARGE_DEFAULTS) if surcharge.persisted?
+        if surcharge.persisted?
+          surcharge.assign_attributes(NEW_SURCHARGE_DEFAULTS)
+          surcharge.revived = true
+        end
         surcharge.assign_attributes({ is_active: true }.merge(surcharge_params.to_h.symbolize_keys))
         surcharge.created_by = current_user.email
 

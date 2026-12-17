@@ -1,1 +1,1 @@
-🐛 Recheck revived surcharge zones, reject malformed zone entries, let the server judge zone length
+🐛 Keep carrier-less legacy zone rules to exact match and recheck codes revived as inactive

@@ -41,28 +41,28 @@ class Surcharge < ApplicationRecord
   # Check if this surcharge matches a given zone label ("Z5/Americas") or rate
   # key ("Z5"). The rule is a comma-separated list; only a blank one means every
   # zone. A rule with a carrier is read by rate key, so "Z1" also matches DHL's
-  # "Z1/Asia (S.China=CN)". An old carrier-less entry written as a full label
-  # matches that label alone, because zone numbers differ by carrier (Z2 is Japan
-  # for DHL, Japan and Vietnam for UPS).
+  # "Z1/Asia (S.China=CN)". An old carrier-less rule matches its exact text alone,
+  # as it did before zones were validated, because zone numbers differ by carrier
+  # (Z2 is Japan for DHL, Japan and Vietnam for UPS).
   def matches_zone?(zone)
     return true if self.zone.blank?
 
     label = zone.to_s.strip.upcase
     zone_entries.any? do |entry|
-      if carrier.blank? && entry.include?("/")
-        entry == label
-      else
-        zone_key(entry) == zone_key(label)
-      end
+      carrier.blank? ? entry == label : zone_key(entry) == zone_key(label)
     end
   end
 
+  # Set when an inactive row is reused for a re-added code, so it is checked like
+  # a new rule even when no zone, carrier or status value changes.
+  attr_accessor :revived
+
   private
 
-  # Also on reactivation: a revived row already holds its old zone and carrier,
-  # so it must pass the same check as a new rule. Deactivating skips it.
+  # Also on reactivation or revival: such a row already holds its old zone and
+  # carrier, so it must pass the same check as a new rule. Deactivating skips it.
   def zone_rule_changed?
-    will_save_change_to_zone? || will_save_change_to_carrier? ||
+    revived || will_save_change_to_zone? || will_save_change_to_carrier? ||
       (is_active? && will_save_change_to_is_active?)
   end
 
