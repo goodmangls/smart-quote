@@ -1,1 +1,1 @@
-🐛 Keep zone labels exact, refuse long zone lists and revive deactivated surcharge codes
+🐛 Validate surcharge zones per carrier, match by rate key, reset revived codes, show 422 reasons

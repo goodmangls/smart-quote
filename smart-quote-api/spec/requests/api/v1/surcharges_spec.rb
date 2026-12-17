@@ -44,13 +44,21 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
     end
 
     it "keeps a rule stored as a zone label to the carrier that uses it" do
-      Surcharge.create!(valid_params.merge(code: "DHL_LABEL", carrier: nil, zone: "Z2/Japan"))
+      Surcharge.new(valid_params.merge(code: "DHL_LABEL", carrier: nil, zone: "Z2/Japan")).save!(validate: false)
       SurchargeResolver.invalidate_cache!
 
       codes = %w[DHL UPS].index_with do |carrier|
         SurchargeResolver.resolve(carrier: carrier, country: "JP").map { |s| s[:code] }
       end
       expect(codes).to eq("DHL" => [ "DHL_LABEL" ], "UPS" => [])
+    end
+
+    it "finds an old carrier label rule by an explicit rate key" do
+      Surcharge.new(valid_params.merge(code: "DHL_ASIA", carrier: "DHL", zone: "Z1/Asia")).save!(validate: false)
+      SurchargeResolver.invalidate_cache!
+
+      get "/api/v1/surcharges/resolve", params: { carrier: "DHL", country: "CN", zone: "Z1" }, headers: user_headers
+      expect(json["surcharges"].map { |s| s["code"] }).to eq([ "DHL_ASIA" ])
     end
 
     it "applies no zoned surcharge to a country outside the carrier's zone table" do
@@ -94,7 +102,8 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
     # Deactivated and deleted rows leave the admin list, so adding the code again
     # is the only way back.
     it "brings a deactivated code back with the new values" do
-      old = Surcharge.create!(valid_params.merge(is_active: false, zone: "Z5", amount: 1))
+      old = Surcharge.create!(valid_params.merge(is_active: false, zone: "Z5", amount: 1, name_ko: "옛",
+                                                  country_codes: "IL", effective_to: Date.current))
 
       expect {
         post "/api/v1/surcharges", params: valid_params.merge(zone: nil), headers: admin_headers, as: :json
@@ -102,6 +111,26 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
 
       expect(response).to have_http_status(:created)
       expect(old.reload).to have_attributes(is_active: true, zone: nil, amount: 4722)
+    end
+
+    # The old row is reused for the code only: nothing left out of the request survives.
+    it "starts a revived code from the defaults of a new surcharge" do
+      old = Surcharge.create!(valid_params.merge(is_active: false, zone: "Z5", name_ko: "옛", country_codes: "IL",
+                                                 effective_from: 1.year.ago.to_date, effective_to: 1.month.ago.to_date,
+                                                 source_url: "https://old.example"))
+
+      post "/api/v1/surcharges", params: valid_params, headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(old.reload).to have_attributes(zone: nil, name_ko: nil, country_codes: "", effective_to: nil,
+                                            source_url: nil, effective_from: Date.current)
+    end
+
+    it "explains a rejected zone in the error message the screen shows" do
+      post "/api/v1/surcharges", params: valid_params.merge(zone: "Z5,Z99"), headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(json["error"]["message"]).to include("Z99")
     end
 
     it "still rejects a code that is in use" do

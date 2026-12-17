@@ -1353,8 +1353,7 @@
           "chargeType": "rate",
           "amount": 7.25,
           "carrier": null,
-          "countryCodes": "",
-          "zone": "P"
+          "countryCodes": ""
         }
       ],
       "input": {

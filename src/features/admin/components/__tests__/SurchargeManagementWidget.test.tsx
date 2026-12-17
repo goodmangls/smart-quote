@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SurchargeManagementWidget } from '../SurchargeManagementWidget';
 import { createSurcharge } from '@/api/surchargeApi';
+import { ApiError } from '@/api/apiClient';
 
 const toast = vi.hoisted(() => vi.fn());
 vi.mock('@/components/ui/Toast', () => ({ useToast: () => ({ toast }) }));
@@ -33,6 +34,13 @@ describe('SurchargeManagementWidget zone input', () => {
     expect(screen.getByLabelText('Zone')).toHaveValue('Z1,Z2,Z3,Z4');
     expect(toast).toHaveBeenCalledWith('error', expect.stringContaining('10 characters'));
     expect(createSurcharge).not.toHaveBeenCalled();
+  });
+
+  it('shows why the server refused the surcharge', async () => {
+    vi.mocked(createSurcharge).mockRejectedValueOnce(new ApiError(422, 'Zone Z99 is not a UPS zone'));
+    submitWithZone('Z5,Z99');
+
+    await waitFor(() => expect(toast).toHaveBeenCalledWith('error', 'Zone Z99 is not a UPS zone'));
   });
 
   it('saves a list that fits', async () => {

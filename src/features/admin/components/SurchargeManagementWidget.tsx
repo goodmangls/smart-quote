@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import * as Sentry from '@/lib/errorReporting';
 import { Shield, RefreshCw, Plus, Loader2, AlertCircle } from 'lucide-react';
 import { getSurcharges, createSurcharge, updateSurcharge, deleteSurcharge, type SurchargeRule } from '@/api/surchargeApi';
+import { ApiError } from '@/api/apiClient';
 import { useToast } from '@/components/ui/Toast';
 import { SurchargeForm, SurchargeTable, SurchargeCarrierLinks, SurchargeNotice, EMPTY_FORM, ZONE_MAX_LENGTH } from './surcharge';
 import { headerAction } from './widgetHeaderAction';
@@ -92,8 +93,13 @@ export const SurchargeManagementWidget: React.FC = () => {
       cancelEdit();
       await fetchData();
     } catch (e) {
-      Sentry.captureException(e);
-      toast('error', 'Failed to save surcharge.');
+      // A 422 carries the server's reason, e.g. a zone the carrier does not have.
+      if (e instanceof ApiError && e.status === 422) {
+        toast('error', e.message);
+      } else {
+        Sentry.captureException(e);
+        toast('error', 'Failed to save surcharge.');
+      }
     } finally {
       setSaving(false);
     }

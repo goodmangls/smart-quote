@@ -7,6 +7,10 @@ module Api
       before_action :require_admin!, except: [ :resolve ]
       before_action :set_surcharge, only: [ :update, :destroy ]
 
+      NEW_SURCHARGE_DEFAULTS = Surcharge.column_defaults
+                                        .except("id", "code", "created_at", "updated_at")
+                                        .merge("effective_from" => nil).freeze
+
       # GET /api/v1/surcharges
       def index
         surcharges = Surcharge.where(is_active: true).by_code
@@ -16,8 +20,10 @@ module Api
       # POST /api/v1/surcharges
       def create
         # Codes are unique and inactive rows are not listed, so adding the code of
-        # a deactivated surcharge brings that row back.
+        # a deactivated surcharge brings that row back, starting from the values a
+        # new surcharge gets so nothing the request leaves out survives.
         surcharge = Surcharge.find_or_initialize_by(code: surcharge_params[:code], is_active: false)
+        surcharge.assign_attributes(NEW_SURCHARGE_DEFAULTS) if surcharge.persisted?
         surcharge.assign_attributes({ is_active: true }.merge(surcharge_params.to_h.symbolize_keys))
         surcharge.created_by = current_user.email
 
@@ -27,7 +33,7 @@ module Api
           audit_log!("surcharge.created", surcharge)
           render json: serialize(surcharge), status: :created
         else
-          render json: { error: { code: "VALIDATION_ERROR", messages: surcharge.errors.full_messages } },
+          render json: validation_error(surcharge),
                  status: :unprocessable_content
         end
       end
@@ -40,7 +46,7 @@ module Api
           audit_log!("surcharge.updated", @surcharge)
           render json: serialize(@surcharge)
         else
-          render json: { error: { code: "VALIDATION_ERROR", messages: @surcharge.errors.full_messages } },
+          render json: validation_error(@surcharge),
                  status: :unprocessable_content
         end
       end
@@ -77,6 +83,12 @@ module Api
 
       def track_surcharges_updated!
         Rails.cache.write("surcharges_updated_at", Time.current.iso8601, expires_in: 30.days)
+      end
+
+      # `message` is what the admin screen shows; `messages` keeps each reason.
+      def validation_error(surcharge)
+        messages = surcharge.errors.full_messages
+        { error: { code: "VALIDATION_ERROR", message: messages.to_sentence, messages: messages } }
       end
 
       def surcharge_params

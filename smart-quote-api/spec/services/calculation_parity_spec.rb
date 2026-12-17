@@ -24,7 +24,7 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
     end
     Surcharge.create!(**decoy, code: "X_CARRIER", carrier: carrier == "UPS" ? "DHL" : "UPS")
     Surcharge.create!(**decoy, code: "X_COUNTRY", country_codes: other_country)
-    Surcharge.create!(**decoy, code: "X_ZONE", zone: "Z99")
+    Surcharge.new(**decoy, code: "X_ZONE", zone: "Z99").save!(validate: false) # a row from before validation
     Surcharge.create!(**decoy, code: "X_INACTIVE", is_active: false)
     Surcharge.create!(**decoy, code: "X_EXPIRED", effective_to: 1.day.ago.to_date)
     SurchargeResolver.invalidate_cache!
