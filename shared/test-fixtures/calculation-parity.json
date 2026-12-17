@@ -36,7 +36,10 @@
           "AHS",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 98803.79999999993,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 908.7857142857143
       }
     },
     {
@@ -70,7 +73,10 @@
         "billableWeight": 5,
         "intlBase": 153482,
         "carrierAddOnTotal": 0,
-        "carrierAddOnCodes": []
+        "carrierAddOnCodes": [],
+        "profitAmount": 30696.399999999994,
+        "profitMargin": 20,
+        "totalQuoteAmountUSD": 204.14285714285714
       }
     },
     {
@@ -108,7 +114,10 @@
           "AHS",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 86184,
+        "profitMargin": 18,
+        "totalQuoteAmountUSD": 666.6428571428571
       }
     },
     {
@@ -141,7 +150,10 @@
         "billableWeight": 10,
         "intlBase": 114874,
         "carrierAddOnTotal": 0,
-        "carrierAddOnCodes": []
+        "carrierAddOnCodes": [],
+        "profitAmount": 17231.099999999977,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 122.71428571428571
       }
     },
     {
@@ -178,7 +190,10 @@
           "AHS",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 347010.2999999998,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 2649.5
       }
     },
     {
@@ -215,7 +230,10 @@
           "AHS",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 163447.5,
+        "profitMargin": 25,
+        "totalQuoteAmountUSD": 990.7857142857143
       }
     },
     {
@@ -248,7 +266,10 @@
         "billableWeight": 8,
         "intlBase": 201818,
         "carrierAddOnTotal": 0,
-        "carrierAddOnCodes": []
+        "carrierAddOnCodes": [],
+        "profitAmount": 0,
+        "profitMargin": 0,
+        "totalQuoteAmountUSD": 187.42857142857142
       }
     },
     {
@@ -296,7 +317,10 @@
           "DDP",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 118930.49999999988,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 1346.2857142857142
       }
     },
     {
@@ -329,7 +353,10 @@
         "billableWeight": 10.0,
         "intlBase": 163660,
         "carrierAddOnTotal": 0.0,
-        "carrierAddOnCodes": []
+        "carrierAddOnCodes": [],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 188.23076923076923
       }
     },
     {
@@ -364,7 +391,10 @@
         "carrierAddOnTotal": 3900.0,
         "carrierAddOnCodes": [
           "USI"
-        ]
+        ],
+        "profitAmount": 32770.49999999997,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 254.30769230769232
       }
     },
     {
@@ -399,7 +429,10 @@
         "carrierAddOnTotal": 46280.0,
         "carrierAddOnCodes": [
           "AHD"
-        ]
+        ],
+        "profitAmount": 35838,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 310.38461538461536
       }
     },
     {
@@ -434,7 +467,10 @@
         "carrierAddOnTotal": 46280.0,
         "carrierAddOnCodes": [
           "AHD"
-        ]
+        ],
+        "profitAmount": 31418.99999999997,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 276.53846153846155
       }
     },
     {
@@ -469,7 +505,10 @@
         "carrierAddOnTotal": 111800.0,
         "carrierAddOnCodes": [
           "OVR"
-        ]
+        ],
+        "profitAmount": 69052.5,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 615.4615384615385
       }
     },
     {
@@ -504,7 +543,10 @@
         "carrierAddOnTotal": 491660.0,
         "carrierAddOnCodes": [
           "UNA"
-        ]
+        ],
+        "profitAmount": 107414.99999999988,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 1201.7692307692307
       }
     },
     {
@@ -548,7 +590,10 @@
         "carrierAddOnCodes": [
           "AHW",
           "OVR"
-        ]
+        ],
+        "profitAmount": 110924.99999999988,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 972.0769230769231
       }
     },
     {
@@ -587,7 +632,10 @@
         "carrierAddOnCodes": [
           "DGA",
           "UNA"
-        ]
+        ],
+        "profitAmount": 140700,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 1692.923076923077
       }
     },
     {
@@ -626,7 +674,10 @@
         "carrierAddOnTotal": 197730.0,
         "carrierAddOnCodes": [
           "DGA"
-        ]
+        ],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 340.38461538461536
       }
     },
     {
@@ -662,7 +713,10 @@
         "carrierAddOnTotal": 5680.0,
         "carrierAddOnCodes": [
           "DVL"
-        ]
+        ],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 192.6153846153846
       }
     },
     {
@@ -697,7 +751,10 @@
         "carrierAddOnTotal": 46280.0,
         "carrierAddOnCodes": [
           "AHP"
-        ]
+        ],
+        "profitAmount": 34209,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 373.38461538461536
       }
     },
     {
@@ -805,7 +862,10 @@
         "carrierAddOnTotal": 129998.7,
         "carrierAddOnCodes": [
           "SPU"
-        ]
+        ],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 288.2307692307692
       }
     },
     {
@@ -910,7 +970,10 @@
         "carrierAddOnTotal": 104000.0,
         "carrierAddOnCodes": [
           "AHD"
-        ]
+        ],
+        "profitAmount": 69052.5,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 609.4615384615385
       }
     },
     {
@@ -1019,7 +1082,10 @@
         "carrierAddOnCodes": [
           "DGA",
           "OVR"
-        ]
+        ],
+        "profitAmount": 140700,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 1648.7692307692307
       }
     },
     {
@@ -1125,7 +1191,10 @@
         "billableWeight": 10.0,
         "intlBase": 218470,
         "carrierAddOnTotal": 0.0,
-        "carrierAddOnCodes": []
+        "carrierAddOnCodes": [],
+        "profitAmount": 32770.49999999997,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 251.30769230769232
       }
     },
     {
@@ -1163,7 +1232,10 @@
           "AHS",
           "IHF",
           "SGF"
-        ]
+        ],
+        "profitAmount": 98803.79999999993,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 729
       }
     },
     {
@@ -1252,7 +1324,10 @@
             "code": "PSS",
             "appliedAmount": 4501
           }
-        ]
+        ],
+        "profitAmount": 98803.79999999993,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 970.8571428571429
       }
     },
     {
@@ -1339,7 +1414,10 @@
             "code": "WAR",
             "appliedAmount": 15000
           }
-        ]
+        ],
+        "profitAmount": 30696.399999999994,
+        "profitMargin": 20,
+        "totalQuoteAmountUSD": 243.5
       }
     },
     {
@@ -1402,7 +1480,85 @@
             "code": "EBS",
             "appliedAmount": 11865
           }
-        ]
+        ],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 197.3846153846154
+      }
+    },
+    {
+      "name": "ups_us_margin_above_cap_clamped",
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "US",
+        "destinationZip": "10001",
+        "incoterm": "DAP",
+        "packingType": "WOODEN_BOX",
+        "items": [
+          {
+            "id": "1",
+            "length": 50,
+            "width": 40,
+            "height": 30,
+            "weight": 15,
+            "quantity": 2
+          }
+        ],
+        "marginPercent": 95,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 30,
+        "overseasCarrier": "UPS"
+      },
+      "expected": {
+        "totalQuoteAmount": 1828900,
+        "totalCostAmount": 1143826,
+        "billableWeight": 54,
+        "intlBase": 658692,
+        "carrierAddOnTotal": 109826,
+        "carrierAddOnCodes": [
+          "AHS",
+          "IHF",
+          "SGF"
+        ],
+        "profitAmount": 526953.6000000001,
+        "profitMargin": 80,
+        "totalQuoteAmountUSD": 1306.357142857143
+      }
+    },
+    {
+      "name": "dhl_sg_margin_omitted_defaults_15",
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "SG",
+        "destinationZip": "048619",
+        "incoterm": "DAP",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 20,
+            "width": 15,
+            "height": 10,
+            "weight": 2,
+            "quantity": 5
+          }
+        ],
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1400,
+        "fscPercent": 30,
+        "overseasCarrier": "DHL"
+      },
+      "expected": {
+        "totalQuoteAmount": 171800,
+        "totalCostAmount": 149336,
+        "billableWeight": 10,
+        "intlBase": 114874,
+        "carrierAddOnTotal": 0,
+        "carrierAddOnCodes": [],
+        "profitAmount": 17231.099999999977,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 122.71428571428571
       }
     }
   ],
