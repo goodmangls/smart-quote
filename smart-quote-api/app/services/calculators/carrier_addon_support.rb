@@ -5,9 +5,10 @@ module Calculators
   # FedexAddon). Each module mirrors its frontend counterpart; the pieces that
   # are carrier-independent live here so the mirrors cannot drift apart.
   module CarrierAddonSupport
-    # Mirrors the +10/+10/+15 cm and weight buffer applied inline in
-    # Calculators::ItemCost#call and applyPackingDimensions on the frontend.
-    # A divergence here silently shifts which packages trip add-on thresholds.
+    # The +10/+10/+15 cm and weight buffer of a packed box. Calculators::ItemCost
+    # (billable weight) and the add-on mirrors all read it from here, as the
+    # frontend shares applyPackingDimensions. A second copy would silently shift
+    # which packages trip add-on thresholds.
     PACKING_DIM_ADDITIONS = { length: 10, width: 10, height: 15 }.freeze
 
     module_function
@@ -43,6 +44,23 @@ module Calculators
         end
       end
       rate[:amount]
+    end
+
+    # The request's resolvedAddonRates for one carrier, normalized and keyed by
+    # code. Empty when the carrier has no DB rows, which means "use the
+    # hardcoded table" on both sides (useDb in the frontend calculators).
+    def db_rates_for(resolved_addon_rates, carrier)
+      Array(resolved_addon_rates)
+        .map { |r| normalize_db_rate(r) }
+        .select { |r| r[:carrier] == carrier }
+        .index_by { |r| r[:code] }
+    end
+
+    # Mirrors findRate in src/config/addon-utils.ts: with DB rows for the
+    # carrier, only the DB row counts (nil when that code is missing, no
+    # fallback); without them, the carrier's hardcoded row from the block.
+    def find_rate(code, db_rates)
+      db_rates.any? ? db_rates[code] : yield(code)
     end
 
     # Normalizes a resolvedAddonRates row (camelCase from the request or

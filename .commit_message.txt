@@ -1,1 +1,1 @@
-✅ Check profit, margin and USD amounts against the backend in every parity fixture
+🐛 Refuse to run the golden script unless the connected database is a test database

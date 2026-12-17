@@ -1558,6 +1558,117 @@
         "profitMargin": 15,
         "totalQuoteAmountUSD": 122.71428571428571
       }
+    },
+    {
+      "name": "fedex_db_percent_row_bills_minimum",
+      "input": {
+        "originCountry": "KR",
+        "destinationCountry": "JP",
+        "destinationZip": "100-0001",
+        "incoterm": "DAP",
+        "packingType": "NONE",
+        "items": [
+          {
+            "id": "1",
+            "length": 40,
+            "width": 30,
+            "height": 30,
+            "weight": 10,
+            "quantity": 1
+          }
+        ],
+        "marginPercent": 15,
+        "dutyTaxEstimate": 0,
+        "exchangeRate": 1300,
+        "fscPercent": 30,
+        "overseasCarrier": "FEDEX",
+        "resolvedAddonRates": [
+          {
+            "code": "SPU",
+            "carrier": "FEDEX",
+            "nameEn": "Saturday Pickup",
+            "nameKo": "토요일 픽업",
+            "chargeType": "calculated",
+            "unit": "shipment",
+            "amount": 99999,
+            "perKgRate": null,
+            "ratePercent": 2,
+            "minAmount": 120000,
+            "fscApplicable": true,
+            "autoDetect": false,
+            "selectable": true,
+            "condition": null,
+            "detectRules": null
+          },
+          {
+            "code": "OVR",
+            "carrier": "FEDEX",
+            "nameEn": "Oversize Charge",
+            "nameKo": "특대형",
+            "chargeType": "fixed",
+            "unit": "piece",
+            "amount": 70000,
+            "perKgRate": null,
+            "ratePercent": null,
+            "minAmount": null,
+            "fscApplicable": true,
+            "autoDetect": true,
+            "selectable": false,
+            "condition": null,
+            "detectRules": null
+          },
+          {
+            "code": "AHD",
+            "carrier": "FEDEX",
+            "nameEn": "AH Dimension",
+            "nameKo": "용적",
+            "chargeType": "fixed",
+            "unit": "piece",
+            "amount": 80000,
+            "perKgRate": null,
+            "ratePercent": null,
+            "minAmount": null,
+            "fscApplicable": true,
+            "autoDetect": true,
+            "selectable": false,
+            "condition": null,
+            "detectRules": null
+          },
+          {
+            "code": "DGA",
+            "carrier": "FEDEX",
+            "nameEn": "Accessible DG",
+            "nameKo": "근접위험물",
+            "chargeType": "calculated",
+            "unit": "shipment",
+            "amount": 200000,
+            "perKgRate": 5000,
+            "ratePercent": null,
+            "minAmount": 200000,
+            "fscApplicable": true,
+            "autoDetect": false,
+            "selectable": true,
+            "condition": null,
+            "detectRules": null
+          }
+        ],
+        "fedexAddOns": [
+          "SPU"
+        ]
+      },
+      "expected": {
+        "totalQuoteAmount": 400700,
+        "totalCostAmount": 368758,
+        "billableWeight": 10,
+        "intlBase": 163660,
+        "carrierAddOnTotal": 156000,
+        "carrierAddOnCodes": [
+          "SPU"
+        ],
+        "profitAmount": 24549,
+        "profitMargin": 15,
+        "totalQuoteAmountUSD": 308.2307692307692
+      }
     }
   ],
   "note_expected": "Fixtures carrying an `expected` block are asserted to the KRW on BOTH sides. The older fixtures have no `expected` and are structural-only — a shared input file alone does not make the two implementations agree, which is how a 5% UPS gap went unnoticed.",

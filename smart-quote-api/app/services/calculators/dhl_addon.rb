@@ -42,10 +42,7 @@ module Calculators
     def call(input:, billable_weight:, fsc_percent:)
       fsc_rate = (fsc_percent || 0).to_f / 100
       packing_type = input[:packingType] || "NONE"
-      db_rates = Array(input[:resolvedAddonRates])
-                   .map { |r| CarrierAddonSupport.normalize_db_rate(r) }
-                   .select { |r| r[:carrier] == "DHL" }
-                   .index_by { |r| r[:code] }
+      db_rates = CarrierAddonSupport.db_rates_for(input[:resolvedAddonRates], "DHL")
       use_db = db_rates.any?
       details = []
       total = 0.0
@@ -58,8 +55,8 @@ module Calculators
       end
 
       # 1. OSP / OWT — auto-detected per piece on packed dimensions.
-      osp_def = find_rate(db_rates, use_db, "OSP")
-      owt_def = find_rate(db_rates, use_db, "OWT")
+      osp_def = find_rate(db_rates, "OSP")
+      owt_def = find_rate(db_rates, "OWT")
       osp_count = 0
       owt_count = 0
       Array(input[:items]).each do |item|
@@ -72,7 +69,7 @@ module Calculators
 
       # 2. User-selected add-ons.
       Array(input[:dhlAddOns]).each do |code|
-        addon = find_rate(db_rates, use_db, code)
+        addon = find_rate(db_rates, code)
         next unless addon
 
         amount = selected_amount(code, addon, input, billable_weight)
@@ -82,10 +79,8 @@ module Calculators
       { total: total, details: details }
     end
 
-    def find_rate(db_rates, use_db, code)
-      return db_rates[code] if use_db
-
-      hardcoded_rate(code)
+    def find_rate(db_rates, code)
+      CarrierAddonSupport.find_rate(code, db_rates) { |c| hardcoded_rate(c) }
     end
 
     def hardcoded_rate(code)
