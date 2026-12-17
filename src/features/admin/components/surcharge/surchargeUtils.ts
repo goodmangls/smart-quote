@@ -13,6 +13,9 @@ export const CARRIER_LINKS: Record<string, { label: string; url: string }> = {
   FEDEX: { label: 'FedEx Surcharges', url: 'https://www.fedex.com/ko-kr/shipping/surcharges.html' },
 };
 
+/** surcharges.zone is varchar(10); the API rejects anything longer. */
+export const ZONE_MAX_LENGTH = 10;
+
 export const EMPTY_FORM: Partial<SurchargeRule> = {
   code: '',
   name: '',

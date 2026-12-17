@@ -29,8 +29,12 @@ RSpec.describe Surcharge do
       expect(build_surcharge(zone: "").matches_zone?("Z5")).to be(true)
     end
 
-    it "still matches a rule stored as a full label" do
-      expect(build_surcharge(zone: "Z2/Japan").matches_zone?("Z2/Japan")).to be(true)
+    # Zone numbers differ by carrier: Z2 is Japan for DHL, Japan and Vietnam for UPS.
+    it "matches a rule stored as a full label only on that exact label" do
+      surcharge = build_surcharge(zone: "Z2/Japan")
+
+      expect(surcharge.matches_zone?("Z2/Japan")).to be(true)
+      expect(surcharge.matches_zone?("Z2/JP-VN")).to be(false)
     end
 
     it "does not match a destination without a zone" do
@@ -50,6 +54,13 @@ RSpec.describe Surcharge do
       expect(surcharge.matches_zone?("Z5/Americas")).to be(false)
     end
     expect(build_surcharge(zone: "")).to be_valid
+  end
+
+  it "still lets an old rule with an unusable zone be deactivated" do
+    surcharge = build_surcharge(zone: ",")
+    surcharge.save!(validate: false)
+
+    expect { surcharge.update!(is_active: false) }.not_to raise_error
   end
 
   it "rejects a zone list longer than the column instead of failing in the database" do

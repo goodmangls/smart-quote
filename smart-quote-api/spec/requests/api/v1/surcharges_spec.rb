@@ -43,6 +43,16 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
       expect(json["surcharges"].map { |s| s["code"] }).to eq([ "IN_ZONE" ])
     end
 
+    it "keeps a rule stored as a zone label to the carrier that uses it" do
+      Surcharge.create!(valid_params.merge(code: "DHL_LABEL", carrier: nil, zone: "Z2/Japan"))
+      SurchargeResolver.invalidate_cache!
+
+      codes = %w[DHL UPS].index_with do |carrier|
+        SurchargeResolver.resolve(carrier: carrier, country: "JP").map { |s| s[:code] }
+      end
+      expect(codes).to eq("DHL" => [ "DHL_LABEL" ], "UPS" => [])
+    end
+
     it "applies no zoned surcharge to a country outside the carrier's zone table" do
       Surcharge.create!(valid_params.merge(code: "IN_ZONE", zone: "Z8"))
       SurchargeResolver.invalidate_cache!
@@ -79,6 +89,27 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
 
       expect(response).to have_http_status(:created)
       expect(json).to include(payload["form"])
+    end
+
+    # Deactivated and deleted rows leave the admin list, so adding the code again
+    # is the only way back.
+    it "brings a deactivated code back with the new values" do
+      old = Surcharge.create!(valid_params.merge(is_active: false, zone: "Z5", amount: 1))
+
+      expect {
+        post "/api/v1/surcharges", params: valid_params.merge(zone: nil), headers: admin_headers, as: :json
+      }.not_to change(Surcharge, :count)
+
+      expect(response).to have_http_status(:created)
+      expect(old.reload).to have_attributes(is_active: true, zone: nil, amount: 4722)
+    end
+
+    it "still rejects a code that is in use" do
+      Surcharge.create!(valid_params)
+
+      post "/api/v1/surcharges", params: valid_params, headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "returns validation errors for an incomplete payload" do

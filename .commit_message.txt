@@ -1,1 +1,1 @@
-🐛 Reject zone lists without a zone and flag quotes that gain a surcharge
+🐛 Keep zone labels exact, refuse long zone lists and revive deactivated surcharge codes

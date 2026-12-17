@@ -15,7 +15,10 @@ module Api
 
       # POST /api/v1/surcharges
       def create
-        surcharge = Surcharge.new(surcharge_params)
+        # Codes are unique and inactive rows are not listed, so adding the code of
+        # a deactivated surcharge brings that row back.
+        surcharge = Surcharge.find_or_initialize_by(code: surcharge_params[:code], is_active: false)
+        surcharge.assign_attributes({ is_active: true }.merge(surcharge_params.to_h.symbolize_keys))
         surcharge.created_by = current_user.email
 
         if surcharge.save

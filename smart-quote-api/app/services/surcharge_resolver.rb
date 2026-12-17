@@ -70,7 +70,7 @@ class SurchargeResolver
       return nil if country.nil?
 
       calculator = ZONE_CALCULATORS[carrier] or return ""
-      calculator.call(country)[:rate_key]
+      calculator.call(country)[:label]
     rescue Calculators::ZoneNotFoundError
       ""
     end

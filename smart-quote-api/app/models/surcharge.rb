@@ -12,7 +12,8 @@ class Surcharge < ApplicationRecord
   validates :zone, length: { maximum: 10 }
 
   validate :effective_date_consistency
-  validate :zone_names_a_zone
+  # Only on change, so an old row with an unusable zone can still be deactivated.
+  validate :zone_names_a_zone, if: :will_save_change_to_zone?
 
   scope :active, -> { where(is_active: true) }
   scope :currently_effective, -> {
@@ -36,25 +37,29 @@ class Surcharge < ApplicationRecord
     codes.empty? || codes.include?(country)
   end
 
-  # Check if this surcharge matches a given zone. Both sides may be a rate key
-  # ("Z5") or the label quotes carry ("Z5/Americas"); the rule may be a
-  # comma-separated list. Only a blank rule means every zone.
+  # Check if this surcharge matches a given zone label ("Z5/Americas") or rate
+  # key ("Z5"). The rule is a comma-separated list; only a blank one means every
+  # zone. An entry written as a full label matches that label alone, because zone
+  # numbers differ by carrier (Z2 is Japan for DHL, Japan and Vietnam for UPS).
   def matches_zone?(zone)
-    self.zone.blank? || zone_keys.include?(zone_key(zone))
+    return true if self.zone.blank?
+
+    label = zone.to_s.strip.upcase
+    zone_entries.any? { |entry| entry == label || entry == zone_key(label) }
   end
 
   private
 
-  def zone_keys
-    zone.to_s.split(",").map { |z| zone_key(z) }.reject(&:empty?)
+  def zone_entries
+    zone.to_s.split(",").map { |entry| entry.strip.upcase }.reject { |entry| zone_key(entry).empty? }
   end
 
   def zone_key(zone)
-    zone.to_s.split("/").first.to_s.strip.upcase
+    zone.split("/").first.to_s
   end
 
   def zone_names_a_zone
-    errors.add(:zone, "must name at least one zone or be empty") if zone.present? && zone_keys.empty?
+    errors.add(:zone, "must name at least one zone or be empty") if zone.present? && zone_entries.empty?
   end
 
   def effective_date_consistency

@@ -242,8 +242,8 @@ Full CRUD for carrier-specific surcharges.
 | Amount | Surcharge amount in KRW or % |
 | Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Zone numbers differ by carrier, so select a carrier too |
 | Country Codes | Optional. Comma-separated, e.g. `IL, UA`. Empty = every country |
+| Active | Unticking it stops the surcharge and removes it from the list, as Delete does. Add the same code again to bring it back |
 | Effective From / To | The surcharge applies from the first date to the last, both included. Empty end date = no end |
-| Active | Enable/disable toggle |
 
 ### Sub-Components
 
