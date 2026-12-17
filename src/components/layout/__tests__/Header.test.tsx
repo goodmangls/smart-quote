@@ -93,7 +93,6 @@ describe('Header', () => {
     [true, 'en', '/resources/en'],
     [false, 'en', '/resources/en'],
     [true, 'ko', '/resources'],
-    [true, 'ja', '/resources/en'],
   ])('links to the articles (signed in: %s, language: %s)', (signedIn, language, href) => {
     Object.assign(session, { signedIn, language });
     renderHeader();

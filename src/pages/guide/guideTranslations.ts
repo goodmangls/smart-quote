@@ -40,12 +40,8 @@ export interface GuideTranslation {
 import type { Language } from '@/i18n/translations';
 import { ko } from './locales/ko';
 import { en } from './locales/en';
-import { cn } from './locales/cn';
-import { ja } from './locales/ja';
 
 export const guideTranslations: Record<Language, GuideTranslation> = {
   en,
   ko,
-  cn,
-  ja,
 };

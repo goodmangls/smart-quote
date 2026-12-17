@@ -52,7 +52,7 @@ You land on the login screen with a **"You've been signed out"** notice, so you 
 
 ### Supported Languages
 
-The system supports **4 languages**: English, Korean, Chinese, Japanese. Toggle via the language selector in the header.
+The system supports **2 languages**: English and Korean. Toggle via the language selector in the header.
 
 The sign-in screens (login, sign-up and the magic-link page) are always shown in English.
 

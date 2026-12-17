@@ -1,7 +1,7 @@
 /**
  * Customer-facing legal disclaimers.
  *
- * Intentionally English-only across every UI locale (en/ko/cn/ja) AND the PDF.
+ * Intentionally English-only across every UI locale (en/ko) AND the PDF.
  * Customs/duties terms are kept in a single English wording on international
  * shipping documents, mirroring the English-only PDF quote layer. This is a
  * deliberate decision — do NOT move it into `i18n/locales/*` or translate it,

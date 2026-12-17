@@ -72,7 +72,7 @@ describe('partner-facing public routes', () => {
 });
 
 // WCAG 3.1.1: the document language must follow the screen's language, or
-// screen readers read Korean/Japanese/Chinese text with an English voice.
+// screen readers read Korean text with an English voice.
 describe('document language tag', () => {
   afterEach(() => {
     document.documentElement.lang = 'en';
@@ -80,24 +80,23 @@ describe('document language tag', () => {
 
   const Switcher = () => {
     const { setLanguage } = useLanguage();
-    return <button onClick={() => setLanguage('cn')}>cn</button>;
+    return <button onClick={() => setLanguage('ko')}>ko</button>;
   };
 
   it('tags <html> with the selected language as BCP 47 and follows switches', () => {
-    localStorage.setItem('smartQuoteLanguage', 'ko');
     render(
       <LanguageProvider>
         <Switcher />
       </LanguageProvider>,
     );
-    expect(document.documentElement.lang).toBe('ko');
+    expect(document.documentElement.lang).toBe('en');
 
-    act(() => screen.getByText('cn').click());
-    expect(document.documentElement.lang).toBe('zh-CN');
+    act(() => screen.getByText('ko').click());
+    expect(document.documentElement.lang).toBe('ko');
   });
 
   it('keeps <html> English while an EnglishOnly screen is mounted, then restores', () => {
-    localStorage.setItem('smartQuoteLanguage', 'ja');
+    localStorage.setItem('smartQuoteLanguage', 'ko');
     const tree = (showSignIn: boolean) => (
       <LanguageProvider>{showSignIn && <EnglishOnly><Probe id='inside' /></EnglishOnly>}</LanguageProvider>
     );
@@ -105,6 +104,20 @@ describe('document language tag', () => {
     expect(document.documentElement.lang).toBe('en');
 
     rerender(tree(false));
-    expect(document.documentElement.lang).toBe('ja');
+    expect(document.documentElement.lang).toBe('ko');
+  });
+});
+
+// Japanese and Chinese were dropped on 2026-12-17. A browser that saved one of
+// them must open in English, not on a language with no translations.
+describe('saved language that is no longer offered', () => {
+  it.each(['ja', 'cn', 'xx'])('opens in English when %s was saved', (saved) => {
+    localStorage.setItem('smartQuoteLanguage', saved);
+    render(
+      <LanguageProvider>
+        <Probe id='app' />
+      </LanguageProvider>,
+    );
+    expect(screen.getByTestId('app')).toHaveTextContent(`en:${translations.en['auth.signin']}`);
   });
 });
