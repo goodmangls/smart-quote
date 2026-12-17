@@ -20,7 +20,10 @@ FIXTURES = Rails.root.join("..", "shared", "test-fixtures", "calculation-parity.
 
 out_path = ARGV[0] or abort "usage: bin/rails runner script/calculator_golden.rb OUT.json"
 # Surcharge.delete_all below locks every surcharge row until the rollback.
+# DATABASE_URL can point a test run at another database, so check both.
 abort "run with RAILS_ENV=test (current: #{Rails.env})" unless Rails.env.test?
+db_name = ActiveRecord::Base.connection.current_database
+abort "refusing to run against #{db_name}: not a *_test database" unless db_name.end_with?("_test")
 countries = (Calculators::UpsZone::ZONE_MAP.keys + Calculators::FedexZone::ZONE_MAP.keys +
              Calculators::DhlZone::ZONE_MAP.keys).uniq.sort + [ "ZZ" ]
 out = {}
