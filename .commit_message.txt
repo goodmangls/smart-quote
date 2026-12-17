@@ -1,1 +1,1 @@
-♻️ Share one rate engine, add-on rate lookup and packing buffer across the Ruby carrier calculators
+🐛 Cover document-only rates in the golden script and refuse to run it outside the test env

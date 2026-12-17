@@ -9,7 +9,8 @@
 #
 # Inputs: UPS/DHL/FEDEX x NON_DOCUMENT/DOCUMENT x every country in the UPS,
 # FedEx and DHL zone maps (plus "ZZ") x WEIGHTS x packing NONE/WOODEN_BOX/VACUUM
-# (DOCUMENT only unpacked and up to 5 kg), then every parity fixture with its
+# (DOCUMENT only unpacked, up to 5 kg, in a flat envelope so the document-only
+# rate rows are reached), then every parity fixture with its
 # surcharge rows. Errors are recorded by class, so a lookup that starts raising
 # shows up in the diff. Everything runs in a rolled-back transaction.
 require "json"
@@ -18,6 +19,8 @@ WEIGHTS = [ 0.3, 0.5, 1, 1.7, 2.5, 5, 9.9, 10.2, 20, 20.5, 30.1, 44, 70.4, 99.5,
 FIXTURES = Rails.root.join("..", "shared", "test-fixtures", "calculation-parity.json")
 
 out_path = ARGV[0] or abort "usage: bin/rails runner script/calculator_golden.rb OUT.json"
+# Surcharge.delete_all below locks every surcharge row until the rollback.
+abort "run with RAILS_ENV=test (current: #{Rails.env})" unless Rails.env.test?
 countries = (Calculators::UpsZone::ZONE_MAP.keys + Calculators::FedexZone::ZONE_MAP.keys +
              Calculators::DhlZone::ZONE_MAP.keys).uniq.sort + [ "ZZ" ]
 out = {}
@@ -38,7 +41,10 @@ ActiveRecord::Base.transaction do
                    .each do |carrier, type, country, weight, packing|
     next if type == "DOCUMENT" && (packing != "NONE" || weight > 5)
 
-    dims = weight > 60 ? [ 130, 90, 80 ] : [ 40, 30, 20 ]
+    dims = if type == "DOCUMENT" then [ 32, 24, 1 ]
+    elsif weight > 60 then [ 130, 90, 80 ]
+    else [ 40, 30, 20 ]
+    end
     run.call("#{carrier}|#{type}|#{country}|#{weight}|#{packing}", {
       originCountry: "KR", destinationCountry: country, incoterm: weight > 50 ? "DDP" : "DAP",
       packingType: packing, shippingItemType: type, overseasCarrier: carrier,
