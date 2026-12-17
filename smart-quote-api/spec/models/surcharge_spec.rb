@@ -85,6 +85,22 @@ RSpec.describe Surcharge do
       expect(build_surcharge(zone: "")).to be_valid
     end
 
+    it "rejects a malformed entry beside a valid one instead of dropping it" do
+      surcharge = build_surcharge(carrier: "UPS", zone: "Z5,/Asia")
+
+      expect(surcharge).not_to be_valid
+      expect(surcharge.zone).to eq("Z5,/Asia")
+      expect(surcharge.errors.full_messages.join).to include("/ASIA")
+    end
+
+    it "checks an old rule again when it is reactivated" do
+      surcharge = legacy_surcharge(zone: "Z2", is_active: false)
+
+      surcharge.is_active = true
+      expect(surcharge).not_to be_valid
+      expect(surcharge.errors[:carrier]).to be_present
+    end
+
     it "still lets an old rule with an unusable zone be deactivated" do
       surcharge = legacy_surcharge(zone: ",")
 

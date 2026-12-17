@@ -27,13 +27,16 @@ const submitWithZone = (zone: string) => {
 describe('SurchargeManagementWidget zone input', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('refuses a zone list that does not fit instead of cutting it short', () => {
-    submitWithZone('Z1,Z2,Z3,Z4');
+  // The server stores "Z1, Z2, Z10" as "Z1,Z2,Z10" (9 characters) and explains
+  // anything that still does not fit, so the form neither cuts nor refuses it.
+  it('sends a list the server shortens instead of refusing it', async () => {
+    submitWithZone('Z1, Z2, Z10');
 
     expect(screen.getByLabelText('Zone')).not.toHaveAttribute('maxlength');
-    expect(screen.getByLabelText('Zone')).toHaveValue('Z1,Z2,Z3,Z4');
-    expect(toast).toHaveBeenCalledWith('error', expect.stringContaining('10 characters'));
-    expect(createSurcharge).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(createSurcharge).toHaveBeenCalledWith(expect.objectContaining({ zone: 'Z1, Z2, Z10' })),
+    );
+    expect(toast).not.toHaveBeenCalledWith('error', expect.anything());
   });
 
   it('shows why the server refused the surcharge', async () => {

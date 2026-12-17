@@ -1,1 +1,1 @@
-🐛 Validate surcharge zones per carrier, match by rate key, reset revived codes, show 422 reasons
+🐛 Recheck revived surcharge zones, reject malformed zone entries, let the server judge zone length

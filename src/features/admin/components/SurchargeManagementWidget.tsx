@@ -4,7 +4,7 @@ import { Shield, RefreshCw, Plus, Loader2, AlertCircle } from 'lucide-react';
 import { getSurcharges, createSurcharge, updateSurcharge, deleteSurcharge, type SurchargeRule } from '@/api/surchargeApi';
 import { ApiError } from '@/api/apiClient';
 import { useToast } from '@/components/ui/Toast';
-import { SurchargeForm, SurchargeTable, SurchargeCarrierLinks, SurchargeNotice, EMPTY_FORM, ZONE_MAX_LENGTH } from './surcharge';
+import { SurchargeForm, SurchargeTable, SurchargeCarrierLinks, SurchargeNotice, EMPTY_FORM } from './surcharge';
 import { headerAction } from './widgetHeaderAction';
 
 export const SurchargeManagementWidget: React.FC = () => {
@@ -63,10 +63,6 @@ export const SurchargeManagementWidget: React.FC = () => {
   const handleSave = async () => {
     if (!form.code || !form.name || form.amount === undefined) {
       toast('error', 'Code, Name, and Amount are required.');
-      return;
-    }
-    if ((form.zone ?? '').length > ZONE_MAX_LENGTH) {
-      toast('error', `Zone takes ${ZONE_MAX_LENGTH} characters at most. Use country codes for a longer list.`);
       return;
     }
     setSaving(true);

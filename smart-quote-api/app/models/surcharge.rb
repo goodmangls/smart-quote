@@ -59,8 +59,18 @@ class Surcharge < ApplicationRecord
 
   private
 
+  # Also on reactivation: a revived row already holds its old zone and carrier,
+  # so it must pass the same check as a new rule. Deactivating skips it.
   def zone_rule_changed?
-    will_save_change_to_zone? || will_save_change_to_carrier?
+    will_save_change_to_zone? || will_save_change_to_carrier? ||
+      (is_active? && will_save_change_to_is_active?)
+  end
+
+  # Entries with text but no zone key, such as "/Asia". Empty pieces from a
+  # stray comma ("Z5,") are ignored.
+  def malformed_zone_entries
+    zone.to_s.split(",").map { |entry| entry.strip.upcase }
+        .reject(&:empty?).select { |entry| zone_key(entry).empty? }
   end
 
   def carrier_zone_keys
@@ -72,7 +82,7 @@ class Surcharge < ApplicationRecord
   # no usable entry is left as typed, so validation rejects it instead of it
   # becoming blank, which would mean every zone.
   def store_zone_as_rate_keys
-    return if zone.blank? || carrier.blank? || zone_entries.empty?
+    return if zone.blank? || carrier.blank? || zone_entries.empty? || malformed_zone_entries.any?
 
     self.zone = zone_entries.map { |entry| zone_key(entry) }.uniq.join(",")
   end
@@ -88,6 +98,8 @@ class Surcharge < ApplicationRecord
   def zone_names_carrier_zones
     return if zone.blank?
     return errors.add(:zone, "must name at least one zone or be empty") if zone_entries.empty?
+    malformed = malformed_zone_entries
+    return errors.add(:zone, "#{malformed.join(', ')} names no zone") if malformed.any?
     # Zone numbers differ by carrier, so a zone means nothing without one.
     return errors.add(:carrier, "is required when a zone is set") if carrier.blank?
 

@@ -126,6 +126,19 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
                                             source_url: nil, effective_from: Date.current)
     end
 
+    # The revived row already holds the zone and carrier, so a check that only
+    # runs on change would let an old invalid rule come back unchecked.
+    it "checks a revived code like a new one" do
+      Surcharge.new(valid_params.merge(code: "OLD_ZONE", carrier: nil, zone: "Z2", is_active: false))
+               .save!(validate: false)
+
+      post "/api/v1/surcharges", params: valid_params.merge(code: "OLD_ZONE", carrier: nil, zone: "Z2"),
+                                 headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(Surcharge.find_by(code: "OLD_ZONE").is_active).to be(false)
+    end
+
     it "explains a rejected zone in the error message the screen shows" do
       post "/api/v1/surcharges", params: valid_params.merge(zone: "Z5,Z99"), headers: admin_headers, as: :json
 
