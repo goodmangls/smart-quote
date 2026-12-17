@@ -21,5 +21,6 @@ module Constants
     PACKING_WEIGHT_BUFFER = 1.1
     PACKING_WEIGHT_ADDITION = 10
     INITIAL_MARGIN = 15
+    LOW_MARGIN_THRESHOLD_PERCENT = 10 # src/config/business-rules.ts
   end
 end

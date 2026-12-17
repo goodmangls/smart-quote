@@ -1,1 +1,1 @@
-🐛 Keep carrier-less legacy zone rules to exact match and recheck codes revived as inactive
+🐛 Match carrier-less legacy zones as typed, read surcharge defaults per request, and lock revived rows

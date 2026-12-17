@@ -198,7 +198,10 @@ export function normalizeFedexRates(dbRates?: AddonRate[]): NormalizedRate[] {
       selectable: r.selectable,
       condition: r.condition,
       perKgRate: r.perKgRate,
-      ratePercent: null,
+      // Kept, not nulled: calcAddonFee reads it, and the quote calculator (and the
+      // Ruby mirror) price the same row with it. Nulling it made this panel show a
+      // different fee from the one the quote charged.
+      ratePercent: r.ratePercent,
       minAmount: r.minAmount,
       detectRules: r.detectRules,
     }));

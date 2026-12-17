@@ -145,7 +145,9 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
       ups_cost.rb / ups_zone.rb / ups_addon.rb        # UPS 비용·존·애드온. SGF(급증수수료)는 ups_addon.rb 의 SURGE_REGIONS 에 있다
       dhl_cost.rb / dhl_zone.rb / dhl_addon.rb
       fedex_cost.rb / fedex_zone.rb / fedex_addon.rb  # FedEx cost + letter zone mapping (mirror of FE)
-      carrier_addon_support.rb # 3 애드온 미러의 캐리어 공통부 (packed_dimensions · calc_addon_fee · normalize_db_rate)
+      carrier_rate_engine.rb   # 3사 공통 국제 요율 조회 (carrierRateEngine.ts 미러). *_cost.rb 가 이걸 부른다
+      quote_pricing.rb         # 마진·FSC·반올림·총액 (quotePricing.ts 미러). 순수 함수 — 기본 FSC(DB 행 → 상수)는 QuoteCalculator 가 넘긴다
+      carrier_addon_support.rb # 3 애드온 미러 + item_cost 의 캐리어 공통부 (packed_dimensions · calc_addon_fee · find_rate · db_rates_for · normalize_db_rate)
       rate_table_resolver.rb   # Carrier/document rate table selection (Envelope/Pak/IP)
       zone_not_found_error.rb  # 존 미매핑 → 422 ZONE_NOT_FOUND
       rate_not_found_error.rb  # 존은 있는데 요율 행이 없음 → 422 RATE_NOT_FOUND
@@ -242,23 +244,24 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 - ✅ **존을 지정한 부가요금 정합 (2026-12-17).** 존은 `SurchargeResolver` 가 캐리어·국가로 직접 구한다 — 화면(`/surcharges/resolve`, 존을 보내지 않음)과 저장 견적이 같은 규칙을 쓴다. 존을 지정하려면 캐리어가 필수이고, 각 항목은 그 캐리어 존 표(`ZONE_LABELS`)의 키여야 한다(`Z5,Z99` 는 422). 저장 시 rate key 로 정규화한다(`z1/Asia, Z2` → `Z1,Z2`, 컬럼이 varchar(10) 이라 최대 10자). `Surcharge#matches_zone?` 는 캐리어가 있는 규칙을 rate key 로 맞춘다 — `Z1` 이 DHL `Z1/Asia (S.China=CN)` 에도, 명시 `zone=Z2` 도 라벨로 저장된 옛 규칙에 맞는다. 캐리어 없는 옛 행은 적힌 값과 정확히 같은 존에만 붙는다(검증 도입 전 동작 그대로 — `Z2/Japan` 은 DHL 만, `Z2` 는 어느 캐리어 라벨에도 붙지 않는다). `/Asia` 처럼 존 키가 없는 항목은 버리지 않고 422 로 거부한다. 비활성 코드를 다시 추가하면 새 부가요금 기본값에서 시작하고(요청에 없는 옛 값은 남지 않음), 존·캐리어가 그대로이거나 비활성으로 다시 추가해도 새 규칙과 같은 검사를 거친다. 길이(10자)는 정규화 후 서버가 판정한다 — 화면은 원문 길이로 막지 않는다. 422 사유는 관리자 토스트에 그대로 보인다. 존 표에 없는 국가에는 존 지정 부가요금이 붙지 않는다. 전엔 화면은 모든 국가에 더하고 서버는 어디에도 더하지 않았다.
 - ✅ **저장 견적의 부가요금 줄 이름 정합 (2026-12-17).** 서버 `appliedSurcharges[]` 도 `amount`=선언값(원 또는 %), `appliedAmount`=청구 원화다. 그 전에 저장된 견적은 `appliedAmount` 가 없고 `amount` 가 청구 원화이므로, 표시할 때 반드시 `describeSurchargeLine`(`quoteSurcharges.ts`)을 거칠 것. `QuoteSerializer.surcharge_stale?` 도 두 형식을 모두 읽어 코드와 청구 합계를 비교한다(전엔 금액 변경을 감지하지 못했다).
 - ✅ **관리자 부가요금 폼의 저장 형식 (2026-12-17).** API 는 camelCase 로 응답하지만 snake_case 만 받고 나머지 키는 오류 없이 버린다. 변환은 `surchargeApi.ts` 의 `toRequestBody` 가 하고, 계약은 `shared/test-fixtures/surcharge-payload.json` 이다(FE `surchargeApi.test.ts`, BE `surcharges_spec.rb`). 필드를 추가하면 셋을 함께 고칠 것. 비활성·삭제 행은 목록에 나오지 않고, 같은 코드로 다시 등록하면 그 행이 되살아난다. ⚠️ `Surcharge::CARRIERS` 와 폼은 UPS·DHL 뿐이라 FedEx 전용 부가요금은 아직 등록할 수 없다(All Carriers 는 FedEx 에도 적용된다).
-- ✅ **요율 조회 실패 시 양쪽 모두 거부한다 (2026-12-16).** `carrierRateEngine.ts` 는 throw, `*_cost.rb` 는 `Calculators::RateNotFoundError` → API `422 RATE_NOT_FOUND`(계산·저장·파트너 API 모두, 저장 안 함, 오류 로그 남김). 전엔 Ruby 가 `0` 을 반환해 국제구간 0원으로 저장될 수 있었다. `carrier_cost_spec.rb` 가 모든 존 × 경계 중량에 요율이 있음을 단언하므로, 존 맵에 국가를 추가하고 요율 행을 빠뜨리면 테스트가 실패한다.
+- ✅ **요율 조회 실패 시 양쪽 모두 거부한다 (2026-12-16).** `carrierRateEngine.ts` 는 throw, `carrier_rate_engine.rb` 는 `Calculators::RateNotFoundError` → API `422 RATE_NOT_FOUND`(계산·저장·파트너 API 모두, 저장 안 함, 오류 로그 남김). 전엔 Ruby 가 `0` 을 반환해 국제구간 0원으로 저장될 수 있었다. `carrier_cost_spec.rb` 가 모든 존 × 경계 중량에 요율이 있음을 단언하므로, 존 맵에 국가를 추가하고 요율 행을 빠뜨리면 테스트가 실패한다.
 - ✅ **`transitTime` 정합 (2026-11-30 해결).** 전엔 FE 히어로(UPS 2-4)·비교 열(UPS 2-5)·BE 저장값(DHL 3-7)이 서로 달랐다. 이제 3사 모두 **2-4 영업일**(사업 결정)이고, 계약은 `shared/test-fixtures/transit-days.json` 하나다 — FE `carrier_metadata.ts`·`rates.ts TRANSIT_TIMES` 는 `src/config/__tests__/transitDays.test.ts`, BE `Constants::Rates::TRANSIT_DAYS` 와 3개 계산기는 `spec/lib/transit_days_parity_spec.rb` 가 단언한다. 소요일을 바꾸면 픽스처·TS·RB 를 함께 고칠 것. Fastest 배지는 소요 범위가 **단독 최선일 때만** 붙는다(동률이면 없음, `carrierRanker.ts`).
 - ✅ **`profitAmount`·`profitMargin`·`totalQuoteAmountUSD` 대조 (2026-12-17).** 모든 픽스처의 `expected` 에 세 값이 있고 FE·Ruby 가 같은 숫자를 단언한다(빠진 픽스처가 있으면 FE 가드 테스트와 Ruby `fetch` 가 실패). 기존 픽스처가 거치지 않던 분기도 픽스처로 잡았다 — 마진 상한 80% 적용(`ups_us_margin_above_cap_clamped`, 입력 95), 마진 미입력 → 15%(`dhl_sg_margin_omitted_defaults_15`). FSC·환율 미입력 분기는 **일부러 픽스처로 만들지 않았다** — 기본 FSC 는 매주, 기준환율은 `/fx-update` 때마다 상수만 바뀌어 기대값이 그때마다 깨진다. 기준환율 상수의 TS↔RB 일치는 `tariffParity.test.ts` 가 따로 본다.
-- ⚠️ **소수 셋째 자리 마진은 `profitMargin` 반올림이 갈린다 (2026-12-17 실측, 미수정).** FE 는 `Math.round(m * 100) / 100`, Ruby 는 `m.round(2)` 다. `1.005` 를 넣으면 FE 는 `1`, Ruby 는 `1.01`(저장값 `profit_margin` 도 1.01). 금액(`profitAmount`·총액)은 반올림 전 마진으로 계산해 같다. 입력칸은 `step='0.1'` 이라 보통 안 나오지만 직접 타이핑하거나 파트너 API 로 들어오면 도달한다. 그래서 이 경우는 픽스처에 넣지 않았다.
+- ✅ **소수 셋째 자리 마진의 `profitMargin` 반올림 통일 (2026-12-18).** 전엔 FE 가 `Math.round(m * 100) / 100`, Ruby 가 `m.round(2)` 라 `1.005` 가 FE `1` / Ruby `1.01`(저장값도 1.01)로 갈렸다. 0~80 을 0.001 간격으로 훑으면 80,001개 중 527개가 달랐다. 이제 Ruby 도 FE 방식(`Calculators::QuotePricing.round_margin_percent`)이라 0건이다. 금액(`profitAmount`·총액)은 원래 반올림 전 마진으로 계산해 같았다. 픽스처 `ups_us_margin_three_decimals_rounds_like_frontend`(1.005 → 1)·`dhl_sg_margin_three_decimals_rounds_like_frontend`(1.015 → 1.01)가 양쪽을 고정한다. 부수 효과: 마진이 0 으로 깎이거나 80 으로 잘린 경우 Ruby 응답의 `profitMargin` 이 `0`·`80` 대신 `0.0`·`80.0` 으로 나간다(JS 에선 같은 숫자).
 
-#### Ruby 는 TS 가 공유 모듈로 뽑아낸 것을 캐리어별로 복사해 뒀다
+#### Ruby 공용 모듈 ↔ TS 공용 모듈 (2026-12-17 정리)
 
-**한 군데만 고치면 조용히 갈라진다.**
+전엔 Ruby 가 TS 의 공용 모듈을 캐리어별로 복사해 둬서 한 군데만 고치면 조용히 갈라졌다. 이제 아래처럼 **한 군데씩**이다. 고칠 때는 같은 줄의 TS·Ruby 를 함께 고칠 것.
 
 | 로직 | TS | Ruby |
 |---|---|---|
-| 요율 조회 엔진 | `carrierRateEngine.ts` 하나 | `*_cost.rb` 세 곳에 복붙 |
-| 코드로 요율 찾기 | `addon-utils.ts` 의 `findRate` 하나 | 애드온 3개가 각자 구현 |
-| 애드온 요금 공식 | `calcAddonFee` 하나 | `carrier_addon_support` 2곳 + FedEx 는 자체 `greater_of` |
-| 마진·FSC·반올림 | `quotePricing.ts` 별도 모듈 | `QuoteCalculator#calculate_totals` 안에 인라인 |
+| 요율 조회 엔진 | `carrierRateEngine.ts` | `calculators/carrier_rate_engine.rb` (`*_cost.rb` 는 캐리어·존·표시명만 넘기는 껍데기) |
+| 코드로 요율 찾기 | `addon-utils.ts` 의 `findRate` | `CarrierAddonSupport.find_rate` + `db_rates_for` (UPS 만 IHF·SEF 를 내장 요율로 한 번 더 찾는다 — TS 와 같음) |
+| 애드온 요금 공식 | `calcAddonFee` | `CarrierAddonSupport.calc_addon_fee` (3사 공통. FedEx 전용 `greater_of`·`normalize_db_rate` 사본은 삭제) |
+| 포장 버퍼 (+10/+10/+15cm, 무게) | `applyPackingDimensions` | `CarrierAddonSupport.packed_dimensions` — 청구중량(`item_cost.rb`)과 애드온 3사가 같이 쓴다 |
+| 마진·FSC·반올림 | `quotePricing.ts` 의 `computeQuotePricing` | `calculators/quote_pricing.rb` (`QuoteCalculator` 는 기본 FSC 결정·경고 문구만 남는다) |
 
-🔴 **가장 위험한 건 포장 버퍼다.** `carrier_addon_support.rb` 는 주석으로 "여기가 어긋나면 어떤 화물이 애드온 임계값을 넘는지가 조용히 바뀐다"고 경고하는데, **정작 청구중량을 계산하는 `item_cost.rb` 가 그 공용 헬퍼를 안 쓰고 버퍼를 다시 인라인한다.** TS 는 `applyPackingDimensions` 하나를 여러 곳이 공유한다.
+정리는 동작을 바꾸지 않았다 — `smart-quote-api/script/calculator_golden.rb` 로 정리 전후 `QuoteCalculator` 출력을 떠서 `cmp` 로 비교했고 바이트 단위로 같았다(입력 범위는 스크립트 머리 주석에 있다: 3사 × 서류/비서류 × 존 맵의 전 국가 × 중량 목록 × 포장 3종 + 마진·FSC·환율·인코텀즈·부가 입력·DB FSC 행 조합 + 대조 픽스처 전부). **계산 코드를 동작 변경 없이 손볼 때는 이 스크립트로 전후를 비교할 것** — 사용법도 머리 주석에 있다. **예외 하나는 의도한 수정이다:** FedEx 의 옛 `greater_of` 는 DB 행의 `ratePercent` 를 버려서, `chargeType: calculated` 에 퍼센트만 있는 행이면 `amount` 를 청구했다. 화면(`calcAddonFee(rate, w, 0)`)은 `minAmount ?? amount` 를 청구하므로 저장 견적이 화면보다 낮았다(픽스처 `fedex_db_percent_row_bills_minimum`: 화면 120,000 / 옛 Ruby 99,999). 이제 같다. 같은 이유로 FedEx 옵션 패널(`normalizeFedexRates`)도 DB 행의 `ratePercent` 를 `null` 로 지워 99,999 를 보여 줬는데, 이제 유지해서 패널·화면 총액·저장 견적이 모두 같다(`src/config/__tests__/addon-utils.test.ts`). 실데이터 영향은 없다 — 시드에서 `ratePercent` 를 쓰는 행은 DHL `INS` 하나뿐이고, FedEx 행에 관리자가 퍼센트를 넣을 때만 도달한다.
 
 ⚠️ **Document 무게 상한 경고문이 Ruby 에선 하드코딩이다.** `quote_calculator.rb` 는 비교는 상수로 하면서 메시지 문자열에는 `"2.0kg"`·`"2.5kg"`·`"5.0kg"` 를 박아 뒀다. TS 는 `${docCapKg}` 로 보간해 못 어긋난다 — 상한을 바꾸면 **Ruby 경고문만 거짓말**이 된다.
 
@@ -297,7 +300,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 - ⚠️ **Reset 이 이 규칙을 가장 쉽게 깬다.** 0% 는 `isAdmin` 을 키로 한 effect 가 적용하는데 리셋 시 역할은 바뀌지 않으므로 effect 가 재발화하지 않는다 — `setInput(INITIAL_INPUT)` 로 되돌리면 admin 이 member 기본값 15% 에 앉는다. 반드시 `initialInputFor(isAdmin)` 을 쓰고 `hasManuallyChangedMargin` ref 도 함께 비울 것(안 비우면 member 쪽 룰 자동 해석까지 막힌다).
 - Member 는 영향 없다. `INITIAL_INPUT.marginPercent`(15%)와 `MarginRuleResolver` 자동 해석을 그대로 쓴다.
-- 저마진 임계값의 단일 출처는 `src/config/business-rules.ts` 의 `LOW_MARGIN_THRESHOLD_PERCENT = 10` · `isLowMargin()` 이다. 계산 경고와 이력 배지가 같은 값을 본다.
+- 저마진 임계값의 단일 출처는 `src/config/business-rules.ts` 의 `LOW_MARGIN_THRESHOLD_PERCENT = 10` · `isLowMargin()` 이다. 계산 경고와 이력 배지가 같은 값을 본다. Ruby 경고는 `Constants::BusinessRules::LOW_MARGIN_THRESHOLD_PERCENT` 사본을 본다 — 바꿀 땐 둘 다.
 - 이력 화면의 **Low Margin 배지**는 색만으로 알리지 않는다 — 색은 색각 이상·흑백 출력에서 사라지므로 텍스트 배지를 함께 렌더한다(`QuoteHistoryTableParts.tsx`).
 
 **마진·원가는 Admin 에게만 나간다 — 화면에서 감추는 게 아니라 직렬화에서 뺀다.**

@@ -62,10 +62,7 @@ module Calculators
     def call(input:, billable_weight:, fsc_percent:)
       fsc_rate = (fsc_percent || 0).to_f / 100
       packing_type = input[:packingType] || "NONE"
-      db_rates = Array(input[:resolvedAddonRates])
-                   .map { |r| CarrierAddonSupport.normalize_db_rate(r) }
-                   .select { |r| r[:carrier] == "UPS" }
-                   .index_by { |r| r[:code] }
+      db_rates = CarrierAddonSupport.db_rates_for(input[:resolvedAddonRates], "UPS")
       use_db = db_rates.any?
       details = []
       total = 0.0
@@ -76,7 +73,7 @@ module Calculators
       total += INTERNATIONAL_PROCESSING_FEE_KRW
 
       # 2. AHS — auto-detected per carton on packed dimensions.
-      ahs_def = find_rate(db_rates, use_db, "AHS")
+      ahs_def = find_rate(db_rates, "AHS")
       ahs_count = ahs_carton_count(input, packing_type, use_db, ahs_def)
       if ahs_count.positive? && ahs_def
         amount = ahs_def[:amount] * ahs_count
@@ -87,7 +84,7 @@ module Calculators
       end
 
       # 3. DDP — never carries FSC (the frontend pushes fscAmount: 0 unconditionally).
-      if input[:incoterm] == "DDP" && (ddp = find_rate(db_rates, use_db, "DDP"))
+      if input[:incoterm] == "DDP" && (ddp = find_rate(db_rates, "DDP"))
         details << { code: "DDP", nameKo: ddp[:name_ko], nameEn: ddp[:name_en],
                      amount: ddp[:amount], fscAmount: 0 }
         total += ddp[:amount]
@@ -106,7 +103,7 @@ module Calculators
       Array(input[:upsAddOns]).each do |code|
         next if code == "SEF"
 
-        addon = find_rate(db_rates, use_db, code)
+        addon = find_rate(db_rates, code)
         next unless addon
 
         amount = selected_amount(code, addon, input, billable_weight)
@@ -128,10 +125,11 @@ module Calculators
       SURGE_REST_OF_WORLD.dup
     end
 
-    def find_rate(db_rates, use_db, code)
-      return db_rates[code] || (%w[IHF SEF].include?(code) ? hardcoded_rate(code) : nil) if use_db
-
-      hardcoded_rate(code)
+    # Like upsAddonCalculator.ts: IHF and SEF fall back to the hardcoded row
+    # even when the DB rows for UPS leave them out.
+    def find_rate(db_rates, code)
+      CarrierAddonSupport.find_rate(code, db_rates) { |c| hardcoded_rate(c) } ||
+        (%w[IHF SEF].include?(code) ? hardcoded_rate(code) : nil)
     end
 
     def hardcoded_rate(code)

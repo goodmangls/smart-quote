@@ -67,9 +67,8 @@ module Calculators
     # seed must be applied in full — a partial FEDEX seed silently drops the codes it
     # omits, on both sides, rather than falling back to the table.
     def rate_lookup(resolved_addon_rates)
-      db = Array(resolved_addon_rates).map { |r| normalize_db_rate(r) }
-                                      .select { |r| r[:carrier] == "FEDEX" }
-      return db.index_by { |r| r[:code] } if db.any?
+      db = CarrierAddonSupport.db_rates_for(resolved_addon_rates, "FEDEX")
+      return db if db.any?
 
       RATES.keys.to_h { |code| [ code, hardcoded_rate(code) ] }
     end
@@ -86,22 +85,6 @@ module Calculators
         per_kg: per_kg&.to_f, min_amount: per_kg ? amount.to_f : nil
       }
     end
-
-    def normalize_db_rate(raw)
-      r = raw.respond_to?(:deep_symbolize_keys) ? raw.deep_symbolize_keys : raw.to_h.symbolize_keys
-      {
-        code: r[:code].to_s,
-        carrier: r[:carrier].to_s.upcase,
-        name_ko: r[:nameKo] || r[:name_ko] || r[:code].to_s,
-        name_en: r[:nameEn] || r[:name_en] || r[:code].to_s,
-        amount: r[:amount].to_f,
-        fsc: !!(r[:fscApplicable].nil? ? r[:fsc] : r[:fscApplicable]),
-        charge_type: (r[:chargeType] || r[:charge_type] || "fixed").to_s,
-        per_kg: (r[:perKgRate] || r[:per_kg_rate])&.to_f,
-        min_amount: (r[:minAmount] || r[:min_amount])&.to_f
-      }
-    end
-
 
     # 길이 + 둘레 = 가장 긴 면 + (나머지 두 면 × 2).
     def length_plus_girth(l, w, h)
@@ -200,7 +183,7 @@ module Calculators
         # Dry ice is waived when dangerous goods are also declared.
         next if code == "DIC" && selected.any? { |c| %w[DGA DGI].include?(c) }
 
-        push.call(code, greater_of(rate, billable_weight))
+        push.call(code, CarrierAddonSupport.calc_addon_fee(rate, billable_weight, 0))
       end
 
       { total: total, details: details }
@@ -214,16 +197,6 @@ module Calculators
       codes << "OVR" if oversize?(dims[:l], dims[:w], dims[:h], dims[:weight])
       codes << "UNA" if unauthorized?(dims[:l], dims[:w], dims[:h], dims[:weight])
       codes
-    end
-
-    # "X원 또는 kg당 Y원 중 큰 금액" — flat amount unless the per-kg rate beats it.
-    # Gated on charge_type like calcAddonFee: a DB row carrying a per-kg rate but
-    # typed "fixed" bills the flat amount, matching the frontend.
-    def greater_of(rate, billable_weight)
-      return rate[:amount] unless rate[:charge_type] == "calculated" && rate[:per_kg].to_f.positive?
-
-      min = rate[:min_amount] || rate[:amount]
-      [ min, billable_weight.ceil * rate[:per_kg] ].max
     end
 
     # Packed dimensions live in CarrierAddonSupport, shared with the UPS/DHL

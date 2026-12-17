@@ -132,30 +132,6 @@ class QuoteCalculator
   end
 
   def calculate_totals
-    exchange_rate = @input[:exchangeRate] || DEFAULT_EXCHANGE_RATE
-    @safe_margin_percent = [ (@input[:marginPercent] || 15).to_f, 0 ].max.clamp(0, MAX_MARGIN_PERCENT)
-    base_rate = @overseas_result[:intl_base]
-
-    # Markup on Base Rate (cost × (1 + margin%))
-    @base_with_margin = base_rate * (1 + @safe_margin_percent / 100.0)
-    @margin_amount = @base_with_margin - base_rate
-
-    # FSC on (Base Rate + Margin)
-    if @input[:fscPercent].nil?
-      default_fsc = @db_fsc_rates.dig(@carrier, "international") ||
-                    case @carrier
-                    when "DHL" then DEFAULT_FSC_PERCENT_DHL
-                    when "FEDEX" then DEFAULT_FSC_PERCENT_FEDEX
-                    else DEFAULT_FSC_PERCENT
-                    end
-      fsc_percent = default_fsc
-    else
-      fsc_percent = @input[:fscPercent].to_f
-    end
-    fsc_rate = fsc_percent / 100.0
-    @applied_fsc_percent = fsc_percent.to_f
-    @intl_fsc_new = (@base_with_margin * fsc_rate).round
-
     # Add-ons (no margin applied)
     #
     # All three carriers mirror their frontend add-on calculators here, so a
@@ -166,32 +142,46 @@ class QuoteCalculator
     @carrier_add_on_total = add_on ? add_on[:total] : 0
     @carrier_add_on_details = add_on && add_on[:details].any? ? add_on[:details] : nil
 
-    add_on_total = @packing_total + @pickup_in_seoul + @surge_cost + @carrier_add_on_total +
-                   @dest_duty + @overseas_result[:intl_war_risk]
+    @pricing = Calculators::QuotePricing.call(
+      base_rate: @overseas_result[:intl_base],
+      margin_percent: @input[:marginPercent],
+      fsc_percent: @input[:fscPercent],
+      default_fsc_percent: default_fsc_percent,
+      exchange_rate: @input[:exchangeRate],
+      intl_war_risk: @overseas_result[:intl_war_risk],
+      packing_total: @packing_total,
+      pickup_in_seoul: @pickup_in_seoul,
+      surge_cost: @surge_cost,
+      carrier_add_on_total: @carrier_add_on_total,
+      dest_duty: @dest_duty
+    )
 
     if [ "EXW", "FOB" ].include?(@input[:incoterm])
       @user_warnings << "Collect Term: International Freight calculated for reference but may be billed to Consignee/Partner."
     end
 
-    cost_fsc = (base_rate * fsc_rate).round
-    @total_cost_amount = base_rate + cost_fsc + @overseas_result[:intl_war_risk] + @surge_cost +
-                         @packing_total + @carrier_add_on_total + @dest_duty + @pickup_in_seoul
-    raw_quote_amount = @base_with_margin + @intl_fsc_new + add_on_total
-    @total_quote_amount = (raw_quote_amount / 100.0).ceil * 100
-    @total_quote_amount_usd = @total_quote_amount / exchange_rate.to_f
-
-    if @safe_margin_percent < 10
-      @user_warnings << "Low Margin Alert: Profit margin is below 10%. Approval required."
+    if @pricing[:safe_margin_percent] < LOW_MARGIN_THRESHOLD_PERCENT
+      @user_warnings << "Low Margin Alert: Profit margin is below #{LOW_MARGIN_THRESHOLD_PERCENT}%. Approval required."
     end
+  end
+
+  # FSC used when the request omits fscPercent: the carrier's DB row, else the constant.
+  def default_fsc_percent
+    @db_fsc_rates.dig(@carrier, "international") ||
+      case @carrier
+      when "DHL" then DEFAULT_FSC_PERCENT_DHL
+      when "FEDEX" then DEFAULT_FSC_PERCENT_FEDEX
+      else DEFAULT_FSC_PERCENT
+      end
   end
 
   def build_result
     {
-      totalQuoteAmount: @total_quote_amount,
-      totalQuoteAmountUSD: @total_quote_amount_usd,
-      totalCostAmount: @total_cost_amount,
-      profitAmount: @margin_amount,
-      profitMargin: @safe_margin_percent.round(2),
+      totalQuoteAmount: @pricing[:total_quote_amount],
+      totalQuoteAmountUSD: @pricing[:total_quote_amount_usd],
+      totalCostAmount: @pricing[:total_cost_amount],
+      profitAmount: @pricing[:margin_amount],
+      profitMargin: @pricing[:profit_margin],
       currency: "KRW",
       totalActualWeight: @item_result[:total_actual_weight],
       totalVolumetricWeight: @item_result[:total_packed_volumetric_weight],
@@ -199,7 +189,7 @@ class QuoteCalculator
       appliedZone: @overseas_result[:applied_zone],
       transitTime: @overseas_result[:transit_time],
       carrier: @carrier,
-      appliedFscPercent: @applied_fsc_percent,
+      appliedFscPercent: @pricing[:applied_fsc_percent],
       warnings: @user_warnings,
       breakdown: {
         packingMaterial: @item_result[:packing_material_cost],
@@ -207,7 +197,7 @@ class QuoteCalculator
         packingFumigation: @packing_fumigation_cost,
         handlingFees: 0,
         intlBase: @overseas_result[:intl_base],
-        intlFsc: @intl_fsc_new,
+        intlFsc: @pricing[:quoted_fsc],
         intlWarRisk: @overseas_result[:intl_war_risk],
         intlSurge: @surge_cost,
         intlManualSurge: @manual_surge_cost,
@@ -219,7 +209,7 @@ class QuoteCalculator
         destDuty: @dest_duty,
         carrierAddOnTotal: @carrier_add_on_total,
         carrierAddOnDetails: @carrier_add_on_details,
-        totalCost: @total_cost_amount
+        totalCost: @pricing[:total_cost_amount]
       }
     }
   end
