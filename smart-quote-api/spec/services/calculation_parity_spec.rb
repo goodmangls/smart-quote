@@ -48,6 +48,9 @@ RSpec.describe QuoteCalculator, "Calculation Parity" do
         .to be_within(0.0001).of(expected["carrierAddOnTotal"])
       expect((result[:breakdown][:carrierAddOnDetails] || []).map { |d| d[:code] }.sort)
         .to eq(expected["carrierAddOnCodes"])
+      expect(result[:profitAmount]).to be_within(0.0001).of(expected.fetch("profitAmount"))
+      expect(result[:profitMargin]).to eq(expected.fetch("profitMargin"))
+      expect(result[:totalQuoteAmountUSD]).to be_within(0.000001).of(expected.fetch("totalQuoteAmountUSD"))
       expect(result[:breakdown][:intlSystemSurcharge]).to eq(expected["intlSystemSurcharge"] || 0)
       # The backend names the billed KRW `amount`; the frontend calls it `appliedAmount`.
       expect(result[:breakdown][:appliedSurcharges].map { |s| { "code" => s[:code], "appliedAmount" => s[:amount] } })

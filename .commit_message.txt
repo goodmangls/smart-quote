@@ -1,1 +1,1 @@
-✅ Tighten surcharge parity tests after review
+✅ Check profit, margin and USD amounts against the backend in every parity fixture

@@ -16,6 +16,9 @@ type ExpectedBlock = {
   intlBase: number;
   carrierAddOnTotal: number;
   carrierAddOnCodes: string[];
+  profitAmount: number;
+  profitMargin: number;
+  totalQuoteAmountUSD: number;
   intlSystemSurcharge?: number;
   intlSurge?: number;
   appliedSurcharges?: Array<{ code: string; appliedAmount: number }>;
@@ -37,6 +40,9 @@ describe('Calculation Parity Tests (Frontend)', () => {
         expect((r.breakdown.carrierAddOnDetails ?? []).map((d) => d.code).sort()).toEqual(
           e.carrierAddOnCodes,
         );
+        expect(r.profitAmount).toBeCloseTo(e.profitAmount, 4);
+        expect(r.profitMargin).toBe(e.profitMargin);
+        expect(r.totalQuoteAmountUSD).toBeCloseTo(e.totalQuoteAmountUSD, 6);
         expect(r.breakdown.intlSystemSurcharge ?? 0).toBe(e.intlSystemSurcharge ?? 0);
         expect(
           (r.breakdown.appliedSurcharges ?? []).map(({ code, appliedAmount }) => ({
@@ -76,6 +82,26 @@ describe('Calculation Parity Tests (Frontend)', () => {
         }),
       );
     });
+  });
+
+  it('puts profit and USD amounts in every expected block', () => {
+    const missing = fixtures.fixtures
+      .filter(
+        (f) =>
+          !('expected' in f) ||
+          !['profitAmount', 'profitMargin', 'totalQuoteAmountUSD'].every((k) => k in f.expected),
+      )
+      .map((f) => f.name);
+
+    expect(missing).toEqual([]);
+  });
+
+  it('covers the margin cap and the default margin', () => {
+    const byName = (name: string) => fixtures.fixtures.find((f) => f.name === name)!;
+
+    expect(byName('ups_us_margin_above_cap_clamped').input.marginPercent).toBeGreaterThan(80);
+    expect(byName('ups_us_margin_above_cap_clamped').expected.profitMargin).toBe(80);
+    expect('marginPercent' in byName('dhl_sg_margin_omitted_defaults_15').input).toBe(false);
   });
 
   it('keeps DB surcharges in the shared contract for every carrier', () => {
