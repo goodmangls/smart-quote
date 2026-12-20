@@ -1,1 +1,1 @@
-🐛 Match carrier-less legacy zones as typed, read surcharge defaults per request, and lock revived rows
+🗺️ BridgeLogis 2.0 로드맵 초안 추가 (M0 신뢰 결함 → M1 견적·서류 연결 → M2 상업화 → M3 확장)
