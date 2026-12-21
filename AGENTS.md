@@ -322,7 +322,7 @@ Zone mappings are config-driven (`src/config/ups_zones.ts`, `src/config/dhl_zone
 
 ⚠️ **폴백 존 없음 (2026-08-19)**: 세 캐리어 모두 존 테이블에 없는 국가는 `determine*Zone`이 `null`을 반환하고 계산기는 `ZoneNotFoundError`를 던진다(백엔드 미러 `Calculators::ZoneNotFoundError` → API `422 ZONE_NOT_FOUND`). UI는 결과 영역 안내 카드 + 비교 카드 "존 미지정" 컬럼 + 국가 드롭다운 접미사로 표시한다. 과거의 Rest-of-World(UPS Z10/DHL Z8)·FedEx J 폴백은 제거됨 — 임의 존으로 견적을 내지 않는다. `*_ZONE_COUNTRIES`(options.ts, 존 필터 UI)는 존 맵에서 파생되므로 존 맵만 수정하면 된다.
 
-⚠️ **비교 카드는 다른 캐리어를 직접 재계산한다** (`CarrierComparisonCard`). 그래서 그 캐리어의 입력을 따로 구해야 한다 — FSC 는 `useFscRates` 의 DB 주간값(상수는 폴백), 할증은 `useSurcharges(캐리어)` 결과. `input.resolvedSurcharges`·`input.fscPercent` 는 **선택된 캐리어 것**이라 그대로 넘기면 안 된다(2026-10-06 까지 상수 FSC + 현재 캐리어 할증으로 계산해 "어느 쪽이 싼가"가 틀렸다). 같은 이유로 `resolvedAddonRates` 도 현재 캐리어 것뿐이라 다른 캐리어 열은 부가요금이 하드코딩 폴백으로 계산된다 — 미해결.
+⚠️ **비교 카드는 다른 캐리어를 직접 재계산한다** (`CarrierComparisonCard`). 그래서 그 캐리어의 입력을 따로 구해야 한다 — FSC 는 `useFscRates` 의 DB 주간값(상수는 폴백), 할증은 `useSurcharges(캐리어)` 결과. `input.resolvedSurcharges`·`input.fscPercent` 는 **선택된 캐리어 것**이라 그대로 넘기면 안 된다(2026-10-06 까지 상수 FSC + 현재 캐리어 할증으로 계산해 "어느 쪽이 싼가"가 틀렸다). 같은 이유로 `resolvedAddonRates` 도 현재 캐리어 것뿐이라, 2026-12-21(로드맵 M0-3)까지 다른 캐리어 열은 애드온이 하드코딩 폴백으로 계산됐다. 이제 카드가 `useAddonRates` 를 캐리어마다 불러 그 캐리어의 DB 행을 `toQuoteAddonRates`(`quoteAddonRates.ts`, 계산기 폼과 공용)로 넘긴다. DB 행이 없는 캐리어는 빈 목록 → 하드코딩 표로, 그 캐리어 단독 견적과 같다. 게이트: `CarrierComparisonCard.test.tsx` 의 「the other carriers are priced on their own inputs」.
 
 **DHL × CN-S**: DHL 존 시트는 중국을 분할하지 않는다 — CN-S는 CN과 동일한 **Z1** 요율이며 라벨 `Z1/Asia (S.China=CN)`로 표기(2026-08-19 사용자 확인). UPS Z10·FedEx K는 남중국을 별도 존으로 유지.
 

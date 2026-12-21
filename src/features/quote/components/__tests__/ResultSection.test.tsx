@@ -57,6 +57,11 @@ vi.mock('@/features/dashboard/hooks/useSurcharges', () => ({
 }));
 
 const mockCalculateQuote = vi.fn<() => QuoteResult | null>(() => null);
+// The comparison card loads each carrier's add-on rates; keep it off the network.
+vi.mock('@/features/dashboard/hooks/useAddonRates', () => ({
+  useAddonRates: () => ({ rates: [], loading: false, error: null, retry: vi.fn() }),
+}));
+
 vi.mock('@/features/quote/services/calculationService', () => ({
   calculateQuote: () => mockCalculateQuote(),
 }));

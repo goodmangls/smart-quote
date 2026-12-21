@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useId } from 'react';
+import React, { useState, useId } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { QuoteInput, PackingType, Incoterm, ShippingItemType } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -12,6 +12,7 @@ import { useSurcharges } from '@/features/dashboard/hooks/useSurcharges';
 import { useAddonRates } from '@/features/dashboard/hooks/useAddonRates';
 import { useSyncToInput } from '@/features/quote/hooks/useSyncToInput';
 import { toQuoteSurcharges } from '@/features/quote/services/quoteSurcharges';
+import { toQuoteAddonRates } from '@/features/quote/services/quoteAddonRates';
 import { HelpCircle, X } from 'lucide-react';
 
 interface Props {
@@ -46,29 +47,8 @@ export const ServiceSection: React.FC<Props> = ({ input, onFieldChange, isMobile
   useSyncToInput(surcharges, 'resolvedSurcharges', setField, { transform: toQuoteSurcharges });
 
   // Sync resolved addon rates into QuoteInput for calculateQuote()
-  const transformAddonRates = useCallback(
-    (src: typeof dbAddonRates) =>
-      src.map(r => ({
-        code: r.code,
-        carrier: r.carrier,
-        nameEn: r.nameEn,
-        nameKo: r.nameKo,
-        chargeType: r.chargeType,
-        unit: r.unit,
-        amount: r.amount,
-        perKgRate: r.perKgRate,
-        ratePercent: r.ratePercent,
-        minAmount: r.minAmount,
-        fscApplicable: r.fscApplicable,
-        autoDetect: r.autoDetect,
-        selectable: r.selectable,
-        condition: r.condition,
-        detectRules: r.detectRules,
-      })),
-    [],
-  );
   useSyncToInput(dbAddonRates, 'resolvedAddonRates', setField, {
-    transform: transformAddonRates,
+    transform: toQuoteAddonRates,
     skip: dbAddonRates.length === 0,
   });
 
