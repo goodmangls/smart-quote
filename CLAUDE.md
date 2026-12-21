@@ -263,7 +263,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 정리는 동작을 바꾸지 않았다 — `smart-quote-api/script/calculator_golden.rb` 로 정리 전후 `QuoteCalculator` 출력을 떠서 `cmp` 로 비교했고 바이트 단위로 같았다(입력 범위는 스크립트 머리 주석에 있다: 3사 × 서류/비서류 × 존 맵의 전 국가 × 중량 목록 × 포장 3종 + 마진·FSC·환율·인코텀즈·부가 입력·DB FSC 행 조합 + 대조 픽스처 전부). **계산 코드를 동작 변경 없이 손볼 때는 이 스크립트로 전후를 비교할 것** — 사용법도 머리 주석에 있다. **예외 하나는 의도한 수정이다:** FedEx 의 옛 `greater_of` 는 DB 행의 `ratePercent` 를 버려서, `chargeType: calculated` 에 퍼센트만 있는 행이면 `amount` 를 청구했다. 화면(`calcAddonFee(rate, w, 0)`)은 `minAmount ?? amount` 를 청구하므로 저장 견적이 화면보다 낮았다(픽스처 `fedex_db_percent_row_bills_minimum`: 화면 120,000 / 옛 Ruby 99,999). 이제 같다. 같은 이유로 FedEx 옵션 패널(`normalizeFedexRates`)도 DB 행의 `ratePercent` 를 `null` 로 지워 99,999 를 보여 줬는데, 이제 유지해서 패널·화면 총액·저장 견적이 모두 같다(`src/config/__tests__/addon-utils.test.ts`). 실데이터 영향은 없다 — 시드에서 `ratePercent` 를 쓰는 행은 DHL `INS` 하나뿐이고, FedEx 행에 관리자가 퍼센트를 넣을 때만 도달한다.
 
-⚠️ **Document 무게 상한 경고문이 Ruby 에선 하드코딩이다.** `quote_calculator.rb` 는 비교는 상수로 하면서 메시지 문자열에는 `"2.0kg"`·`"2.5kg"`·`"5.0kg"` 를 박아 뒀다. TS 는 `${docCapKg}` 로 보간해 못 어긋난다 — 상한을 바꾸면 **Ruby 경고문만 거짓말**이 된다.
+✅ **Document 무게 상한 경고문도 상수를 보간한다 (2026-12-21, 로드맵 M0-5).** 전엔 `quote_calculator.rb` 가 비교는 상수로 하면서 메시지에는 `"2.0kg"`·`"2.5kg"`·`"5.0kg"` 를 박아 둬서, 상한을 바꾸면 Ruby 경고문만 옛 상한을 말했다. 이제 `add_document_cap_warning` 이 `*_DOC_MAX_KG` 를 보간하고, 문구가 FE(`${docCapKg}kg`)와 글자 단위로 같다 — 정수 상한은 `2kg`·`5kg` 로 찍힌다(그 전에 저장된 견적의 경고문은 `2.0kg` 그대로). 게이트: `spec/services/document_weight_cap_warning_spec.rb`(상수를 `stub_const` 로 바꿔 문구가 따라가는지까지 단언).
 
 #### 화면 표시와 실제 견적이 갈리는 곳 (미러와 별개, 전부 FE 내부)
 

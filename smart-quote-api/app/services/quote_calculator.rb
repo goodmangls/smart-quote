@@ -98,14 +98,24 @@ class QuoteCalculator
                          )
     end
 
-    if shipping_item_type == "DOCUMENT"
-      if @carrier == "DHL" && @billable_weight > Constants::DhlTariff::DHL_DOC_MAX_KG
-        @user_warnings << "Document rates apply up to 2.0kg on DHL; Parcel tariff used for this weight."
-      elsif @carrier == "FEDEX" && @billable_weight > Constants::FedexTariff::FEDEX_DOC_MAX_KG
-        @user_warnings << "Document rates apply up to 2.5kg on FedEx (Envelope/Pak); IP Parcel tariff used for this weight."
-      elsif @carrier == "UPS" && @billable_weight > Constants::UpsTariff::UPS_DOC_MAX_KG
-        @user_warnings << "Document rates apply up to 5.0kg on UPS; Parcel tariff used for this weight."
-      end
+    add_document_cap_warning if shipping_item_type == "DOCUMENT"
+  end
+
+  # The cap is interpolated, not written out, so the message cannot drift from
+  # the comparison — and an Integer cap prints as "2kg", like the frontend's
+  # `${docCapKg}kg` (calculationService.ts).
+  def add_document_cap_warning
+    cap_kg = case @carrier
+    when "DHL" then Constants::DhlTariff::DHL_DOC_MAX_KG
+    when "FEDEX" then Constants::FedexTariff::FEDEX_DOC_MAX_KG
+    when "UPS" then Constants::UpsTariff::UPS_DOC_MAX_KG
+    end
+    return if cap_kg.nil? || @billable_weight <= cap_kg
+
+    @user_warnings << if @carrier == "FEDEX"
+      "Document rates apply up to #{cap_kg}kg on FedEx (Envelope/Pak); IP Parcel tariff used for this weight."
+    else
+      "Document rates apply up to #{cap_kg}kg on #{@carrier}; Parcel tariff used for this weight."
     end
   end
 
