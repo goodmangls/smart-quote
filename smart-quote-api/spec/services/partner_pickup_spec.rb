@@ -11,6 +11,11 @@ RSpec.describe PartnerPickup do
 
   let(:help) { Constants::SeoulPickup::HELP_EMAIL }
 
+  it "offers the company contact address by default" do
+    skip "PARTNER_SUPPORT_EMAIL overrides the default here" if ENV["PARTNER_SUPPORT_EMAIL"]
+    expect(help).to eq("info@ksways.co")
+  end
+
   describe "#cost" do
     it "is the zone fee for the district in the pickup address" do
       expect(pickup(origin: { "city" => "Seoul", "address" => "Gangnam-gu" }).cost).to eq(45_000)

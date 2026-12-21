@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.10 | Last Updated: 2026-12-21
+> Version 3.8.11 | Last Updated: 2026-12-21
 
 ---
 
@@ -210,8 +210,8 @@ Most partners are overseas, so every partner quote response carries a `pickup` s
 in English. It states whether a pickup is included and its USD amount. When the
 district could not be read, when a Seoul shipment asks for no pickup, or when another
 city asks for one, it asks the partner to send the full address (with the district)
-or to contact us for help. The contact shown is the account manager's address by
-default; a developer can change it with the `PARTNER_SUPPORT_EMAIL` setting on the
+or to contact us for help. The contact shown is `info@ksways.co`, the same address the
+chatbot gives; a developer can change it with the `PARTNER_SUPPORT_EMAIL` setting on the
 backend.
 
 Before 2026-12-21 partner quotes never included the pickup fee; quotes saved before then

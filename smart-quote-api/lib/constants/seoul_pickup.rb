@@ -16,8 +16,8 @@ module Constants
     ].freeze
 
     # Where a partner asks for help with a pickup (most partners are overseas and
-    # may not know the exact Seoul address). The chatbot already sends pickup
-    # questions to the account manager; override with PARTNER_SUPPORT_EMAIL.
-    HELP_EMAIL = ENV.fetch("PARTNER_SUPPORT_EMAIL", "charlie@goodmangls.com").freeze
+    # may not know the exact Seoul address). The company's single contact address,
+    # the same one the chatbot gives; override with PARTNER_SUPPORT_EMAIL.
+    HELP_EMAIL = ENV.fetch("PARTNER_SUPPORT_EMAIL", "info@ksways.co").freeze
   end
 end
