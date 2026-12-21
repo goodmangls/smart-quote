@@ -269,7 +269,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 - ✅ **마진 입력칸 상한을 엔진과 통일 (2026-12-21).** 전엔 `FinancialSection.tsx` 가 `Math.min(v, 99.9)` 로 받고 엔진은 FE·BE 모두 `MAX_MARGIN_PERCENT = 80` 으로 clamp 해서, 95 를 입력하면 칸에는 95 가 보이는데 견적은 80 으로 계산됐다. 정책값은 80 으로 확정(사용자 결정). 입력칸이 같은 상수를 읽어 `max` 속성과 입력 clamp 를 건다 — 상한을 바꾸려면 `business-rules.ts`·`rates.rb` 의 상수를 움직일 것. 게이트: `FinancialSectionMargin.test.tsx` 의 「cap matches the pricing engine」.
 - ✅ **애드온 패널 합계 = 견적 계산기 합계 (2026-12-21, 로드맵 M0-2).** 3개 패널(`UpsAddOnPanel`·`DhlAddOnPanel`·`FedExAddOnPanel`)이 합계를 직접 계산하지 않고 `calculate*AddOnCosts` 를 부른다. 자동 감지 개수(UPS AHS·DHL OSP/OWT)도 계산기가 내보내는 `countUpsAdditionalHandling`·`countDhlOversizeAndOverweight` 를 쓴다. 전엔 패널이 계산기를 다시 구현해서 세 군데가 갈렸다 — DB 행에 `detectRules` 는 있고 `autoDetect` 가 꺼져 있으면 패널은 하드코딩 규칙으로, 견적은 DB 규칙으로 감지했고(관리자 입력만으로 도달), FedEx 패널은 선택 애드온만 FSC 없이 더하고 자동 감지 요금(비표준화물·US 수입 수수료 USI)을 합계에서 뺐다. 실측: UPS 패널 3,642 / 견적 28,642, DHL 0 / 40,000, FedEx(US·75kg·DGA·FSC 41.75%) 177,000 / 790,896. 이제 같다. ⚠️ DB 행의 `autoDetect` 플래그는 계산에 쓰이지 않는다 — `detectRules` 가 있으면 그 규칙으로 감지한다(견적은 원래 그랬다). FedEx 패널은 `fscPercent` prop 을 받는다. 게이트: `components/__tests__/addOnPanelParity.test.tsx` 가 위 세 경우를 포함해 패널 합계 = 계산기 합계를 단언한다. 패널 행마다 보이는 개별 단가(`getDisplayAmount`)와 FedEx 비표준화물 안내 목록은 아직 패널 자체 계산이다(합계에는 영향 없음).
-- ⚠️ **`manualDomesticCost`·`domesticTruckType` 은 죽은 배선이다.** 파라미터·DB 컬럼·시리얼라이저에 양쪽 다 있지만 **어느 계산기도 읽지 않는다**(FE 에선 `types.ts` 에만 등장). 배선돼 있으니 동작한다고 가정하지 말 것.
+- ✅ **`manualDomesticCost`·`domesticTruckType` 배선 제거, 파트너 픽업비는 서울발만 청구 (2026-12-21, 로드맵 M0-6).** 두 값은 어느 계산기도 읽지 않았는데, 파트너 API 가 `terms.pickup_cost` 를 바로 이 `manualDomesticCost` 로 넘겨서 **파트너 견적에 픽업비가 한 번도 청구되지 않았다.** 이제 파트너 픽업비는 계산기 화면과 같은 `pickupInSeoulCost` 로 가고, `pickup_required` 가 참이고 `origin.city` 가 서울(`Seoul`·`서울`·`서울특별시`, 대소문자·앞뒤 공백·` City` 무시)일 때만 붙는다 — 픽업은 서울발 서비스이고 다른 지역은 기본 픽업비가 없다(사용자 결정). 두 필드는 요청 파라미터·범위 검사·입력 저장·시리얼라이저·`types.ts` 에서 뺐다. DB 컬럼(`manual_domestic_cost`·`domestic_truck_type`)은 옛 견적 보존용으로 남아 있지만 더 쓰이지 않는다. 게이트: `partner_quote_input_spec.rb`(서울/서울 외/도시 미기재/`"false"` 문자열, 실제 계산기로 저장 총액이 픽업비만큼 늘어나는지).
 
 ### Calculation Pipeline
 
@@ -448,6 +448,8 @@ POST   /api/v1/quote_api/quotes  # Partner-facing calculate + save.
                                  # margin_percent is not permitted. Response is USD total
                                  # only (no breakdown/margin). Throttled 30/min + 500/day
                                  # per key. Keys: bin/rails partner_api_keys:issue[...]
+                                 # terms.pickup_cost is charged only with pickup_required
+                                 # and a Seoul origin.city (pickup is Seoul-only).
 
 # Authentication
 POST   /api/v1/auth/login        # JWT Login

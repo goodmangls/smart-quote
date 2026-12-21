@@ -49,7 +49,7 @@ class PartnerQuoteInput
       "dutyTaxEstimate" => (@api.dig("terms", "duty_tax_estimate") || 0).to_f,
       "exchangeRate" => (@api["exchange_rate"].presence || Constants::Rates::DEFAULT_EXCHANGE_RATE).to_f,
       "fscPercent" => fsc_percent.to_f,
-      "manualDomesticCost" => pickup_cost,
+      "pickupInSeoulCost" => pickup_cost,
       "manualPackingCost" => @api.dig("cargo", "manual_packing_cost"),
       "manualSurgeCost" => (@api["manual_surcharge_cost"] || 0).to_f,
       "overseasCarrier" => carrier,
@@ -71,11 +71,22 @@ class PartnerQuoteInput
     carrier == "DHL" ? Constants::Rates::DEFAULT_FSC_PERCENT_DHL : Constants::Rates::DEFAULT_FSC_PERCENT
   end
 
-  # Only billed when the partner asked for pickup.
+  # Pickup is a Seoul-origin service: it is billed only when the partner asked
+  # for pickup AND the shipment leaves from Seoul. Other origins carry no pickup
+  # fee, even if a pickup_cost is sent. (The calculator form works the same way:
+  # its pickup field is a list of Seoul districts.)
+  SEOUL_CITY_NAMES = %w[seoul 서울 서울시 서울특별시].freeze
+
   def pickup_cost
-    return 0 unless @api.dig("terms", "pickup_required")
+    return 0 unless ActiveModel::Type::Boolean.new.cast(@api.dig("terms", "pickup_required"))
+    return 0 unless seoul_origin?
 
     (@api.dig("terms", "pickup_cost") || 0).to_f
+  end
+
+  def seoul_origin?
+    city = @api.dig("origin", "city").to_s.strip.downcase.delete_suffix(" city")
+    SEOUL_CITY_NAMES.include?(city)
   end
 
   def normalize_package(package, idx)

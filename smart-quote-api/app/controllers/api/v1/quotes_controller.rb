@@ -27,7 +27,6 @@ module Api
         "exchangeRate" => { min: 0, exclusive_min: true, max: 10_000 },
         "fscPercent" => { min: 0, max: 200 },
         "dutyTaxEstimate" => { min: 0 },
-        "manualDomesticCost" => { min: 0 },
         "manualPackingCost" => { min: 0 },
         "manualSurgeCost" => { min: 0 },
         "pickupInSeoulCost" => { min: 0 },
@@ -476,7 +475,7 @@ module Api
           :incoterm, :packingType, :shippingItemType, :shippingMode,
           :marginPercent, :dutyTaxEstimate,
           :exchangeRate, :fscPercent,
-          :manualDomesticCost, :manualPackingCost, :manualSurgeCost,
+          :manualPackingCost, :manualSurgeCost,
           :overseasCarrier, :customerId, :pickupInSeoulCost,
           :dhlDeclaredValue, :fedexDeclaredValue,
           dhlAddOns: [],
@@ -505,7 +504,6 @@ module Api
           profit_margin: result[:profitMargin],
           billable_weight: result[:billableWeight],
           applied_zone: result[:appliedZone],
-          domestic_truck_type: result[:domesticTruckType],
           carrier: result[:carrier],
           transit_time: result[:transitTime]
         }

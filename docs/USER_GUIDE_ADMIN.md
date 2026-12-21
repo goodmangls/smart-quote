@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.7 | Last Updated: 2026-12-21
+> Version 3.8.8 | Last Updated: 2026-12-21
 
 ---
 
@@ -195,6 +195,12 @@ wins over the P90 default. Deactivating all matching rules falls back to **24%**
 > Partners cannot set their own margin. The API ignores any `margin_percent` a caller
 > sends — margin is always resolved from these rules, because it is what keeps our
 > cost basis out of the partner-facing response.
+
+**Pickup fee on partner quotes.** Pickup is a Seoul-origin service. A partner quote
+adds the `terms.pickup_cost` it sends only when `terms.pickup_required` is true **and**
+`origin.city` is Seoul (`Seoul`, `서울` or `서울특별시`). For any other origin, or when
+the city is missing, no pickup fee is added. Before 2026-12-21 partner quotes never
+included the pickup fee; quotes saved before then are not recalculated.
 
 ### CRUD Operations
 

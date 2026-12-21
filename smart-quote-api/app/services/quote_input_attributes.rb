@@ -28,7 +28,6 @@ class QuoteInputAttributes
     duty_tax_estimate: [ "dutyTaxEstimate", 0 ],
     exchange_rate: [ "exchangeRate", nil ],
     fsc_percent: [ "fscPercent", nil ],
-    manual_domestic_cost: [ "manualDomesticCost", nil ],
     manual_packing_cost: [ "manualPackingCost", nil ],
     manual_surge_cost: [ "manualSurgeCost", 0 ],
     pickup_in_seoul_cost: [ "pickupInSeoulCost", 0 ],

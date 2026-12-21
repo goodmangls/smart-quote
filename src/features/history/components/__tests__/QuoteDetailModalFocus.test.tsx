@@ -26,7 +26,6 @@ const quote = {
   dutyTaxEstimate: 0,
   exchangeRate: 1300,
   fscPercent: 46.5,
-  manualDomesticCost: null,
   manualPackingCost: null,
   overseasCarrier: 'UPS',
   items: [],
