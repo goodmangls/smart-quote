@@ -125,52 +125,68 @@ RSpec.describe "Partner quote input mapping", type: :request do
   end
 
   # Until 2026-12-21 pickup_cost was handed over as manualDomesticCost, a key
-  # no calculator reads, so partner quotes never charged it. It now goes in
-  # pickupInSeoulCost — the field the calculator form uses for the same thing —
-  # and only for a Seoul origin: pickup is a Seoul service, other origins carry
-  # no pickup fee.
-  describe "pickup cost is conditional on pickup_required and a Seoul origin" do
+  # no calculator reads, so partner quotes never charged pickup. Now pickup is
+  # charged in pickupInSeoulCost (the calculator form's field), only for a Seoul
+  # origin, at the Seoul zone fee for the district in the pickup address — the
+  # cheapest zone when none can be read. The partner's own pickup_cost is not
+  # used. District matching itself is in spec/services/seoul_pickup_zone_spec.rb.
+  describe "pickup cost: Seoul origin only, priced by the pickup district" do
     let(:seoul) { minimal.deep_merge(origin: { city: "Seoul" }) }
+    let(:pickup) { { terms: { pickup_required: true } } }
 
-    it "uses pickup_cost when pickup_required is truthy and the origin is Seoul" do
+    it "charges the zone fee for the district in the pickup address" do
       input = calculator_input do
-        post_partner(seoul.deep_merge(terms: { pickup_required: true, pickup_cost: 80_000 }))
+        post_partner(seoul.deep_merge(pickup).deep_merge(origin: { address: "152 Teheran-ro, Gangnam-gu" }))
       end
-      expect(input["pickupInSeoulCost"]).to eq(80_000.0)
+      expect(input["pickupInSeoulCost"]).to eq(45_000)
       expect(input).not_to have_key("manualDomesticCost")
     end
 
-    it "ignores pickup_cost when pickup_required is falsy" do
+    it "reads the district from the location note too" do
       input = calculator_input do
-        post_partner(seoul.deep_merge(terms: { pickup_required: false, pickup_cost: 80_000 }))
+        post_partner(seoul.deep_merge(pickup).deep_merge(origin: { location_note: "노원구 물류센터" }))
+      end
+      expect(input["pickupInSeoulCost"]).to eq(55_000)
+    end
+
+    it "uses the cheapest zone when no district can be read" do
+      input = calculator_input { post_partner(seoul.deep_merge(pickup)) }
+      expect(input["pickupInSeoulCost"]).to eq(30_000)
+    end
+
+    it "ignores a pickup_cost sent by the partner" do
+      input = calculator_input do
+        post_partner(seoul.deep_merge(terms: { pickup_required: true, pickup_cost: 1 })
+                          .deep_merge(origin: { address: "Mapo-gu" }))
+      end
+      expect(input["pickupInSeoulCost"]).to eq(30_000)
+    end
+
+    it "charges nothing when pickup_required is falsy" do
+      input = calculator_input do
+        post_partner(seoul.deep_merge(terms: { pickup_required: false }, origin: { address: "Gangnam-gu" }))
       end
       expect(input["pickupInSeoulCost"]).to eq(0)
     end
 
     it "accepts the Korean and spaced spellings of Seoul" do
       [ "서울", "서울특별시", "  SEOUL ", "Seoul City" ].each do |city|
-        input = calculator_input do
-          post_partner(minimal.deep_merge(origin: { city: city },
-                                          terms: { pickup_required: true, pickup_cost: 80_000 }))
-        end
-        expect(input["pickupInSeoulCost"]).to eq(80_000.0), "city #{city.inspect}"
+        input = calculator_input { post_partner(minimal.deep_merge(pickup).deep_merge(origin: { city: city })) }
+        expect(input["pickupInSeoulCost"]).to eq(30_000), "city #{city.inspect}"
       end
     end
 
     it "charges no pickup outside Seoul, or when the city is not given" do
       [ "Busan", "Incheon", nil ].each do |city|
-        origin = city ? { city: city } : {}
-        input = calculator_input do
-          post_partner(minimal.deep_merge(origin: origin,
-                                          terms: { pickup_required: true, pickup_cost: 80_000 }))
-        end
+        origin = city ? { city: city, address: "Gangnam-gu" } : { address: "Gangnam-gu" }
+        input = calculator_input { post_partner(minimal.deep_merge(pickup).deep_merge(origin: origin)) }
         expect(input["pickupInSeoulCost"]).to eq(0), "city #{city.inspect}"
       end
     end
 
     it "treats a string \"false\" as no pickup" do
       input = calculator_input do
-        post_partner(seoul.deep_merge(terms: { pickup_required: "false", pickup_cost: 80_000 }))
+        post_partner(seoul.deep_merge(terms: { pickup_required: "false" }))
       end
       expect(input["pickupInSeoulCost"]).to eq(0)
     end
@@ -180,11 +196,11 @@ RSpec.describe "Partner quote input mapping", type: :request do
 
       post_partner(seoul)
       without_pickup = Quote.last.total_quote_amount
-      post_partner(seoul.deep_merge(terms: { pickup_required: true, pickup_cost: 80_000 }))
+      post_partner(seoul.deep_merge(pickup).deep_merge(origin: { address: "Songpa-gu" }))
       with_pickup = Quote.last
 
-      expect(with_pickup.pickup_in_seoul_cost).to eq(80_000)
-      expect(with_pickup.total_quote_amount - without_pickup).to eq(80_000)
+      expect(with_pickup.pickup_in_seoul_cost).to eq(45_000)
+      expect(with_pickup.total_quote_amount - without_pickup).to eq(45_000)
     end
   end
 

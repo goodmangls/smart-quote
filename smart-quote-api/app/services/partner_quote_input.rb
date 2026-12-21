@@ -73,15 +73,21 @@ class PartnerQuoteInput
 
   # Pickup is a Seoul-origin service: it is billed only when the partner asked
   # for pickup AND the shipment leaves from Seoul. Other origins carry no pickup
-  # fee, even if a pickup_cost is sent. (The calculator form works the same way:
-  # its pickup field is a list of Seoul districts.)
+  # fee. The fee is ours, not the partner's: it comes from the Seoul zone table
+  # (the calculator form's pickup selector), for the district named in the
+  # pickup address — or the cheapest zone when no district can be read.
+  # A pickup_cost the partner sends is not used, as with margin_percent.
   SEOUL_CITY_NAMES = %w[seoul 서울 서울시 서울특별시].freeze
 
   def pickup_cost
     return 0 unless ActiveModel::Type::Boolean.new.cast(@api.dig("terms", "pickup_required"))
     return 0 unless seoul_origin?
 
-    (@api.dig("terms", "pickup_cost") || 0).to_f
+    SeoulPickupZone.resolve(
+      @api.dig("origin", "address"),
+      @api.dig("origin", "location_note"),
+      @api.dig("origin", "city")
+    )[:cost]
   end
 
   def seoul_origin?

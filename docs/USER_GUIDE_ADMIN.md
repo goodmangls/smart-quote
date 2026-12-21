@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.8 | Last Updated: 2026-12-21
+> Version 3.8.9 | Last Updated: 2026-12-21
 
 ---
 
@@ -197,10 +197,18 @@ wins over the P90 default. Deactivating all matching rules falls back to **24%**
 > cost basis out of the partner-facing response.
 
 **Pickup fee on partner quotes.** Pickup is a Seoul-origin service. A partner quote
-adds the `terms.pickup_cost` it sends only when `terms.pickup_required` is true **and**
-`origin.city` is Seoul (`Seoul`, `서울` or `서울특별시`). For any other origin, or when
-the city is missing, no pickup fee is added. Before 2026-12-21 partner quotes never
-included the pickup fee; quotes saved before then are not recalculated.
+includes a pickup fee only when `terms.pickup_required` is true **and** `origin.city` is
+Seoul (`Seoul`, `서울` or `서울특별시`). Other origins, or a missing city, get no pickup fee.
+
+The fee comes from the same Seoul zone table as the calculator's pickup selector, not
+from the partner. The system looks for a district in `origin.address` or
+`origin.location_note` — written with "gu", such as `마포구` or `Mapo-gu` — and charges
+that district's zone. If no district can be found, it charges the **cheapest zone**.
+A `terms.pickup_cost` sent by the partner is ignored.
+
+Before 2026-12-21 partner quotes never included the pickup fee; quotes saved before then
+are not recalculated. To change a zone fee, a developer updates the table in code (it is
+not an admin setting).
 
 ### CRUD Operations
 
