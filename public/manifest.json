@@ -1,7 +1,7 @@
 {
   "name": "BridgeLogis",
   "short_name": "BridgeLogis",
-  "description": "International shipping cost calculator for KS Ways",
+  "description": "International express shipping quote calculator",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f9fafb",
