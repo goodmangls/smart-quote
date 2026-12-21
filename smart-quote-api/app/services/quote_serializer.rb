@@ -13,7 +13,6 @@ class QuoteSerializer
       totalQuoteAmount: quote.total_quote_amount.to_i,
       totalQuoteAmountUsd: quote.total_quote_amount_usd.to_f.round(2),
       billableWeight: quote.billable_weight.to_f,
-      domesticTruckType: quote.domestic_truck_type,
       status: quote.status,
       customerName: quote.customer&.company_name,
       validityDate: quote.validity_date&.iso8601,
@@ -46,7 +45,6 @@ class QuoteSerializer
       dutyTaxEstimate: quote.duty_tax_estimate.to_i,
       exchangeRate: quote.exchange_rate.to_f,
       fscPercent: quote.fsc_percent.to_f,
-      manualDomesticCost: quote.manual_domestic_cost&.to_i,
       manualPackingCost: quote.manual_packing_cost&.to_i,
       items: quote.items,
       # Result
@@ -54,7 +52,6 @@ class QuoteSerializer
       totalQuoteAmountUSD: quote.total_quote_amount_usd.to_f.round(2),
       billableWeight: quote.billable_weight.to_f,
       appliedZone: quote.applied_zone,
-      domesticTruckType: quote.domestic_truck_type,
       warnings: quote.warnings,
       customerId: quote.customer_id,
       customerName: quote.customer&.company_name,

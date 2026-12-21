@@ -2,7 +2,7 @@
 
 > **KS Ways** International Logistics Quoting System
 >
-> Version 3.11.1 | Last Updated: 2026-11-19
+> Version 3.11.3 | Last Updated: 2026-12-21
 
 ---
 
@@ -143,6 +143,7 @@ When selecting **WOODEN_BOX**, **SKID**, or **VACUUM**, a detailed info panel sh
 - **UPS Add-Ons**: Additional Handling Surcharge (AHS), Large Package, Over Maximum, Surge Fee (auto-detected for Middle East/Israel), etc.
 - **DHL Add-Ons**: Non-Stackable, Overweight, Remote Area, Emergency Situation (EMG), Trade Sanctions (TSD), Manual Waybill (MWB), Lithium Battery (LBI/LBM), etc.
 - **FedEx Add-Ons**: Saturday Pickup/Delivery, Residential Delivery, signature options (Indirect/Direct/Adult), Dangerous Goods (accessible/inaccessible), Dry Ice, Address Correction, Broker Select, Declared Value. Non-standard handling (Additional Handling – Dimension/Weight/Packaging, Oversize, Unauthorized Package) is **auto-detected** from box dimensions and weight.
+- **Panel total**: the "+N KRW" figure in each panel's header is the same add-on total the quote uses — auto-detected fees, selected add-ons and fuel surcharge (FSC) included. For FedEx this changed on 2026-12-21: the figure used to leave out auto-detected fees and FSC.
 
 ### FedEx Non-Standard Handling — two rules worth knowing
 
@@ -165,7 +166,7 @@ When entering a destination ZIP code, the system automatically checks against 86
 
 ### Carrier Comparison
 
-A comparison card shows estimated costs for UPS, DHL, and FedEx side-by-side. Each carrier uses its own FSC% for accurate comparison. Click **Switch** to change the active carrier.
+A comparison card shows estimated costs for UPS, DHL, and FedEx side-by-side. Each carrier is priced on its own inputs — its own FSC%, its own surcharges and, since 2026-12-21, its own add-on rates — so each column equals the quote you would get after switching to that carrier. Click **Switch** to change the active carrier.
 
 If the destination country has no zone in a carrier's official zone table, that carrier's column shows **"No zone — quote unavailable"** instead of a price — the system never prices an unmapped destination off a guessed zone. If the *selected* carrier has no zone for the destination, the result panel shows a notice instead of a quote; choose another carrier or contact the operations team.
 

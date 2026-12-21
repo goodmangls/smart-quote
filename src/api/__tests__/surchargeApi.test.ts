@@ -17,11 +17,14 @@ describe('surchargeApi write requests', () => {
   });
 
   // The API permits snake_case only and drops anything else without an error.
-  it('sends every form field under the name the API permits', async () => {
-    await createSurcharge(fixture.form as Partial<SurchargeRule>);
+  it.each([
+    ['a UPS rule', fixture],
+    ['a FedEx-only rule', fixture.fedex],
+  ])('sends every form field under the name the API permits (%s)', async (_name, payload) => {
+    await createSurcharge(payload.form as Partial<SurchargeRule>);
 
     expect(mockRequest.mock.calls[0][0]).toBe('/api/v1/surcharges');
-    expect(sentBody()).toEqual(fixture.request);
+    expect(sentBody()).toEqual(payload.request);
   });
 
   it('keeps nulls, so an edit can clear the end date and the countries', async () => {

@@ -107,3 +107,13 @@ describe('SurchargeForm — accessible names', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe('SurchargeForm — carriers', () => {
+  // Surcharge::CARRIERS on the API accepts the same three.
+  it('offers every quoted carrier, FedEx included', () => {
+    renderForm();
+
+    const select = screen.getByLabelText(/^Carrier/i) as HTMLSelectElement;
+    expect([...select.options].map((o) => o.value)).toEqual(['', 'UPS', 'DHL', 'FEDEX']);
+  });
+});

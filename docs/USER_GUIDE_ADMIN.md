@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.4 | Last Updated: 2026-10-27
+> Version 3.8.11 | Last Updated: 2026-12-21
 
 ---
 
@@ -78,7 +78,7 @@ Access via `/admin` (header **Admin** link).
 ### Key Differences from Member View
 
 1. **Margin Breakdown Visible**: Full cost breakdown including margin percentage, cost amount, and profit
-2. **Margin Slider**: Manually adjust target margin percentage at any time
+2. **Margin Slider**: Manually adjust target margin percentage at any time (0–80%; a higher entry is set to 80%, the same cap the quote engine uses)
 3. **Admin Widgets Panel**: Additional management widgets below the calculator (see sections 4-10)
 4. **No Slack Notification**: Admin saves do not trigger Slack alerts
 
@@ -148,6 +148,13 @@ Six new selectable DHL add-ons are available:
 | LBI | Lithium Ion Battery | ₩10,000 |
 | LBM | Lithium Metal Battery | ₩10,000 |
 
+### Add-On Panel Totals and DB Detect Rules
+
+The "+N KRW" figure in each add-on panel is the add-on total the quote uses (calculated by the same code since 2026-12-21).
+
+- When a DB add-on rate row has **detect rules** (for example a UPS AHS weight threshold or a DHL OSP size limit), those rules decide auto-detection. The row's *auto-detect* flag does not switch them off.
+- Before 2026-12-21 the panel ignored such rules when the flag was off, so it could show a lower figure than the quote. Saved quotes were already priced by the rules and are not recalculated.
+
 ### Incoterm Policy
 
 > **Note**: UPS/DHL/FedEx express shipments use **DAP only** — no exceptions.
@@ -188,6 +195,28 @@ wins over the P90 default. Deactivating all matching rules falls back to **24%**
 > Partners cannot set their own margin. The API ignores any `margin_percent` a caller
 > sends — margin is always resolved from these rules, because it is what keeps our
 > cost basis out of the partner-facing response.
+
+**Pickup fee on partner quotes.** Pickup is a Seoul-origin service. A partner quote
+includes a pickup fee only when `terms.pickup_required` is true **and** `origin.city` is
+Seoul (`Seoul`, `서울` or `서울특별시`). Other origins, or a missing city, get no pickup fee.
+
+The fee comes from the same Seoul zone table as the calculator's pickup selector, not
+from the partner. The system looks for a district in `origin.address` or
+`origin.location_note` — written with "gu", such as `마포구` or `Mapo-gu` — and charges
+that district's zone. If no district can be found, it charges the **cheapest zone**.
+A `terms.pickup_cost` sent by the partner is ignored.
+
+Most partners are overseas, so every partner quote response carries a `pickup` section
+in English. It states whether a pickup is included and its USD amount. When the
+district could not be read, when a Seoul shipment asks for no pickup, or when another
+city asks for one, it asks the partner to send the full address (with the district)
+or to contact us for help. The contact shown is `info@ksways.co`, the same address the
+chatbot gives; a developer can change it with the `PARTNER_SUPPORT_EMAIL` setting on the
+backend.
+
+Before 2026-12-21 partner quotes never included the pickup fee; quotes saved before then
+are not recalculated. To change a zone fee, a developer updates the table in code (it is
+not an admin setting).
 
 ### CRUD Operations
 
@@ -237,10 +266,10 @@ Full CRUD for carrier-specific surcharges.
 |-------|-------------|
 | Code | Unique surcharge code (e.g., `UPS_AHS`) |
 | Name / Name (KO) | English and Korean surcharge names |
-| Carrier | UPS, DHL, or All Carriers (All Carriers includes FedEx) |
+| Carrier | UPS, DHL, FedEx, or All Carriers. FedEx-only rules can be saved since 2026-12-21; before that FedEx could only be reached through All Carriers |
 | Type | Fixed (KRW per shipment) or Rate (% of the base freight) |
 | Amount | Surcharge amount in KRW or % |
-| Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Needs a carrier, because zone numbers differ by carrier; each entry must be one of that carrier's zones. Saved as zone keys (`Z1/Asia` becomes `Z1`) |
+| Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Needs a carrier, because zone numbers differ by carrier; each entry must be one of that carrier's zones. Saved as zone keys (`Z1/Asia` becomes `Z1`). FedEx uses letter zones, e.g. `P` (Japan) or `P,F` (`P/Japan` becomes `P`) |
 | Country Codes | Optional. Comma-separated, e.g. `IL, UA`. Empty = every country |
 | Active | Unticking it stops the surcharge and removes it from the list, as Delete does. Add the same code again to bring it back; it starts from blank fields, so fill in every value again |
 | Effective From / To | The surcharge applies from the first date to the last, both included. Empty end date = no end |

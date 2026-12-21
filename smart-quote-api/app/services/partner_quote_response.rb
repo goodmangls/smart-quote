@@ -54,6 +54,10 @@ class PartnerQuoteResponse
         currency: "USD",
         total: result[:totalQuoteAmountUSD].to_f.round(2)
       },
+      # English notice on Seoul pickup (PartnerPickup): what was charged and,
+      # when we could not place the pickup, how to reach us for help.
+      pickup: PartnerPickup.new(@api).notice(amount_krw: quote.pickup_in_seoul_cost,
+                                             exchange_rate: quote.exchange_rate),
       transit_time: {
         value: result[:transitTime],
         unit: "business_days"

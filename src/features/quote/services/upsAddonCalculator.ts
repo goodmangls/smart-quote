@@ -17,6 +17,43 @@ import {
 import { Incoterm } from "@/types";
 import { applyPackingDimensions } from "@/lib/packing-utils";
 
+/** UPS DB rows when the admin table has any, else undefined (hardcoded table). */
+const upsDbRates = (input: Pick<QuoteInput, "resolvedAddonRates">) => {
+  const rows = input.resolvedAddonRates?.filter(r => r.carrier === 'UPS');
+  return rows && rows.length > 0 ? rows : undefined;
+};
+
+/**
+ * Cartons that trigger Additional Handling. A DB AHS row with detectRules decides;
+ * otherwise the hardcoded UPS criteria do. The add-on panel shows this same count.
+ */
+export const countUpsAdditionalHandling = (
+  input: Pick<QuoteInput, "items" | "packingType" | "resolvedAddonRates">,
+): number => {
+  const dbRates = upsDbRates(input);
+  const ahsDef = findRate("AHS", dbRates, UPS_ADDON_RATES);
+  let ahsCount = 0;
+  input.items.forEach((item) => {
+    const packed = applyPackingDimensions(item.length, item.width, item.height, item.weight, input.packingType);
+    const { l, w, h, weight } = packed;
+
+    if (dbRates && ahsDef?.detectRules) {
+      const rules = ahsDef.detectRules;
+      const wt = (rules.weight_threshold as number) ?? 25;
+      const ml = (rules.max_longest as number) ?? 122;
+      const ms = (rules.max_second as number) ?? 76;
+      const pt = (rules.packing_types as string[]) ?? ['WOODEN_BOX', 'SKID'];
+      const sorted = [l, w, h].sort((a, b) => b - a);
+      if (weight > wt || sorted[0] > ml || sorted[1] > ms || pt.includes(input.packingType)) {
+        ahsCount += item.quantity;
+      }
+    } else if (isUpsAdditionalHandling(l, w, h, weight, input.packingType)) {
+      ahsCount += item.quantity;
+    }
+  });
+  return ahsCount;
+};
+
 export const calculateUpsAddOnCosts = (
   input: QuoteInput,
   billableWeight: number,
@@ -27,8 +64,8 @@ export const calculateUpsAddOnCosts = (
   let total = 0;
 
   // Use DB rates if available, otherwise hardcoded
-  const dbRates = input.resolvedAddonRates?.filter(r => r.carrier === 'UPS');
-  const useDb = dbRates && dbRates.length > 0;
+  const dbRates = upsDbRates(input);
+  const useDb = dbRates !== undefined;
 
   const findUpsRate = (code: string): AddonRateLike | null =>
     findRate(code, useDb ? dbRates : undefined, UPS_ADDON_RATES) ??
@@ -45,27 +82,8 @@ export const calculateUpsAddOnCosts = (
   total += UPS_INTERNATIONAL_PROCESSING_FEE_KRW;
 
   // 2. Auto-detected: AHS (Additional Handling)
-  let ahsCount = 0;
   const ahsDef = findUpsRate("AHS");
-
-  input.items.forEach((item) => {
-    const packed = applyPackingDimensions(item.length, item.width, item.height, item.weight, input.packingType);
-    const { l, w, h, weight } = packed;
-
-    if (useDb && ahsDef?.detectRules) {
-      const rules = ahsDef.detectRules;
-      const wt = (rules.weight_threshold as number) ?? 25;
-      const ml = (rules.max_longest as number) ?? 122;
-      const ms = (rules.max_second as number) ?? 76;
-      const pt = (rules.packing_types as string[]) ?? ['WOODEN_BOX', 'SKID'];
-      const sorted = [l, w, h].sort((a, b) => b - a);
-      if (weight > wt || sorted[0] > ml || sorted[1] > ms || pt.includes(input.packingType)) {
-        ahsCount += item.quantity;
-      }
-    } else {
-      if (isUpsAdditionalHandling(l, w, h, weight, input.packingType)) ahsCount += item.quantity;
-    }
-  });
+  const ahsCount = countUpsAdditionalHandling(input);
 
   if (ahsCount > 0 && ahsDef) {
     const amount = ahsDef.amount * ahsCount;

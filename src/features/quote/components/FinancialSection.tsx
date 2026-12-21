@@ -2,6 +2,7 @@ import React, { useId } from 'react';
 import { QuoteInput } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { UPS_FSC_URL, DHL_FSC_URL, FEDEX_FSC_URL, defaultFscFor } from '@/config/rates';
+import { MAX_MARGIN_PERCENT } from '@/config/business-rules';
 import { TrendingUp, ExternalLink, Target } from 'lucide-react';
 import { formatKRW } from '@/lib/format';
 import { inputStyles } from './input-styles';
@@ -164,10 +165,13 @@ export const FinancialSection: React.FC<Props> = ({
                 type='number'
                 step='0.1'
                 min='0'
+                max={MAX_MARGIN_PERCENT}
                 value={input.marginPercent}
                 onChange={(e) => {
                   const v = Number(e.target.value);
-                  onFieldChange('marginPercent', isNaN(v) || v < 0 ? 0 : Math.min(v, 99.9));
+                  // Same cap as the pricing engine (FE and BE), so the field never
+                  // shows a margin the quote does not use.
+                  onFieldChange('marginPercent', isNaN(v) || v < 0 ? 0 : Math.min(v, MAX_MARGIN_PERCENT));
                 }}
                 className={`${ic} pr-16`}
                 placeholder='15'

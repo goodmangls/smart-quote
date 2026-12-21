@@ -14,10 +14,6 @@ MarginRule.create!([
     match_email: "jaehong.lim@goodmangls.com", weight_min: 20, margin_percent: 19 },
   { name: "굿맨GLS 임재홍 <20kg", rule_type: "weight_based", priority: 100,
     match_email: "jaehong.lim@goodmangls.com", weight_min: 0, weight_max: 19.99, margin_percent: 24 },
-  { name: "굿맨GLS 이창희 ≥20kg", rule_type: "weight_based", priority: 100,
-    match_email: "charlie@goodmangls.com", weight_min: 20, margin_percent: 19 },
-  { name: "굿맨GLS 이창희 <20kg", rule_type: "weight_based", priority: 100,
-    match_email: "charlie@goodmangls.com", weight_min: 0, weight_max: 19.99, margin_percent: 24 },
 
   # Priority 1 (code P100): 용성종합물류 flat override
   { name: "용성종합물류 고정", rule_type: "flat", priority: 100,

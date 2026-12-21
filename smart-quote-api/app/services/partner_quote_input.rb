@@ -49,7 +49,7 @@ class PartnerQuoteInput
       "dutyTaxEstimate" => (@api.dig("terms", "duty_tax_estimate") || 0).to_f,
       "exchangeRate" => (@api["exchange_rate"].presence || Constants::Rates::DEFAULT_EXCHANGE_RATE).to_f,
       "fscPercent" => fsc_percent.to_f,
-      "manualDomesticCost" => pickup_cost,
+      "pickupInSeoulCost" => PartnerPickup.new(@api).cost,
       "manualPackingCost" => @api.dig("cargo", "manual_packing_cost"),
       "manualSurgeCost" => (@api["manual_surcharge_cost"] || 0).to_f,
       "overseasCarrier" => carrier,
@@ -69,13 +69,6 @@ class PartnerQuoteInput
 
   def carrier_default_fsc
     carrier == "DHL" ? Constants::Rates::DEFAULT_FSC_PERCENT_DHL : Constants::Rates::DEFAULT_FSC_PERCENT
-  end
-
-  # Only billed when the partner asked for pickup.
-  def pickup_cost
-    return 0 unless @api.dig("terms", "pickup_required")
-
-    (@api.dig("terms", "pickup_cost") || 0).to_f
   end
 
   def normalize_package(package, idx)

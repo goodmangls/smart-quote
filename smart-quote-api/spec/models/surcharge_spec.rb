@@ -134,4 +134,27 @@ RSpec.describe Surcharge do
   it "matches country codes typed in lower case" do
     expect(build_surcharge(country_codes: "il, ua").matches_country?("IL")).to be(true)
   end
+
+  describe "FedEx rules" do
+    it "accepts FedEx as a carrier" do
+      expect(build_surcharge(carrier: "FEDEX")).to be_valid
+    end
+
+    it "stores FedEx letter zones as rate keys and matches the zone label" do
+      surcharge = build_surcharge(carrier: "FEDEX", zone: " p/Japan , F")
+      surcharge.validate
+
+      expect(surcharge.zone).to eq("P,F")
+      expect(surcharge.matches_zone?("P/Japan")).to be(true)
+      expect(surcharge.matches_zone?("F/US-CA-MX")).to be(true)
+      expect(surcharge.matches_zone?("Y/Singapore")).to be(false)
+    end
+
+    it "rejects a UPS or DHL zone number on a FedEx rule" do
+      surcharge = build_surcharge(carrier: "FEDEX", zone: "Z1")
+
+      expect(surcharge).not_to be_valid
+      expect(surcharge.errors[:zone].join).to include("Z1 is not a FEDEX zone")
+    end
+  end
 end
