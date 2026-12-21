@@ -1,6 +1,5 @@
 # bridgelogis.com — robots.txt
-# Last updated: 2026-05-10
-# Powered by: KS Ways
+# Last updated: 2026-12-21
 
 # Default rule — applies to all crawlers (incl. AI bots like GPTBot,
 # PerplexityBot, ClaudeBot, Google-Extended, Bingbot) unless they have

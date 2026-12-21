@@ -1,7 +1,7 @@
 {
   "name": "BridgeLogis",
   "short_name": "BridgeLogis",
-  "description": "International express shipping quote calculator",
+  "description": "Compare UPS, DHL and FedEx express shipping quotes for partners and shippers",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f9fafb",
