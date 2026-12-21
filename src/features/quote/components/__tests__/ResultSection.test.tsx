@@ -22,6 +22,40 @@ vi.mock('@/features/dashboard/hooks/usePortWeather', () => ({
   usePortWeather: () => ({ data: [], loading: false, error: null }),
 }));
 
+// The comparison card fetches FSC rates and surcharges. Unmocked, those requests can
+// settle after the test environment is torn down and call setState with no `window`,
+// which Vitest reports as unhandled errors and fails the run.
+vi.mock('@/features/dashboard/hooks/useFscRates', async () => {
+  const rates = await vi.importActual<typeof import('@/config/rates')>('@/config/rates');
+  return {
+    useFscRates: () => ({
+      data: {
+        rates: {
+          UPS: { international: rates.DEFAULT_FSC_PERCENT, domestic: rates.DEFAULT_FSC_PERCENT },
+          DHL: { international: rates.DEFAULT_FSC_PERCENT_DHL, domestic: rates.DEFAULT_FSC_PERCENT_DHL },
+          FEDEX: { international: rates.DEFAULT_FSC_PERCENT_FEDEX, domestic: rates.DEFAULT_FSC_PERCENT_FEDEX },
+        },
+        updatedAt: '2026-12-21T00:00:00Z',
+      },
+      loading: false,
+      error: null,
+      retry: vi.fn(),
+    }),
+  };
+});
+
+vi.mock('@/features/dashboard/hooks/useSurcharges', () => ({
+  useSurcharges: () => ({
+    surcharges: [],
+    loading: false,
+    error: null,
+    lastUpdated: null,
+    calculateApplied: vi.fn(() => []),
+    totalAmount: vi.fn(() => 0),
+    retry: vi.fn(),
+  }),
+}));
+
 const mockCalculateQuote = vi.fn<() => QuoteResult | null>(() => null);
 vi.mock('@/features/quote/services/calculationService', () => ({
   calculateQuote: () => mockCalculateQuote(),

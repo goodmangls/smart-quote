@@ -1,1 +1,1 @@
-🏷️ 사이트 제목·OG·Twitter·설명·JSON-LD·매니페스트에서 KS Ways 표기 제거 (BridgeLogis 독립 브랜드)
+✅ ResultSection 테스트에서 FSC·부가요금 훅을 목 처리 — 테스트 종료 후 fetch 가 setState 해 CI 가 unhandled error 로 실패하던 문제
