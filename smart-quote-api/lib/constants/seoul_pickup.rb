@@ -14,5 +14,10 @@ module Constants
         districts_en: %w[Dongdaemun Seongdong Gwangjin Gangdong], cost: 45_000 },
       { districts: %w[강북 도봉 노원 중랑], districts_en: %w[Gangbuk Dobong Nowon Jungnang], cost: 55_000 }
     ].freeze
+
+    # Where a partner asks for help with a pickup (most partners are overseas and
+    # may not know the exact Seoul address). The chatbot already sends pickup
+    # questions to the account manager; override with PARTNER_SUPPORT_EMAIL.
+    HELP_EMAIL = ENV.fetch("PARTNER_SUPPORT_EMAIL", "charlie@goodmangls.com").freeze
   end
 end

@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.9 | Last Updated: 2026-12-21
+> Version 3.8.10 | Last Updated: 2026-12-21
 
 ---
 
@@ -205,6 +205,14 @@ from the partner. The system looks for a district in `origin.address` or
 `origin.location_note` — written with "gu", such as `마포구` or `Mapo-gu` — and charges
 that district's zone. If no district can be found, it charges the **cheapest zone**.
 A `terms.pickup_cost` sent by the partner is ignored.
+
+Most partners are overseas, so every partner quote response carries a `pickup` section
+in English. It states whether a pickup is included and its USD amount. When the
+district could not be read, when a Seoul shipment asks for no pickup, or when another
+city asks for one, it asks the partner to send the full address (with the district)
+or to contact us for help. The contact shown is the account manager's address by
+default; a developer can change it with the `PARTNER_SUPPORT_EMAIL` setting on the
+backend.
 
 Before 2026-12-21 partner quotes never included the pickup fee; quotes saved before then
 are not recalculated. To change a zone fee, a developer updates the table in code (it is
