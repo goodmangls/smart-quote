@@ -1,1 +1,1 @@
-📧 챗봇·파트너 픽업 안내 연락처를 info@ksways.co 로 일원화
+🧹 CI 플레이크(InputSection 네트워크 훅) 제거, 시드에서 charlie 계정·마진 규칙 삭제
