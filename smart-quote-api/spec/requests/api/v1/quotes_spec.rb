@@ -17,7 +17,6 @@ RSpec.describe "Api::V1::Quotes", type: :request do
       profitMargin: 20.0,
       billableWeight: 15.5,
       appliedZone: "Z5",
-      domesticTruckType: "1t Truck",
       breakdown: {
         domesticBase: 50_000,
         domesticSurcharge: 0,

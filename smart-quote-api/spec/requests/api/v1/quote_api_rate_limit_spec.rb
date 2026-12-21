@@ -22,7 +22,7 @@ RSpec.describe "Partner quote API rate limiting", type: :request do
     allow(QuoteCalculator).to receive(:call).and_return(
       totalQuoteAmount: 1_500_000, totalQuoteAmountUSD: 1_150.50,
       totalCostAmount: 1_200_000, profitAmount: 300_000, profitMargin: 20.0,
-      billableWeight: 15.5, appliedZone: "Z5", domesticTruckType: "1t Truck",
+      billableWeight: 15.5, appliedZone: "Z5",
       breakdown: { totalCost: 1_060_000 }, warnings: []
     )
 

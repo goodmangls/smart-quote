@@ -99,6 +99,22 @@ RSpec.describe "Api::V1::Surcharges", type: :request do
       expect(json).to include(payload["form"])
     end
 
+    # Before 2026-12-21 the model allowed UPS and DHL only, so a FedEx-only rule
+    # was rejected and the only way to charge FedEx was "All Carriers".
+    it "stores a FedEx-only rule and applies it to FedEx quotes only" do
+      payload = JSON.parse(File.read(Rails.root.join("..", "shared", "test-fixtures", "surcharge-payload.json")))["fedex"]
+
+      post "/api/v1/surcharges", params: payload["request"], headers: admin_headers, as: :json
+
+      expect(response).to have_http_status(:created)
+      expect(json).to include(payload["form"])
+
+      codes = ->(carrier) { SurchargeResolver.resolve(carrier: carrier, country: "JP").map { |s| s[:code] } }
+      expect(codes.call("FEDEX")).to include("PSS_JP_FX")
+      expect(codes.call("UPS")).not_to include("PSS_JP_FX")
+      expect(SurchargeResolver.resolve(carrier: "FEDEX", country: "SG").map { |s| s[:code] }).not_to include("PSS_JP_FX")
+    end
+
     # Deactivated and deleted rows leave the admin list, so adding the code again
     # is the only way back.
     it "brings a deactivated code back with the new values" do

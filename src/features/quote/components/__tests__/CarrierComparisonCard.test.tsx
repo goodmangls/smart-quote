@@ -5,6 +5,7 @@ import { calculateQuote, ZoneNotFoundError } from '@/features/quote/services/cal
 import { Incoterm, PackingType } from '@/types';
 import type { QuoteInput, QuoteResult } from '@/types';
 import type { ResolvedSurcharge } from '@/api/surchargeApi';
+import type { AddonRate } from '@/api/addonRateApi';
 
 vi.mock('@/lib/errorReporting', () => ({
   captureException: vi.fn(),
@@ -67,6 +68,45 @@ vi.mock('@/features/dashboard/hooks/useSurcharges', () => ({
     lastUpdated: null,
     calculateApplied: vi.fn(),
     totalAmount: vi.fn(),
+    retry: vi.fn(),
+  }),
+}));
+
+const addonRow = (code: string, carrier: 'UPS' | 'DHL' | 'FEDEX', amount: number): AddonRate => ({
+  id: amount,
+  code,
+  carrier,
+  nameEn: code,
+  nameKo: code,
+  description: null,
+  chargeType: 'fixed',
+  unit: 'shipment',
+  amount,
+  perKgRate: null,
+  ratePercent: null,
+  minAmount: null,
+  fscApplicable: true,
+  autoDetect: false,
+  selectable: true,
+  condition: null,
+  detectRules: null,
+  effectiveFrom: '2026-01-01',
+  effectiveTo: null,
+  sourceUrl: null,
+  sortOrder: 0,
+});
+
+const ADDON_RATES_BY_CARRIER: Record<string, AddonRate[]> = {
+  UPS: [addonRow('AHS', 'UPS', 21_400)],
+  DHL: [addonRow('OSP', 'DHL', 44_444)],
+  FEDEX: [],
+};
+
+vi.mock('@/features/dashboard/hooks/useAddonRates', () => ({
+  useAddonRates: (carrier: string) => ({
+    rates: ADDON_RATES_BY_CARRIER[carrier] ?? [],
+    loading: false,
+    error: null,
     retry: vi.fn(),
   }),
 }));
@@ -182,6 +222,7 @@ describe('CarrierComparisonCard', () => {
                 chargeType: 'fixed', amount: 5_000, sourceUrl: null,
               },
             ],
+            resolvedAddonRates: ADDON_RATES_BY_CARRIER.UPS,
           })}
           currentResult={makeResult()}
           onSwitchCarrier={vi.fn()}
@@ -202,6 +243,18 @@ describe('CarrierComparisonCard', () => {
       expect(inputFor('DHL')?.resolvedSurcharges?.map((s) => s.code)).toEqual(['DHL_PSS']);
       // FedEx has none — the UPS War Risk line must not ride along.
       expect(inputFor('FEDEX')?.resolvedSurcharges ?? []).toEqual([]);
+    });
+
+    // input.resolvedAddonRates holds the selected carrier's DB rows only, so the
+    // other columns used to fall back to the hardcoded add-on tables (roadmap M0-3).
+    it("prices add-ons on each carrier's own DB rates, not the selected carrier's", () => {
+      renderFromUps();
+
+      expect(inputFor('DHL')?.resolvedAddonRates?.map((r) => [r.carrier, r.code, r.amount])).toEqual([
+        ['DHL', 'OSP', 44_444],
+      ]);
+      // FedEx has no DB rows — its column uses the hardcoded table, with no UPS rows.
+      expect(inputFor('FEDEX')?.resolvedAddonRates ?? []).toEqual([]);
     });
   });
 });

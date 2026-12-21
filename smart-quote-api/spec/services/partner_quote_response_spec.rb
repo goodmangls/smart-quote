@@ -41,6 +41,17 @@ RSpec.describe PartnerQuoteResponse do
       expect(body[:route]).to include(destination_city: "Tokyo", destination_airport: "NRT")
       expect(body.keys).not_to include(:margin, :breakdown, :total_cost_amount)
     end
+
+    it "tells the partner, in English, how the Seoul pickup was priced" do
+      quote = create(:quote, reference_no: nil, exchange_rate: 1500, pickup_in_seoul_cost: 30_000)
+      result = { billableWeight: 7.0, totalQuoteAmountUSD: 100, transitTime: "2-4" }
+      params = api_params.merge("terms" => { "pickup_required" => true })
+
+      body = described_class.body(quote: quote, result: result, api_params: params)
+
+      expect(body[:pickup]).to include(included: true, amount_usd: 20.0, basis: "lowest_seoul_rate",
+                                       help_contact: Constants::SeoulPickup::HELP_EMAIL)
+    end
   end
 
   describe ".audit_metadata" do

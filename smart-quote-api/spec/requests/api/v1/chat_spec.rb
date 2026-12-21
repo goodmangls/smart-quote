@@ -31,6 +31,19 @@ RSpec.describe "Api::V1::Chat", type: :request do
     end
   end
 
+  # One company contact everywhere a user or partner is told to reach a person
+  # (2026-12-21): the chatbot and the partner pickup notice both give info@ksways.co.
+  describe "#build_system_prompt — contact" do
+    it "gives the company contact address, and no personal address" do
+      controller = Api::V1::ChatController.new
+      allow(controller).to receive(:current_user).and_return(user)
+      prompt = controller.send(:build_system_prompt)
+
+      expect(prompt).to include("info@ksways.co")
+      expect(prompt).not_to include("charlie@", "Charlie Lee")
+    end
+  end
+
   describe "#sanitize_prompt_field — prompt injection guard (H3)" do
     subject(:sanitized) { Api::V1::ChatController.new.send(:sanitize_prompt_field, input) }
 

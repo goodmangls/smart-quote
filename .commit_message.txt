@@ -1,1 +1,1 @@
-🐛 Match carrier-less legacy zones as typed, read surcharge defaults per request, and lock revived rows
+🧹 CI 플레이크(InputSection 네트워크 훅) 제거, 시드에서 charlie 계정·마진 규칙 삭제

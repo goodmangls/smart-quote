@@ -14,7 +14,6 @@ FactoryBot.define do
     duty_tax_estimate { 0 }
     exchange_rate { 1300.0 }
     fsc_percent { 27.5 }
-    manual_domestic_cost { nil }
     manual_packing_cost { nil }
 
     items do
@@ -37,7 +36,6 @@ FactoryBot.define do
     profit_margin { 15.0 }
     billable_weight { 10.0 }
     applied_zone { "Z5" }
-    domestic_truck_type { "1t Truck" }
 
     breakdown do
       {

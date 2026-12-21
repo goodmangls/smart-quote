@@ -7,7 +7,6 @@ end
   { email: "ceo@goodmangls.com", name: "CEO" },
   { email: "ken.jeon@goodmangls.com", name: "Ken Jeon" },
   { email: "jaehong.lim@goodmangls.com", name: "Jaehong Lim" },
-  { email: "charlie@goodmangls.com", name: "Charlie" },
   { email: "ch.lee@jways.co.kr", name: "Charlie Lee" }
 ].each do |attrs|
   User.find_or_create_by!(email: attrs[:email]) do |u|
