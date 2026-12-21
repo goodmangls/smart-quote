@@ -267,7 +267,7 @@ Frontend (`src/features/quote/services/calculationService.ts`) and backend (`sma
 
 #### 화면 표시와 실제 견적이 갈리는 곳 (미러와 별개, 전부 FE 내부)
 
-- 🔴 **마진 입력칸과 계산 엔진의 상한이 다르다.** `FinancialSection.tsx` 는 `Math.min(v, 99.9)` 로 받고, 엔진은 FE·BE 모두 `MAX_MARGIN_PERCENT = 80` 으로 clamp 한다. **95 를 입력하면 칸에는 95 가 보이는데 견적은 80 으로 계산된다** — 경고도 없다. 미수정. ⚠️ **고치기 전에 어느 쪽이 정책값인지부터 정할 것.** 증거는 `80` 쪽이다 — 이름 붙은 상수이고, FE·BE 양쪽에 미러돼 있고, 스냅샷 게이트가 물고 있고, `rates.rb` 주석이 "admin 수동 조정 여유분"이라고 용도를 적어 뒀다. `99.9` 는 컴포넌트 안의 인라인 리터럴이다. 다만 **사용자 확인을 받은 적은 없다** — 입력칸을 80 으로 내리는 게 기본 방향이되, 상한 자체를 올릴 생각이라면 상수를 움직여야 한다.
+- ✅ **마진 입력칸 상한을 엔진과 통일 (2026-12-21).** 전엔 `FinancialSection.tsx` 가 `Math.min(v, 99.9)` 로 받고 엔진은 FE·BE 모두 `MAX_MARGIN_PERCENT = 80` 으로 clamp 해서, 95 를 입력하면 칸에는 95 가 보이는데 견적은 80 으로 계산됐다. 정책값은 80 으로 확정(사용자 결정). 입력칸이 같은 상수를 읽어 `max` 속성과 입력 clamp 를 건다 — 상한을 바꾸려면 `business-rules.ts`·`rates.rb` 의 상수를 움직일 것. 게이트: `FinancialSectionMargin.test.tsx` 의 「cap matches the pricing engine」.
 - ⚠️ **애드온 패널이 서비스 계산기를 다시 구현한다.** 3개 패널(`UpsAddOnPanel`·`DhlAddOnPanel`·`FedExAddOnPanel`)이 `*AddonCalculator.ts` 를 호출하지 않고 자체 `totalSelected` 를 돌린다. UPS AHS 자동감지 게이트가 이미 다르다 — 패널은 `autoDetect && detectRules`, 서비스는 `useDb && detectRules`. 하드코딩 경로에선 둘 다 폴백으로 떨어져 일치하지만(하드코딩 AHS 항목에 `detectRules` 가 없음), **`detectRules` 는 있고 `autoDetect` 는 꺼진 DB 행이 들어오면 갈린다.** 코드 변경이 아니라 **관리자 입력으로 도달**한다. 세 패널 모두 테스트 파일이 없다.
 - ⚠️ **`manualDomesticCost`·`domesticTruckType` 은 죽은 배선이다.** 파라미터·DB 컬럼·시리얼라이저에 양쪽 다 있지만 **어느 계산기도 읽지 않는다**(FE 에선 `types.ts` 에만 등장). 배선돼 있으니 동작한다고 가정하지 말 것.
 

@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.4 | Last Updated: 2026-10-27
+> Version 3.8.5 | Last Updated: 2026-12-21
 
 ---
 
@@ -78,7 +78,7 @@ Access via `/admin` (header **Admin** link).
 ### Key Differences from Member View
 
 1. **Margin Breakdown Visible**: Full cost breakdown including margin percentage, cost amount, and profit
-2. **Margin Slider**: Manually adjust target margin percentage at any time
+2. **Margin Slider**: Manually adjust target margin percentage at any time (0–80%; a higher entry is set to 80%, the same cap the quote engine uses)
 3. **Admin Widgets Panel**: Additional management widgets below the calculator (see sections 4-10)
 4. **No Slack Notification**: Admin saves do not trigger Slack alerts
 
