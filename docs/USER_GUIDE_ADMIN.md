@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.5 | Last Updated: 2026-12-21
+> Version 3.8.6 | Last Updated: 2026-12-21
 
 ---
 
@@ -147,6 +147,13 @@ Six new selectable DHL add-ons are available:
 | MWB | Manual Waybill Entry | ₩15,000 |
 | LBI | Lithium Ion Battery | ₩10,000 |
 | LBM | Lithium Metal Battery | ₩10,000 |
+
+### Add-On Panel Totals and DB Detect Rules
+
+The "+N KRW" figure in each add-on panel is the add-on total the quote uses (calculated by the same code since 2026-12-21).
+
+- When a DB add-on rate row has **detect rules** (for example a UPS AHS weight threshold or a DHL OSP size limit), those rules decide auto-detection. The row's *auto-detect* flag does not switch them off.
+- Before 2026-12-21 the panel ignored such rules when the flag was off, so it could show a lower figure than the quote. Saved quotes were already priced by the rules and are not recalculated.
 
 ### Incoterm Policy
 

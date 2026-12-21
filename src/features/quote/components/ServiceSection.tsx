@@ -166,6 +166,7 @@ export const ServiceSection: React.FC<Props> = ({ input, onFieldChange, isMobile
             items={input.items}
             packingType={input.packingType}
             billableWeight={billableWeight}
+            fscPercent={input.fscPercent}
             isMobileView={isMobileView}
             dbRates={dbAddonRates.length > 0 ? dbAddonRates : undefined}
             destinationCountry={input.destinationCountry}

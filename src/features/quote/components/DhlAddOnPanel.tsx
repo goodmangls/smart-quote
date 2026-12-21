@@ -1,11 +1,13 @@
 import React, { useId } from 'react';
-import { CargoItem, PackingType } from '@/types';
+import { CargoItem, PackingType, type QuoteInput } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { isDhlOversizePiece, isDhlOverWeight } from '@/config/dhl_addons';
+import {
+  calculateDhlAddOnCosts,
+  countDhlOversizeAndOverweight,
+} from '@/features/quote/services/dhlAddonCalculator';
 import { normalizeDhlRates, calcAddonFee, type NormalizedRate } from '@/config/addon-utils';
 import type { AddonRate } from '@/api/addonRateApi';
 import { AlertTriangle, Shield } from 'lucide-react';
-import { applyPackingDimensions } from '@/lib/packing-utils';
 import { AddOnPanelShell } from './addon/AddOnPanelShell';
 import { formatAddonUnitLabel, toggleAddonCode, totalCargoPieces } from './addon/addOnPanelHelpers';
 
@@ -42,43 +44,22 @@ export const DhlAddOnPanel: React.FC<Props> = ({
   // Carrier-specific rate table (DHL only)
   const rates = React.useMemo(() => normalizeDhlRates(dbRates), [dbRates]);
 
-  const autoDetected = React.useMemo(() => {
-    const ospRate = rates.find((r) => r.code === 'OSP');
-    const owtRate = rates.find((r) => r.code === 'OWT');
-    const detected: { osp: number; owt: number } = { osp: 0, owt: 0 };
-
-    items.forEach((item) => {
-      const packed = applyPackingDimensions(
-        item.length,
-        item.width,
-        item.height,
-        item.weight,
+  // Counts and totals come from the calculator that prices the quote, so the panel
+  // cannot disagree with it (roadmap M0-2).
+  const calcInput = React.useMemo(
+    () =>
+      ({
+        items,
         packingType,
-      );
-      const { l, w, h, weight } = packed;
-
-      if (ospRate?.autoDetect) {
-        const rules = ospRate.detectRules;
-        const maxLongest = (rules?.max_longest as number) ?? 100;
-        const maxSecond = (rules?.max_second as number) ?? 80;
-        const sorted = [l, w, h].sort((a, b) => b - a);
-        if (sorted[0] > maxLongest || sorted[1] > maxSecond) detected.osp += item.quantity;
-      } else if (isDhlOversizePiece(l, w, h)) {
-        detected.osp += item.quantity;
-      }
-
-      if (owtRate?.autoDetect) {
-        const threshold = (owtRate.detectRules?.weight_threshold as number) ?? 70;
-        if (weight > threshold) detected.owt += item.quantity;
-      } else if (isDhlOverWeight(weight)) {
-        detected.owt += item.quantity;
-      }
-    });
-    return detected;
-  }, [items, packingType, rates]);
+        dhlAddOns: selectedAddOns,
+        dhlDeclaredValue: declaredValue,
+        resolvedAddonRates: dbRates,
+      }) as QuoteInput,
+    [items, packingType, selectedAddOns, declaredValue, dbRates],
+  );
+  const autoDetected = React.useMemo(() => countDhlOversizeAndOverweight(calcInput), [calcInput]);
 
   const selectableAddOns = rates.filter((a) => a.selectable);
-  const fscRate = (fscPercent || 0) / 100;
 
   const getDisplayAmount = (code: string, rate: NormalizedRate): string => {
     if (code === 'RMT') return `${calcAddonFee(rate, billableWeight, 0).toLocaleString()}`;
@@ -95,41 +76,10 @@ export const DhlAddOnPanel: React.FC<Props> = ({
     return rate.amount.toLocaleString();
   };
 
-  const totalSelected = React.useMemo(() => {
-    let total = 0;
-
-    selectedAddOns.forEach((code) => {
-      const addon = rates.find((a) => a.code === code);
-      if (!addon) return;
-      let amount = addon.amount;
-
-      if (addon.chargeType === 'calculated') {
-        amount = calcAddonFee(addon, billableWeight, declaredValue || 0);
-      } else if (code === 'IRR') {
-        amount = addon.amount * totalCargoPieces(items);
-      }
-
-      const fsc = addon.fscApplicable ? amount * fscRate : 0;
-      total += amount + fsc;
-    });
-
-    if (autoDetected.osp > 0) {
-      const ospRate = rates.find((a) => a.code === 'OSP');
-      if (ospRate) {
-        const amt = ospRate.amount * autoDetected.osp;
-        total += amt + (ospRate.fscApplicable ? amt * fscRate : 0);
-      }
-    }
-    if (autoDetected.owt > 0) {
-      const owtRate = rates.find((a) => a.code === 'OWT');
-      if (owtRate) {
-        const amt = owtRate.amount * autoDetected.owt;
-        total += amt + (owtRate.fscApplicable ? amt * fscRate : 0);
-      }
-    }
-
-    return total;
-  }, [selectedAddOns, autoDetected, billableWeight, declaredValue, fscRate, items, rates]);
+  const totalSelected = React.useMemo(
+    () => calculateDhlAddOnCosts(calcInput, billableWeight, fscPercent).total,
+    [calcInput, billableWeight, fscPercent],
+  );
 
   const hasAutoNotices = autoDetected.osp > 0 || autoDetected.owt > 0;
   const notices = hasAutoNotices ? (

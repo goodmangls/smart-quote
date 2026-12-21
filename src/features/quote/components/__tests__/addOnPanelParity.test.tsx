@@ -13,7 +13,8 @@ import type { AddonRate } from '@/api/addonRateApi';
  * The three add-on panels compute their own "+N KRW" total instead of calling the
  * service calculators that price the quote. These tests hold the panel total to
  * the calculator total, so the figure an admin sees next to the add-ons is the
- * figure the quote uses. CLAUDE.md lists the panels as a known re-implementation.
+ * figure the quote uses. The panels now call those calculators; before roadmap M0-2
+ * they re-implemented them and the DB-row and FedEx cases below disagreed.
  */
 
 vi.mock('@/contexts/LanguageContext', () => ({
@@ -157,6 +158,31 @@ describe('UPS add-on panel total matches the quote calculator', () => {
     renderUps(c);
     expect(panelPill()).toBe(pill(upsTotal(c)));
   });
+
+  // A DB row whose rules exist but whose autoDetect flag is off: the calculator
+  // follows the rules (quote 28,642 on this input), the old panel fell back to the
+  // hardcoded 25kg rule and showed only the processing fee.
+  it('follows DB AHS rules even when the row is not flagged autoDetect', () => {
+    const c: UpsCase = {
+      name: 'db-rules-no-flag',
+      items: [{ ...SMALL, weight: 22 }],
+      selected: [],
+      destinationCountry: 'US',
+      dbRates: [
+        dbRow({
+          code: 'AHS',
+          chargeType: 'per_carton',
+          unit: 'carton',
+          amount: 25_000,
+          autoDetect: false,
+          detectRules: { weight_threshold: 20 },
+        }),
+      ],
+    };
+    renderUps(c);
+    expect(panelPill()).toBe(pill(upsTotal(c)));
+    expect(screen.getByText(/auto-detected: 1 cartons/)).toBeInTheDocument();
+  });
 });
 
 // ─── DHL ─────────────────────────────────────────────────────────────────────
@@ -220,6 +246,21 @@ describe('DHL add-on panel total matches the quote calculator', () => {
     renderDhl(c);
     expect(panelPill()).toBe(pill(dhlTotal(c)));
   });
+
+  // Same gap as UPS: rules on the row, autoDetect off. Quote 40,000 + FSC, old panel 0.
+  it('follows DB OSP rules even when the row is not flagged autoDetect', () => {
+    const c: DhlCase = {
+      name: 'db-rules-no-flag',
+      items: [{ ...SMALL, length: 80 }],
+      selected: [],
+      dbRates: [
+        dbRow({ code: 'OSP', carrier: 'DHL', chargeType: 'per_piece', unit: 'piece', amount: 40_000, autoDetect: false, detectRules: { max_longest: 70 } }),
+      ],
+    };
+    renderDhl(c);
+    expect(panelPill()).toBe(pill(dhlTotal(c)));
+    expect(screen.getByText(/Oversize Piece \(OSP\)/)).toBeInTheDocument();
+  });
 });
 
 // ─── FedEx ───────────────────────────────────────────────────────────────────
@@ -229,6 +270,7 @@ interface FedexCase {
   items: CargoItem[];
   selected: string[];
   declaredValue: number;
+  destinationCountry?: string;
 }
 
 const renderFedex = (c: FedexCase) =>
@@ -241,26 +283,35 @@ const renderFedex = (c: FedexCase) =>
       items={c.items}
       packingType={PackingType.NONE}
       billableWeight={BILLABLE}
+      fscPercent={FSC}
       isMobileView={false}
-      destinationCountry='JP'
+      destinationCountry={c.destinationCountry ?? 'JP'}
     />,
   );
 
 const fedexTotal = (c: FedexCase) =>
   calculateFedexAddOnCosts(
-    baseInput({ items: c.items, fedexAddOns: c.selected, fedexDeclaredValue: c.declaredValue, destinationCountry: 'JP' }),
+    baseInput({
+      items: c.items,
+      fedexAddOns: c.selected,
+      fedexDeclaredValue: c.declaredValue,
+      destinationCountry: c.destinationCountry ?? 'JP',
+    }),
     BILLABLE,
     FSC,
   ).total;
 
-// Only the cases where the panel and the calculator agree today. They disagree
-// once a fee is auto-detected (non-standard handling, US import fee) or carries
-// FSC: the panel adds selected fees without FSC and leaves auto-detected fees out.
-// That gap is roadmap M0-2 and is not asserted here yet.
+// Before M0-2 the panel added selected fees without FSC and left auto-detected
+// fees (non-standard handling, US import fee) out of its total. On the US case
+// below that was 177,000 against a quote of 790,896.
 describe('FedEx add-on panel total matches the quote calculator', () => {
   it.each<FedexCase>([
     { name: 'nothing selected, nothing detected, no declared value', items: [SMALL], selected: [], declaredValue: 0 },
     { name: 'declared value fee above 115,000', items: [SMALL], selected: [], declaredValue: 2_000_000 },
+    { name: 'selected fee carries FSC', items: [SMALL], selected: ['DGA'], declaredValue: 0 },
+    { name: 'US import fee auto-applied', items: [SMALL], selected: [], declaredValue: 0, destinationCountry: 'US' },
+    { name: 'non-standard handling auto-detected, DG selected, US', items: [{ ...LARGE, quantity: 1 }], selected: ['DGA'], declaredValue: 0, destinationCountry: 'US' },
+    { name: 'dry ice waived with dangerous goods', items: [SMALL], selected: ['DIC', 'DGA'], declaredValue: 0 },
   ])('$name', (c) => {
     renderFedex(c);
     expect(panelPill()).toBe(pill(fedexTotal(c)));

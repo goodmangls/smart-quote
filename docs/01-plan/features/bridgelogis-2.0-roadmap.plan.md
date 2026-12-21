@@ -36,7 +36,7 @@
 | 구분 | 항목 | 영향 |
 |---|---|---|
 | ✅ | 마진 입력칸 상한 99.9 vs 엔진 80 — 95 입력 시 80 으로 계산, 경고 없음 → 2026-12-21 입력칸을 엔진 상수(80)로 통일 | 해소 |
-| ⚠️ | 애드온 패널 3종이 서비스 계산기를 재구현(UPS AHS·DHL OSP/OWT 게이트 상이, FedEx 는 자동 감지·FSC 를 합계에서 뺌). 일치 경우 테스트는 2026-12-21 신설 | 관리자 DB 입력만으로 화면≠견적, FedEx 는 상시 |
+| ✅ | 애드온 패널 3종이 서비스 계산기를 재구현(UPS AHS·DHL OSP/OWT 게이트 상이, FedEx 는 자동 감지·FSC 를 합계에서 뺌) → 2026-12-21 패널이 `calculate*AddOnCosts` 를 부르도록 일원화(M0-2) | 해소 |
 | ⚠️ | 비교 카드의 다른 캐리어 열은 애드온을 하드코딩 폴백으로 계산 | "어느 쪽이 싼가" 오판 가능 |
 | ⚠️ | FedEx 전용 부가요금 등록 불가(`Surcharge::CARRIERS` = UPS·DHL) | 운영 공백 |
 | ⚠️ | Ruby Document 무게 상한 경고문 하드코딩 | 상한 변경 시 문구만 틀림 |
@@ -72,7 +72,7 @@
 | # | 작업 | 파일(출발점) | 완료 기준 |
 |---|---|---|---|
 | M0-1 | 마진 입력칸 상한을 엔진 상수로 통일(D1) | `FinancialSection.tsx`, `MAX_MARGIN_PERCENT` | 입력 95 → 칸 80 표시, 테스트 RED→GREEN |
-| M0-2 | 애드온 패널 3종이 `*AddonCalculator.ts` 를 호출하도록 일원화 | `UpsAddOnPanel`·`DhlAddOnPanel`·`FedExAddOnPanel` | `detectRules` 있고 `autoDetect` 꺼진 DB 행 픽스처에서 패널=서비스, 패널 테스트 신설 |
+| M0-2 ✅ | 애드온 패널 3종이 `*AddonCalculator.ts` 를 호출하도록 일원화 (2026-12-21) | `UpsAddOnPanel`·`DhlAddOnPanel`·`FedExAddOnPanel` | `detectRules` 있고 `autoDetect` 꺼진 DB 행 픽스처에서 패널=서비스, 패널 테스트 신설 |
 | M0-3 | 비교 카드 다른 캐리어 열에 그 캐리어 DB 애드온 요율 적용 | `CarrierComparisonCard`, `useAddonRates` | 캐리어별 DB 행이 있을 때 열 금액 = 해당 캐리어 단독 견적 |
 | M0-4 | FedEx 부가요금 등록 허용 | `Surcharge::CARRIERS`, 폼, `surcharge-payload.json` | FedEx 전용 행 저장·적용, 계약 픽스처 3곳 동시 수정 |
 | M0-5 | Ruby Document 상한 경고문 상수 보간 | `quote_calculator.rb` | 상한 변경 시 문구 자동 반영 |

@@ -2,7 +2,7 @@
 
 > **KS Ways** International Logistics Quoting System
 >
-> Version 3.11.1 | Last Updated: 2026-11-19
+> Version 3.11.2 | Last Updated: 2026-12-21
 
 ---
 
@@ -143,6 +143,7 @@ When selecting **WOODEN_BOX**, **SKID**, or **VACUUM**, a detailed info panel sh
 - **UPS Add-Ons**: Additional Handling Surcharge (AHS), Large Package, Over Maximum, Surge Fee (auto-detected for Middle East/Israel), etc.
 - **DHL Add-Ons**: Non-Stackable, Overweight, Remote Area, Emergency Situation (EMG), Trade Sanctions (TSD), Manual Waybill (MWB), Lithium Battery (LBI/LBM), etc.
 - **FedEx Add-Ons**: Saturday Pickup/Delivery, Residential Delivery, signature options (Indirect/Direct/Adult), Dangerous Goods (accessible/inaccessible), Dry Ice, Address Correction, Broker Select, Declared Value. Non-standard handling (Additional Handling – Dimension/Weight/Packaging, Oversize, Unauthorized Package) is **auto-detected** from box dimensions and weight.
+- **Panel total**: the "+N KRW" figure in each panel's header is the same add-on total the quote uses — auto-detected fees, selected add-ons and fuel surcharge (FSC) included. For FedEx this changed on 2026-12-21: the figure used to leave out auto-detected fees and FSC.
 
 ### FedEx Non-Standard Handling — two rules worth knowing
 

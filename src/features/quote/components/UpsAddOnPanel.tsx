@@ -1,16 +1,15 @@
 import React from 'react';
-import { CargoItem, PackingType, Incoterm } from '@/types';
+import { CargoItem, PackingType, Incoterm, type QuoteInput } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { UPS_INTERNATIONAL_PROCESSING_FEE_KRW, getUpsSurgeFeePerKg } from '@/config/ups_addons';
 import {
-  isUpsAdditionalHandling,
-  UPS_INTERNATIONAL_PROCESSING_FEE_KRW,
-  getUpsSurgeFeePerKg,
-} from '@/config/ups_addons';
+  calculateUpsAddOnCosts,
+  countUpsAdditionalHandling,
+} from '@/features/quote/services/upsAddonCalculator';
 import { normalizeUpsRates, calcAddonFee, type NormalizedRate } from '@/config/addon-utils';
 import type { AddonRate } from '@/api/addonRateApi';
 import { AlertTriangle, Info, MapPin } from 'lucide-react';
 import { lookupEasSurcharge, preloadEasData, type EasSurchargeType } from '@/config/ups_eas_lookup';
-import { applyPackingDimensions } from '@/lib/packing-utils';
 import { AddOnPanelShell } from './addon/AddOnPanelShell';
 import { formatAddonUnitLabel, toggleAddonCode, totalCargoPieces } from './addon/addOnPanelHelpers';
 
@@ -68,34 +67,21 @@ export const UpsAddOnPanel: React.FC<Props> = ({
     };
   }, [destinationCountry, destinationZip]);
 
-  const ahsCount = React.useMemo(() => {
-    const ahsRate = rates.find((r) => r.code === 'AHS');
-    let count = 0;
-    items.forEach((item) => {
-      const packed = applyPackingDimensions(
-        item.length,
-        item.width,
-        item.height,
-        item.weight,
+  // Counts and totals come from the calculator that prices the quote, so the panel
+  // cannot disagree with it (roadmap M0-2).
+  const calcInput = React.useMemo(
+    () =>
+      ({
+        items,
         packingType,
-      );
-      const { l, w, h, weight } = packed;
-
-      if (ahsRate?.autoDetect && ahsRate.detectRules) {
-        const wt = (ahsRate.detectRules.weight_threshold as number) ?? 25;
-        const ml = (ahsRate.detectRules.max_longest as number) ?? 122;
-        const ms = (ahsRate.detectRules.max_second as number) ?? 76;
-        const pt = (ahsRate.detectRules.packing_types as string[]) ?? ['WOODEN_BOX', 'SKID'];
-        const sorted = [l, w, h].sort((a, b) => b - a);
-        if (weight > wt || sorted[0] > ml || sorted[1] > ms || pt.includes(packingType)) {
-          count += item.quantity;
-        }
-      } else if (isUpsAdditionalHandling(l, w, h, weight, packingType)) {
-        count += item.quantity;
-      }
-    });
-    return count;
-  }, [items, packingType, rates]);
+        incoterm,
+        destinationCountry: destinationCountry ?? '',
+        upsAddOns: selectedAddOns,
+        resolvedAddonRates: dbRates,
+      }) as QuoteInput,
+    [items, packingType, incoterm, destinationCountry, selectedAddOns, dbRates],
+  );
+  const ahsCount = React.useMemo(() => countUpsAdditionalHandling(calcInput), [calcInput]);
 
   const isDDP = incoterm === Incoterm.DDP;
   const surgeFeeInfo = React.useMemo(
@@ -104,7 +90,6 @@ export const UpsAddOnPanel: React.FC<Props> = ({
   );
 
   const selectableAddOns = rates.filter((a) => a.selectable);
-  const fscRate = (fscPercent || 0) / 100;
 
   const getDisplayAmount = (code: string, rate: NormalizedRate): string => {
     if (code === 'RMT' || code === 'EXT' || code === 'SEF') {
@@ -117,46 +102,10 @@ export const UpsAddOnPanel: React.FC<Props> = ({
     return rate.amount.toLocaleString();
   };
 
-  const totalSelected = React.useMemo(() => {
-    let total = UPS_INTERNATIONAL_PROCESSING_FEE_KRW;
-
-    selectedAddOns.forEach((code) => {
-      // SEF is auto-detected from destination; ignore stale/manual selections to avoid double charging.
-      if (code === 'SEF') return;
-      const addon = rates.find((a) => a.code === code);
-      if (!addon) return;
-      let amount = addon.amount;
-
-      if (addon.chargeType === 'calculated') {
-        amount = calcAddonFee(addon, billableWeight, 0);
-      } else if (code === 'ADC') {
-        amount = addon.amount * totalCargoPieces(items);
-      }
-
-      const fsc = addon.fscApplicable ? amount * fscRate : 0;
-      total += amount + fsc;
-    });
-
-    if (ahsCount > 0) {
-      const ahsRate = rates.find((a) => a.code === 'AHS');
-      if (ahsRate) {
-        const amt = ahsRate.amount * ahsCount;
-        total += amt + (ahsRate.fscApplicable ? amt * fscRate : 0);
-      }
-    }
-
-    if (isDDP) {
-      const ddpRate = rates.find((a) => a.code === 'DDP');
-      if (ddpRate) total += ddpRate.amount;
-    }
-
-    if (surgeFeeInfo) {
-      const amount = Math.ceil(billableWeight) * surgeFeeInfo.rate;
-      total += amount + amount * fscRate;
-    }
-
-    return total;
-  }, [selectedAddOns, ahsCount, isDDP, surgeFeeInfo, billableWeight, fscRate, items, rates]);
+  const totalSelected = React.useMemo(
+    () => calculateUpsAddOnCosts(calcInput, billableWeight, fscPercent).total,
+    [calcInput, billableWeight, fscPercent],
+  );
 
   const notices = (
     <>
