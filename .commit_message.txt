@@ -1,1 +1,1 @@
-✅ ResultSection 테스트에서 FSC·부가요금 훅을 목 처리 — 테스트 종료 후 fetch 가 setState 해 CI 가 unhandled error 로 실패하던 문제
+🏷️ 사이트 설명문에 FedEx 추가, 대상 문구를 'for partners and shippers' 로 변경
