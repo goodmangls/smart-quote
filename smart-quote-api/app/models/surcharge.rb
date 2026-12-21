@@ -1,6 +1,8 @@
 class Surcharge < ApplicationRecord
   CHARGE_TYPES = %w[fixed rate].freeze
-  CARRIERS = %w[UPS DHL].freeze
+  # Every carrier the calculator quotes. FedEx joined on 2026-12-21; before that
+  # a FedEx-only rule could not be saved and "All Carriers" was the only way.
+  CARRIERS = %w[UPS DHL FEDEX].freeze
 
   validates :code, presence: true, uniqueness: true, length: { maximum: 50 }
   validates :name, presence: true, length: { maximum: 100 }

@@ -2,7 +2,7 @@
 
 > **KS Ways** Internal Logistics Quoting System
 >
-> Version 3.8.6 | Last Updated: 2026-12-21
+> Version 3.8.7 | Last Updated: 2026-12-21
 
 ---
 
@@ -244,10 +244,10 @@ Full CRUD for carrier-specific surcharges.
 |-------|-------------|
 | Code | Unique surcharge code (e.g., `UPS_AHS`) |
 | Name / Name (KO) | English and Korean surcharge names |
-| Carrier | UPS, DHL, or All Carriers (All Carriers includes FedEx) |
+| Carrier | UPS, DHL, FedEx, or All Carriers. FedEx-only rules can be saved since 2026-12-21; before that FedEx could only be reached through All Carriers |
 | Type | Fixed (KRW per shipment) or Rate (% of the base freight) |
 | Amount | Surcharge amount in KRW or % |
-| Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Needs a carrier, because zone numbers differ by carrier; each entry must be one of that carrier's zones. Saved as zone keys (`Z1/Asia` becomes `Z1`) |
+| Zone | Optional. One zone or a comma-separated list, e.g. `Z5` or `Z1,Z2` (10 characters at most). Empty = every zone. Needs a carrier, because zone numbers differ by carrier; each entry must be one of that carrier's zones. Saved as zone keys (`Z1/Asia` becomes `Z1`). FedEx uses letter zones, e.g. `P` (Japan) or `P,F` (`P/Japan` becomes `P`) |
 | Country Codes | Optional. Comma-separated, e.g. `IL, UA`. Empty = every country |
 | Active | Unticking it stops the surcharge and removes it from the list, as Delete does. Add the same code again to bring it back; it starts from blank fields, so fill in every value again |
 | Effective From / To | The surcharge applies from the first date to the last, both included. Empty end date = no end |

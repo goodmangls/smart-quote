@@ -38,7 +38,7 @@
 | ✅ | 마진 입력칸 상한 99.9 vs 엔진 80 — 95 입력 시 80 으로 계산, 경고 없음 → 2026-12-21 입력칸을 엔진 상수(80)로 통일 | 해소 |
 | ✅ | 애드온 패널 3종이 서비스 계산기를 재구현(UPS AHS·DHL OSP/OWT 게이트 상이, FedEx 는 자동 감지·FSC 를 합계에서 뺌) → 2026-12-21 패널이 `calculate*AddOnCosts` 를 부르도록 일원화(M0-2) | 해소 |
 | ✅ | 비교 카드의 다른 캐리어 열은 애드온을 하드코딩 폴백으로 계산 → 2026-12-21 캐리어별 DB 애드온 요율 적용(M0-3) | 해소 |
-| ⚠️ | FedEx 전용 부가요금 등록 불가(`Surcharge::CARRIERS` = UPS·DHL) | 운영 공백 |
+| ✅ | FedEx 전용 부가요금 등록 불가(`Surcharge::CARRIERS` = UPS·DHL) → 2026-12-21 허용(M0-4) | 해소 |
 | ⚠️ | Ruby Document 무게 상한 경고문 하드코딩 | 상한 변경 시 문구만 틀림 |
 | ⚠️ | `manualDomesticCost`·`domesticTruckType` 배선만 있고 계산 미사용 | 오해 유발 |
 | ⚠️ | 환율은 DB·위젯 없이 상수 + 배포 | 운영 원칙 5(배포 아닌 데이터) 위반 |
@@ -74,7 +74,7 @@
 | M0-1 | 마진 입력칸 상한을 엔진 상수로 통일(D1) | `FinancialSection.tsx`, `MAX_MARGIN_PERCENT` | 입력 95 → 칸 80 표시, 테스트 RED→GREEN |
 | M0-2 ✅ | 애드온 패널 3종이 `*AddonCalculator.ts` 를 호출하도록 일원화 (2026-12-21) | `UpsAddOnPanel`·`DhlAddOnPanel`·`FedExAddOnPanel` | `detectRules` 있고 `autoDetect` 꺼진 DB 행 픽스처에서 패널=서비스, 패널 테스트 신설 |
 | M0-3 ✅ | 비교 카드 다른 캐리어 열에 그 캐리어 DB 애드온 요율 적용 (2026-12-21) | `CarrierComparisonCard`, `useAddonRates` | 캐리어별 DB 행이 있을 때 열 금액 = 해당 캐리어 단독 견적 |
-| M0-4 | FedEx 부가요금 등록 허용 | `Surcharge::CARRIERS`, 폼, `surcharge-payload.json` | FedEx 전용 행 저장·적용, 계약 픽스처 3곳 동시 수정 |
+| M0-4 ✅ | FedEx 부가요금 등록 허용 (2026-12-21) | `Surcharge::CARRIERS`, 폼, `surcharge-payload.json` | FedEx 전용 행 저장·적용, 계약 픽스처 3곳 동시 수정 |
 | M0-5 | Ruby Document 상한 경고문 상수 보간 | `quote_calculator.rb` | 상한 변경 시 문구 자동 반영 |
 | M0-6 | 죽은 배선 정리 또는 기능화 결정 | `manualDomesticCost`·`domesticTruckType` | 제거(마이그레이션) 또는 계산 반영 중 택1, 문서 갱신 |
 | M0-7 | 공개 메타·매니페스트 브랜드 정리 | `index.html`, `public/manifest.json` | "KS Ways" 표기 제거, FedEx 포함, "forwarder" 표현 제거 |

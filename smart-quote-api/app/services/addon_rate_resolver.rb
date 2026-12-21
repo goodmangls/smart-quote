@@ -16,7 +16,9 @@ class AddonRateResolver
 
     private
 
-    CARRIERS = %w[UPS DHL].freeze
+    # Every carrier with add-on rates. FEDEX was missing until 2026-12-21, so an
+    # edited FedEx rate stayed cached for up to CACHE_TTL.
+    CARRIERS = %w[UPS DHL FEDEX].freeze
 
     def cached_rates(carrier)
       Rails.cache.fetch("#{CACHE_KEY}_#{carrier}", expires_in: CACHE_TTL) do
