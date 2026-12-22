@@ -121,8 +121,9 @@ export interface CostBreakdown {
     name: string;
     nameKo?: string;
     chargeType: 'fixed' | 'rate';
-    amount: number;
-    appliedAmount: number;
+    amount: number; // Declared value: KRW for fixed, % for rate
+    /** Billed KRW. Quotes saved before 2026-12-17 lack it and hold the KRW in `amount`. */
+    appliedAmount?: number;
     sourceUrl?: string;
   }>;
   destDuty: number;
@@ -186,7 +187,6 @@ export interface QuoteSummary {
   /** Admin only — the API omits this for members. See QuoteSerializer#summary. */
   profitMargin?: number;
   billableWeight: number;
-  domesticTruckType?: string;
   status: QuoteStatus;
   validityDate: string | null;
   surchargeStale?: boolean;
@@ -213,7 +213,6 @@ export interface QuoteDetail {
   dutyTaxEstimate: number;
   exchangeRate: number;
   fscPercent: number;
-  manualDomesticCost: number | null;
   manualPackingCost: number | null;
   overseasCarrier?: string;
   items: CargoItem[];
@@ -225,7 +224,6 @@ export interface QuoteDetail {
   profitMargin: number;
   billableWeight: number;
   appliedZone: string;
-  domesticTruckType?: string;
   warnings: string[];
   /** Admin only — the API omits this for members. See QuoteSerializer#detail. */
   breakdown?: CostBreakdown;

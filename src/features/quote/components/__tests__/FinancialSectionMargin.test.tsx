@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { FinancialSection } from '../FinancialSection';
 import { Incoterm, PackingType } from '@/types';
 import type { QuoteInput } from '@/types';
@@ -7,6 +7,7 @@ import {
   INITIAL_INPUT,
   initialInputFor,
 } from '@/pages/quoteDefaults';
+import { MAX_MARGIN_PERCENT } from '@/config/business-rules';
 
 /**
  * Amounts picked so they collide with nothing real — not a rate in `rates.ts`,
@@ -151,5 +152,38 @@ describe('Target Margin — dynamic quote linkage', () => {
 
     expect(screen.getByText(/Reference rule/)).toBeInTheDocument();
     expect(screen.queryByText(/^Rule:/)).not.toBeInTheDocument();
+  });
+});
+
+describe('Target Margin — cap matches the pricing engine', () => {
+  // The engine clamps margin to MAX_MARGIN_PERCENT (FE and BE). The field used to
+  // accept up to 99.9, so typing 95 showed 95 while the quote was priced at 80.
+  const marginInput = () => screen.getByLabelText('Target Margin (%)') as HTMLInputElement;
+
+  it('caps an entry above the limit at the engine limit', () => {
+    const onFieldChange = vi.fn();
+    renderSection({}, { onFieldChange });
+
+    fireEvent.change(marginInput(), { target: { value: '95' } });
+
+    expect(MAX_MARGIN_PERCENT).toBe(80);
+    expect(onFieldChange).toHaveBeenLastCalledWith('marginPercent', 80);
+  });
+
+  it('keeps an entry at or below the limit as typed', () => {
+    const onFieldChange = vi.fn();
+    renderSection({}, { onFieldChange });
+
+    fireEvent.change(marginInput(), { target: { value: '79.9' } });
+    expect(onFieldChange).toHaveBeenLastCalledWith('marginPercent', 79.9);
+
+    fireEvent.change(marginInput(), { target: { value: '80' } });
+    expect(onFieldChange).toHaveBeenLastCalledWith('marginPercent', 80);
+  });
+
+  it('tells the browser the limit so the spinner stops there', () => {
+    renderSection();
+
+    expect(marginInput().max).toBe(String(MAX_MARGIN_PERCENT));
   });
 });

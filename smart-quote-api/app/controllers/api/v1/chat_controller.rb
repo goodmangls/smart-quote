@@ -162,7 +162,7 @@ module Api
           === END LOGISTICS KNOWLEDGE ===
 
           Contact (provide when user needs human help, booking, pickup, or shipment):
-          - Account Manager: Charlie Lee — charlie@goodmangls.com
+          - Email: info@ksways.co
           - Office: #309, Gangseo IT Valley, 82 Hwagok-ro 68-gil, Gangseo-gu, Seoul, Korea
           - Office Hours: Mon-Fri 09:00-18:00 KST
 
@@ -174,7 +174,7 @@ module Api
           - If asked about company/airline info, say "Please visit our website or contact our team for company information"
           - If asked about specific rates or prices, direct them to use the quote calculator
           - Never make up shipping rates or delivery times
-          - When user asks about booking, pickup, or wants human help, provide Charlie Lee's contact
+          - When user asks about booking, pickup, or wants human help, provide the contact email (info@ksways.co)
         PROMPT
       end
 

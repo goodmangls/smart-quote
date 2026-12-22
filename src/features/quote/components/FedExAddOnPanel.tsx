@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { CargoItem, PackingType } from '@/types';
+import { CargoItem, PackingType, type QuoteInput } from '@/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { AlertTriangle, Info } from 'lucide-react';
 import { normalizeFedexRates, calcAddonFee, type NormalizedRate } from '@/config/addon-utils';
@@ -14,6 +14,7 @@ import {
   calculateFedexDeclaredValueFee,
 } from '@/config/fedex_addons';
 import { applyPackingDimensions } from '@/lib/packing-utils';
+import { calculateFedexAddOnCosts } from '@/features/quote/services/fedexAddonCalculator';
 import { AddOnPanelShell } from './addon/AddOnPanelShell';
 import { formatAddonUnitLabel, toggleAddonCode } from './addon/addOnPanelHelpers';
 
@@ -25,6 +26,7 @@ interface Props {
   items: CargoItem[];
   packingType: PackingType;
   billableWeight: number;
+  fscPercent: number;
   isMobileView: boolean;
   dbRates?: AddonRate[];
   destinationCountry?: string;
@@ -39,6 +41,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
   items,
   packingType,
   billableWeight,
+  fscPercent,
   isMobileView,
   dbRates,
   destinationCountry,
@@ -100,12 +103,24 @@ export const FedExAddOnPanel: React.FC<Props> = ({
 
   const feeFor = (code: string, rate: NormalizedRate) => calcAddonFee(rate, billableWeight, 0);
 
-  const totalSelected = selectedAddOns.reduce((sum, code) => {
-    const rate = rateOf(code);
-    if (!rate) return sum;
-    if (code === 'DIC' && selectedAddOns.some((c) => c === 'DGA' || c === 'DGI')) return sum;
-    return sum + feeFor(code, rate);
-  }, 0);
+  // The total comes from the calculator that prices the quote: auto-detected fees,
+  // the U.S. import fee, the declared-value fee and FSC included (roadmap M0-2).
+  const total = React.useMemo(
+    () =>
+      calculateFedexAddOnCosts(
+        {
+          items,
+          packingType,
+          destinationCountry: destinationCountry ?? '',
+          fedexAddOns: selectedAddOns,
+          fedexDeclaredValue: declaredValue,
+          resolvedAddonRates: dbRates,
+        } as QuoteInput,
+        billableWeight,
+        fscPercent,
+      ).total,
+    [items, packingType, destinationCountry, selectedAddOns, declaredValue, dbRates, billableWeight, fscPercent],
+  );
 
   const declaredValueFee = calculateFedexDeclaredValueFee(declaredValue);
 
@@ -115,7 +130,7 @@ export const FedExAddOnPanel: React.FC<Props> = ({
       title={isEn ? 'FedEx Add-on Services' : 'FedEx 부가서비스'}
       isMobileView={isMobileView}
       showDbBadge={Boolean(dbRates && dbRates.length > 0)}
-      totalSelected={totalSelected + declaredValueFee}
+      totalSelected={total}
       selectableAddOns={selectable}
       selectedAddOns={selectedAddOns}
       isEn={isEn}

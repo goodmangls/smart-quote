@@ -43,7 +43,7 @@ A self-service express quote built on how a Korean express sales agent actually 
 
 ## Brand Commitments
 
-- Name: **BridgeLogis**, used on its own, with no endorsement line ("by KS Ways" / "by Goodman GLS" are not part of the brand going forward). The current site title still carries "by KS Ways" and is pending change.
+- Name: **BridgeLogis**, used on its own, with no endorsement line ("by KS Ways" / "by Goodman GLS" are not part of the brand going forward). The site title, social tags and app manifest no longer carry "by KS Ways" (removed 2026-12-21).
 - Tagline: "Bridging Your Cargo to the World."
 - Brand colors are fixed: Navy #0A1628, Deep Blue #152347, Blue #1D6FD1, Cyan #00B4D8, Gold #E8A838. Implementation tokens live in `DESIGN.md`.
 - Voice: professional, precise, fast. Korean in a polite business register; English in restrained imperatives ("Get Started", "Reset"). Lead with numbers. Use carrier and trade terms correctly (FSC, zone, EAS/RAS, DAP). Do not call the operator a "forwarder". Do not call the freight invoice a tax invoice.

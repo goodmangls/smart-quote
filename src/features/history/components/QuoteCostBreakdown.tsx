@@ -3,6 +3,7 @@ import { QuoteDetail } from '@/types';
 import { formatNum } from '@/lib/format';
 import { Section, BreakdownRow } from './QuoteDetailSubcomponents';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { describeSurchargeLine } from '@/features/quote/services/quoteSurcharges';
 
 interface Props {
   /**
@@ -29,13 +30,12 @@ export const QuoteCostBreakdown: React.FC<Props> = ({ breakdown }) => {
         <BreakdownRow label={t('history.cost.intlFsc')} value={breakdown.intlFsc} />
         {breakdown.appliedSurcharges && breakdown.appliedSurcharges.length > 0 ? (
           <>
-            {breakdown.appliedSurcharges.map((s, i) => (
-              <BreakdownRow
-                key={i}
-                label={`  ${s.nameKo || s.name}${s.chargeType === 'rate' ? ` (${s.amount}%)` : ''}`}
-                value={s.appliedAmount}
-              />
-            ))}
+            {breakdown.appliedSurcharges.map((s, i) => {
+              const { rateSuffix, billedKrw } = describeSurchargeLine(s);
+              return (
+                <BreakdownRow key={i} label={`  ${s.nameKo || s.name}${rateSuffix}`} value={billedKrw} />
+              );
+            })}
             {(breakdown.intlManualSurge ?? 0) > 0 && (
               <BreakdownRow label={`  ${t('history.cost.manualSurge')}`} value={breakdown.intlManualSurge!} />
             )}

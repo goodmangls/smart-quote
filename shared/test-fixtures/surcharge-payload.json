@@ -1,0 +1,66 @@
+{
+  "note": "The admin surcharge form (camelCase) and the request body the Rails API permits (snake_case). surchargeApi.test.ts asserts form -> request; surcharges_spec.rb posts the request and asserts every field is stored. `fedex` is the same contract for a FedEx-only rule (letter zones), which the form and model accept since 2026-12-21.",
+  "form": {
+    "code": "WAR_ME",
+    "name": "War Risk Surcharge",
+    "nameKo": "전쟁 위험 할증",
+    "carrier": "UPS",
+    "zone": "Z5,Z8",
+    "countryCodes": [
+      "IL",
+      "AE"
+    ],
+    "chargeType": "rate",
+    "amount": 7.25,
+    "effectiveFrom": "2026-12-01",
+    "effectiveTo": "2099-12-31",
+    "isActive": true,
+    "sourceUrl": "https://example.com/surcharges"
+  },
+  "request": {
+    "code": "WAR_ME",
+    "name": "War Risk Surcharge",
+    "name_ko": "전쟁 위험 할증",
+    "carrier": "UPS",
+    "zone": "Z5,Z8",
+    "country_codes": "IL,AE",
+    "charge_type": "rate",
+    "amount": 7.25,
+    "effective_from": "2026-12-01",
+    "effective_to": "2099-12-31",
+    "is_active": true,
+    "source_url": "https://example.com/surcharges"
+  },
+  "fedex": {
+    "form": {
+      "code": "PSS_JP_FX",
+      "name": "Peak Season Surcharge",
+      "nameKo": "성수기 할증",
+      "carrier": "FEDEX",
+      "zone": "P",
+      "countryCodes": [
+        "JP"
+      ],
+      "chargeType": "fixed",
+      "amount": 1200,
+      "effectiveFrom": "2026-12-01",
+      "effectiveTo": "2099-12-31",
+      "isActive": true,
+      "sourceUrl": "https://www.fedex.com/ko-kr/shipping/surcharges.html"
+    },
+    "request": {
+      "code": "PSS_JP_FX",
+      "name": "Peak Season Surcharge",
+      "name_ko": "성수기 할증",
+      "carrier": "FEDEX",
+      "zone": "P",
+      "country_codes": "JP",
+      "charge_type": "fixed",
+      "amount": 1200,
+      "effective_from": "2026-12-01",
+      "effective_to": "2099-12-31",
+      "is_active": true,
+      "source_url": "https://www.fedex.com/ko-kr/shipping/surcharges.html"
+    }
+  }
+}

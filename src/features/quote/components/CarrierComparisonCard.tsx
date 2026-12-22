@@ -9,6 +9,8 @@ import { DEFAULT_EXCHANGE_RATE, defaultFscFor } from '@/config/rates';
 import { useFscRates } from '@/features/dashboard/hooks/useFscRates';
 import { useSurcharges } from '@/features/dashboard/hooks/useSurcharges';
 import { toQuoteSurcharges } from '@/features/quote/services/quoteSurcharges';
+import { useAddonRates } from '@/features/dashboard/hooks/useAddonRates';
+import { toQuoteAddonRates } from '@/features/quote/services/quoteAddonRates';
 import { formatKRW, formatUSDInt } from '@/lib/format';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ArrowRightLeft, Check, ArrowUpDown } from 'lucide-react';
@@ -52,13 +54,17 @@ export const CarrierComparisonCard: React.FC<Props> = ({
 
   // The other columns are recalculated here, so each needs the inputs the
   // calculator would use for that carrier: this week's FSC from the DB (the
-  // constant is only the fallback) and that carrier's own surcharges.
-  // `input.resolvedSurcharges` was resolved for the selected carrier only.
-  // Fixed hook order: one lookup per carrier, cached by useSurcharges.
+  // constant is only the fallback), that carrier's own surcharges and its own
+  // DB add-on rates. `input.resolvedSurcharges` and `input.resolvedAddonRates`
+  // hold the selected carrier's rows only.
+  // Fixed hook order: one lookup per carrier, cached by each hook.
   const { data: fscRates } = useFscRates();
   const upsSurcharges = useSurcharges('UPS', input.destinationCountry).surcharges;
   const dhlSurcharges = useSurcharges('DHL', input.destinationCountry).surcharges;
   const fedexSurcharges = useSurcharges('FEDEX', input.destinationCountry).surcharges;
+  const upsAddonRates = useAddonRates('UPS').rates;
+  const dhlAddonRates = useAddonRates('DHL').rates;
+  const fedexAddonRates = useAddonRates('FEDEX').rates;
 
   const { resultsByCarrier, zoneUnavailable } = useMemo<{
     resultsByCarrier: Partial<Record<QuoteCarrier, QuoteResult>>;
@@ -69,6 +75,7 @@ export const CarrierComparisonCard: React.FC<Props> = ({
     };
     const noZone = new Set<QuoteCarrier>();
     const surchargesFor = { UPS: upsSurcharges, DHL: dhlSurcharges, FEDEX: fedexSurcharges };
+    const addonRatesFor = { UPS: upsAddonRates, DHL: dhlAddonRates, FEDEX: fedexAddonRates };
     for (const carrier of ALL_CARRIERS) {
       if (carrier === currentCarrier) continue;
       try {
@@ -77,6 +84,9 @@ export const CarrierComparisonCard: React.FC<Props> = ({
           overseasCarrier: carrier,
           fscPercent: fscRates?.rates?.[carrier]?.international ?? defaultFscFor(carrier),
           resolvedSurcharges: toQuoteSurcharges(surchargesFor[carrier]),
+          // No DB rows → [] → the calculator uses its hardcoded table, as a
+          // quote for that carrier would.
+          resolvedAddonRates: toQuoteAddonRates(addonRatesFor[carrier]),
         });
       } catch (error) {
         // Destination without a zone for this carrier is an expected state:
@@ -91,7 +101,18 @@ export const CarrierComparisonCard: React.FC<Props> = ({
       }
     }
     return { resultsByCarrier: map, zoneUnavailable: noZone };
-  }, [input, currentResult, currentCarrier, fscRates, upsSurcharges, dhlSurcharges, fedexSurcharges]);
+  }, [
+    input,
+    currentResult,
+    currentCarrier,
+    fscRates,
+    upsSurcharges,
+    dhlSurcharges,
+    fedexSurcharges,
+    upsAddonRates,
+    dhlAddonRates,
+    fedexAddonRates,
+  ]);
 
   const badgedItems = useMemo<Record<string, CarrierComparisonItem> | null>(() => {
     const buildItem = (carrier: QuoteCarrier, result: QuoteResult): CarrierComparisonItem => {

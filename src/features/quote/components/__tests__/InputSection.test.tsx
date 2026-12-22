@@ -18,6 +18,29 @@ vi.mock('@/features/dashboard/hooks/useExchangeRates', () => ({
   }),
 }));
 
+// FscRateWidget and ServiceSection fetch over the network. Unmocked, those
+// requests can settle after jsdom is torn down and fail the run with
+// "window is not defined" (seen in CI on 2026-12-21). Keep them offline.
+vi.mock('@/features/dashboard/hooks/useFscRates', () => ({
+  useFscRates: () => ({ data: null, loading: false, error: null, retry: vi.fn() }),
+}));
+
+vi.mock('@/features/dashboard/hooks/useSurcharges', () => ({
+  useSurcharges: () => ({
+    surcharges: [],
+    loading: false,
+    error: null,
+    lastUpdated: null,
+    calculateApplied: vi.fn(() => []),
+    totalAmount: vi.fn(() => 0),
+    retry: vi.fn(),
+  }),
+}));
+
+vi.mock('@/features/dashboard/hooks/useAddonRates', () => ({
+  useAddonRates: () => ({ rates: [], loading: false, error: null, retry: vi.fn() }),
+}));
+
 const mockInput: QuoteInput = {
   originCountry: 'KR',
   destinationCountry: 'US',
