@@ -1,1 +1,1 @@
-🌐 Drop Japanese and Chinese UI languages; saved ja/cn preference falls back to English
+📝 M0-8: ja·cn 제거(#170) 반영 — CLAUDE.md·AGENTS.md i18n 절과 pricing.md 언어 표기를 en·ko 로 동기화

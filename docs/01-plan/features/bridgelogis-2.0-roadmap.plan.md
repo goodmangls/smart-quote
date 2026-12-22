@@ -78,7 +78,7 @@
 | M0-5 ✅ | Ruby Document 상한 경고문 상수 보간 (2026-12-21) | `quote_calculator.rb` | 상한 변경 시 문구 자동 반영 |
 | M0-6 ✅ | 죽은 배선 정리 + 파트너 픽업비 서울발 청구 (2026-12-21) | `manualDomesticCost`·`domesticTruckType` | 제거(마이그레이션) 또는 계산 반영 중 택1, 문서 갱신 |
 | M0-7 ✅ | 공개 메타·매니페스트 브랜드 정리 (2026-12-21: `index.html` 은 앞서 정리됨, `manifest.json`·`robots.txt`·`llms.txt`·`pricing.md` 정리 — FedEx 지원 반영, KS Ways 표기·내부 저장소명 제거) | `index.html`, `public/manifest.json` | "KS Ways" 표기 제거, FedEx 포함, "forwarder" 표현 제거 |
-| M0-8 | PR #170 머지(D4) 후 CLAUDE.md·AGENTS.md 동기화 | 두 파일 | `diff <(tail -n +6 CLAUDE.md) <(tail -n +6 AGENTS.md)` 빈 출력 |
+| M0-8 ✅ | PR #170 머지(D4) 후 CLAUDE.md·AGENTS.md 동기화 (2026-12-22: i18n 절의 언어 목록·키 정합 서술을 en·ko 로 갱신, `pricing.md` 2-language) | 두 파일 | `diff <(tail -n +6 CLAUDE.md) <(tail -n +6 AGENTS.md)` 빈 출력 |
 
 ### M1 — 견적 → 서류 → 문의 흐름 연결
 
