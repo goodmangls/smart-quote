@@ -1,1 +1,1 @@
-📝 M0-8: ja·cn 제거(#170) 반영 — CLAUDE.md·AGENTS.md i18n 절과 pricing.md 언어 표기를 en·ko 로 동기화
+🧹 영어 집중 방침 반영 — JSON-LD inLanguage 에서 zh·ja 제거, 챗봇 설명 English-only 로 정정, 로드맵 D4 확정

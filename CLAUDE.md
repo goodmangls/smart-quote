@@ -163,7 +163,7 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
     auth_controller.rb         # JWT login/register/password
     fsc_controller.rb          # FSC rate view/update
     audit_logs_controller.rb   # Audit log viewer
-    chat_controller.rb         # AI chatbot (Claude API, role-aware, language auto-detect, markdown, preset questions)
+    chat_controller.rb         # AI chatbot (Claude API, role-aware, English-only replies, markdown, preset questions)
     notifications_controller.rb # Slack webhook proxy
   db/seeds/addon_rates.rb      # DHL 19 + UPS 6 + FedEx 18 add-on rate seed data (FedEx must be all 18 or none)
   lib/constants/               # Tariff tables (ups_tariff.rb, dhl_tariff.rb, fedex_tariff.rb), seoul_pickup.rb (서울 픽업 구역표)
