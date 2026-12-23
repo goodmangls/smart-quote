@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { LANGUAGE_TAGS, Language, translations } from '../i18n/translations';
+import { LANGUAGE_TAGS, Language, isLanguage, translations } from '../i18n/translations';
 
 // Language auto-detection removed — English default for global partners
 // Admin can switch via language selector in header
@@ -44,9 +44,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Other domains (vercel.app, localhost, etc.) respect the user's saved preference.
     // Guarded for the build-time prerender (no localStorage under Node).
     if (typeof localStorage === 'undefined') return 'en';
-    const saved = localStorage.getItem('smartQuoteLanguage') as Language | null;
-    if (saved) return saved;
-    return 'en';
+    // A language no longer offered (ja, cn before 2026-12-17) falls back to English.
+    const saved = localStorage.getItem('smartQuoteLanguage');
+    return isLanguage(saved) ? saved : 'en';
   });
 
   const setLanguage = (lang: Language) => {

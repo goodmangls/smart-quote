@@ -58,7 +58,7 @@ bundle exec rspec spec/requests/api/v1/quotes_spec.rb
       noticeApi.ts             # Company announcements
     types.ts                   # Core TypeScript types & enums (QuoteInput, QuoteResult, Incoterm, etc.)
     types/dashboard.ts         # Dashboard types (ExchangeRate, PortWeather, LogisticsNews)
-    i18n/translations.ts       # 4-language dictionary (en/ko/cn/ja, 390+ keys)
+    i18n/translations.ts       # 2-language dictionary (en/ko, 390+ keys; ja/cn dropped 2026-12-17)
     config/                    # Rate tables, business rules, UI constants
       ups_tariff.ts            # UPS Z1-Z10 rate tables (synced with backend)
       dhl_tariff.ts            # DHL Z1-Z8 rate tables (synced with backend)
@@ -163,7 +163,7 @@ smart-quote-api/               # Backend (Rails 8 API-only, Ruby 3.4, PostgreSQL
     auth_controller.rb         # JWT login/register/password
     fsc_controller.rb          # FSC rate view/update
     audit_logs_controller.rb   # Audit log viewer
-    chat_controller.rb         # AI chatbot (Claude API, role-aware, language auto-detect, markdown, preset questions)
+    chat_controller.rb         # AI chatbot (Claude API, role-aware, English-only replies, markdown, preset questions)
     notifications_controller.rb # Slack webhook proxy
   db/seeds/addon_rates.rb      # DHL 19 + UPS 6 + FedEx 18 add-on rate seed data (FedEx must be all 18 or none)
   lib/constants/               # Tariff tables (ups_tariff.rb, dhl_tariff.rb, fedex_tariff.rb), seoul_pickup.rb (서울 픽업 구역표)
@@ -422,13 +422,13 @@ Express shipments (UPS/DHL/FedEx) → **DAP only** (no exceptions). AI chatbot e
 
 ## i18n System
 
-- **Languages**: `en | ko | cn | ja` (defined in `src/i18n/translations.ts`)
+- **Languages**: `en | ko` (defined in `src/i18n/translations.ts`). `ja`·`cn` 은 2026-12 에 제거했다(#170) — 저장소에 남은 옛 `smartQuoteLanguage` 값(`ja`·`cn`)은 `isLanguage` 를 통과하지 못해 영어로 시작한다.
 - **Hook**: `useLanguage()` from `LanguageContext` returns `{ language, setLanguage, t }`
 - **Persistence**: localStorage key `smartQuoteLanguage`
 - **Usage**: `t('key.name')` in all components
 - **Host default**: `bridgelogis.com` 및 하위 도메인은 방문 시 영어로 초기화한다. 그 밖의 호스트는 저장 언어를 읽고, 저장값이 없으면 영어로 시작한다.
 
-✅ **로케일 키 정합은 테스트가 강제한다** (2026-10-04, #133). `src/i18n/__tests__/localeParity.test.ts` 가 `ko`·`ja`·`cn` 의 키 집합이 `en` 과 **정확히 같은지**, `{placeholder}` 가 보존되는지, 값이 비어 있지 않은지를 단언한다(빈 값 예외는 `MAY_BE_EMPTY` 에만). 이 테스트 전에는 `t()` 가 없는 키를 **영어로 조용히 폴백**해서 ko·ja·cn 이 실제로 갈라져 있었고 아무것도 실패하지 않았다 — 키를 추가하면 4개 JSON 을 함께 고칠 것. 화면 단위 키 목록은 `historyKeys.test.ts`(#132) 처럼 따로 고정할 수 있다.
+✅ **로케일 키 정합은 테스트가 강제한다** (2026-10-04, #133). `src/i18n/__tests__/localeParity.test.ts` 가 `ko` 의 키 집합이 `en` 과 **정확히 같은지**, `{placeholder}` 가 보존되는지, 값이 비어 있지 않은지를 단언한다(빈 값 예외는 `MAY_BE_EMPTY` 에만). 이 테스트 전에는 `t()` 가 없는 키를 **영어로 조용히 폴백**해서 ko·ja·cn 이 실제로 갈라져 있었고 아무것도 실패하지 않았다 — 키를 추가하면 `en`·`ko` JSON 을 함께 고칠 것. 화면 단위 키 목록은 `historyKeys.test.ts`(#132) 처럼 따로 고정할 수 있다.
 
 **파트너가 처음 보는 공개 화면은 영어로 고정한다** (#134·#135). `EnglishOnly` 래퍼(`LanguageContext.tsx`)가 `/`·`/login`·`/signup`·`/auth/verify` 를 감싸 컨텍스트만 `en` 으로 바꾼다 — **저장된 언어 설정은 건드리지 않으므로** 로그인 후에는 원래 언어로 돌아간다. 라우트 배선은 `LanguageContext.test.tsx` 가 실제 `App` 을 렌더해 검증한다. 새 공개 라우트를 추가하면 감쌀지 판단할 것.
 

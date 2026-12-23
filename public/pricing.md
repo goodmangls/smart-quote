@@ -8,7 +8,7 @@ BridgeLogis Smart Quote is a B2B express-shipping quoting SaaS for partners and 
 ## Free Quote (Member)
 
 - **Price**: 무료 / Free — currently no per-user fee
-- **Quoting**: UPS Express + DHL Express + FedEx International, 190 countries, FSC + EAS / RAS / Surge auto-detection, 4-language UI (en / ko / cn / ja)
+- **Quoting**: UPS Express + DHL Express + FedEx International, 190 countries, FSC + EAS / RAS / Surge auto-detection, 2-language UI (English / Korean)
 - **Saving**: Quote persistence with `SQ-YYYY-NNNN` reference, status tracking (draft → sent → accepted / rejected / expired)
 - **Export**: PDF download per quote, CSV / Excel (xlsx) export of quote history
 - **Limits**:

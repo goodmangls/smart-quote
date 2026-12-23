@@ -6,7 +6,7 @@ import { translations, type Language } from '../translations';
 // translation that drops a {placeholder} leaves the value out of the message
 // (or prints the braces) — neither fails anywhere else.
 const SCOPED = /^(history\.|quote\.status\.)/;
-const OTHERS: Language[] = ['ko', 'ja', 'cn'];
+const OTHERS: Language[] = ['ko'];
 const placeholders = (s: string) => (s.match(/\{[a-zA-Z]+\}/g) ?? []).sort();
 
 const scopedKeys = Object.keys(translations.en).filter((k) => SCOPED.test(k));

@@ -221,7 +221,7 @@ module Api
           Account Settings: Click gear icon → change password (min 6 chars)
 
           Theme: Dark/light mode toggle in header
-          Language: 4 languages (EN/KO/CN/JA) via header selector
+          Language: English and Korean via header selector
         GUIDE
       end
 

@@ -25,7 +25,7 @@ interface Props {
   url: string;
   keywords?: string[];
   articleSection?: string; // e.g., "Air Cargo", "FSC Trends"
-  inLanguage?: 'ko-KR' | 'en' | 'zh' | 'ja';
+  inLanguage?: 'ko-KR' | 'en';
 }
 
 const PUBLISHER = {

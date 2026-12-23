@@ -3,8 +3,8 @@ import { translations, type Language } from '../translations';
 
 // A key missing from one language never fails anywhere: t() quietly falls back
 // to English, so the screen just shows English in the middle of Korean. That is
-// how ko drifted 9 keys and ja/cn 21 keys behind before this test existed.
-const OTHERS: Language[] = ['ko', 'ja', 'cn'];
+// how ko drifted 9 keys behind before this test existed.
+const OTHERS: Language[] = ['ko'];
 const en = translations.en;
 const enKeys = Object.keys(en).sort();
 const placeholders = (s: string) => (s.match(/\{[a-zA-Z]+\}/g) ?? []).sort();

@@ -1,1 +1,1 @@
-🏷️ 공개 메타(manifest·robots·llms·pricing) 브랜드 정리·FedEx 반영 + 시드에서 ch.lee 관리자 계정 제거 (M0-7)
+🧹 영어 집중 방침 반영 — JSON-LD inLanguage 에서 zh·ja 제거, 챗봇 설명 English-only 로 정정, 로드맵 D4 확정

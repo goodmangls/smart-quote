@@ -20,8 +20,9 @@ describe('UserGuidePage language tag (WCAG 3.1.1)', () => {
   it.each([
     ['en', 'en'],
     ['ko', 'ko'],
-    ['cn', 'zh-CN'],
-    ['ja', 'ja'],
+    // Japanese and Chinese were dropped on 2026-12-17; a saved one opens English.
+    ['cn', 'en'],
+    ['ja', 'en'],
   ])('tags the page root for the %s selection as %s', (saved, tag) => {
     localStorage.setItem('smartQuoteLanguage', saved);
     const { container } = render(
