@@ -1,1 +1,1 @@
-🧹 영어 집중 방침 반영 — JSON-LD inLanguage 에서 zh·ja 제거, 챗봇 설명 English-only 로 정정, 로드맵 D4 확정
+✏️ 환율·FSC 안내 문구를 실제 갱신 방식에 맞게 수정(없는 LIVE 버튼 언급 제거)

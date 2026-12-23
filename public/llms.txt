@@ -18,7 +18,7 @@ BridgeLogis runs Smart Quote, a B2B express-shipping quoting SaaS for partners a
 - **Carriers**: UPS Express (Z1–Z10), DHL Express (Z1–Z8), FedEx International (letter zones A–Y). 존 표에 없는 국가는 임의 존으로 견적하지 않고 안내한다.
 - **Documents**: FedEx Envelope / Pak, UPS · DHL Document 요율을 무게 상한 내에서 자동 적용, 초과 시 Parcel 요율로 전환하고 안내.
 - **Auto-detected surcharges**: EAS / RAS (우편번호 기반), UPS Surge Fee (이스라엘·중동), 캐리어별 add-on, FedEx 비표준화물 (최고액 1건만 부과).
-- **FSC**: 캐리어 공식 요율 기준 매주 월요일 갱신.
+- **FSC**: 캐리어 공식 요율 기준.
 - **Margin engine**: 4단계 우선순위 룰 — P100 (per-user flat) > P90 (per-user weight) > P50 (nationality) > P0 (default). Markup 방식: `revenue = cost × (1 + margin%)`, KRW 100 단위 올림.
 - **Incoterm policy**: DAP only (익스프레스 본 제품의 유일 인코텀).
 - **Seoul pickup**: 서울 출발 화물에 한해 주소(구) 기준 픽업비 적용.
@@ -47,7 +47,7 @@ BridgeLogis runs Smart Quote, a B2B express-shipping quoting SaaS for partners a
 
 ## Glossary
 
-- **FSC**: Fuel Surcharge — 연료할증료, 매주 월요일 갱신
+- **FSC**: Fuel Surcharge — 연료할증료
 - **EAS / RAS / DAS**: Extended / Remote / Delivery Area Surcharge
 - **DAP**: Delivered at Place — 본 제품의 유일한 인코텀
 - **Markup margin**: `revenue = cost × (1 + margin%)`, KRW 100 단위 올림
