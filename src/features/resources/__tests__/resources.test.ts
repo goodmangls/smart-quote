@@ -146,8 +146,10 @@ describe.each(RESOURCES.en)('English translation of $slug', (translation) => {
     expect(original).toMatchObject({
       date: translation.date,
       category: translation.category,
-      cover: translation.cover,
     });
+    // Compared on its own: an article may have no cover, and toMatchObject
+    // treats an expected `cover: undefined` as a key that must exist.
+    expect(original?.cover).toBe(translation.cover);
   });
 
   it('keeps the table figures, photos and source links', () => {
@@ -156,7 +158,9 @@ describe.each(RESOURCES.en)('English translation of $slug', (translation) => {
       levels: body
         .split('\n')
         .filter((line) => line.startsWith('|'))
-        .map((line) => line.split('|')[2].trim())
+        // Only the numbers: "USD 4,358" and "US$4,358", or "초과" and "over",
+        // say the same thing in each language.
+        .map((line) => (line.split('|')[2].match(/\d[\d.,]*/g) ?? []).join(' '))
         .slice(1),
     });
     expect(facts(translation.body)).toEqual(facts(original?.body));

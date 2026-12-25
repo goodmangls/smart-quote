@@ -11,6 +11,9 @@ export const PHOTO_CREDITS: Record<string, PhotoCredit> = {
   'container-ship-berth': { by: 'Getty Images', source: 'Unsplash+', id: '7j8Et4iBo38' },
   'aircraft-overhead': { by: 'David Lezcano', source: 'Unsplash', id: 'Tv4OBvBOkvc' },
   'truck-yard': { by: 'Marcin Jozwiak', source: 'Unsplash', id: 'kGoPcmpPT7c' },
+  'issue2-ocean-europe': { by: 'Felix Lemke', source: 'Unsplash', id: 'RAyRpMwEC68' },
+  'issue2-air-korean': { by: 'Todd Jiang', source: 'Unsplash', id: 'LXRm3GUmpOE' },
+  'issue2-busan-port': { by: 'Umair Dingmar', source: 'Unsplash', id: 'kY17XlxyYqI' },
 };
 
 export const photoCredit = (src?: string): PhotoCredit | undefined =>

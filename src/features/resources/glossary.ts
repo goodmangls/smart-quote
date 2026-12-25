@@ -225,4 +225,82 @@ export const GLOSSARY: GlossaryEntry[] = [
       text: 'An online booking product of Maersk (Maersk Spot). The price is fixed and loading is guaranteed once the booking is confirmed; late cancellation costs a fee.',
     },
   },
+  {
+    id: 'fak-rate',
+    ko: {
+      term: 'FAK 운임',
+      match: ['FAK 운임'],
+      text: '품목 구분 없이 컨테이너 단위로 적용하는 선사의 기본 운임. 할증료·부대비용은 별도인 경우가 많습니다.',
+    },
+    en: {
+      term: 'FAK rate',
+      match: ['FAK rates', 'FAK rate'],
+      text: "A carrier's base per-container rate regardless of commodity; surcharges and local charges are often extra.",
+    },
+  },
+  {
+    id: 'transshipment',
+    ko: {
+      term: '환적',
+      match: ['환적'],
+      text: '화물을 한 선박에서 다른 선박으로 옮겨 싣는 것. 부산항 물동량의 약 60%가 환적입니다.',
+    },
+    en: {
+      term: 'Transshipment',
+      match: ['transshipment', 'Transshipment'],
+      text: "Transferring cargo from one vessel to another; about 60% of Busan's volume.",
+    },
+  },
+  {
+    id: 'belly-cargo',
+    ko: {
+      term: '벨리 화물',
+      match: ['벨리 화물', '벨리'],
+      text: '여객기 하부 화물칸에 싣는 화물. 통합 대한항공의 화물 확대는 벨리 활용이 핵심입니다.',
+    },
+    en: {
+      term: 'Belly cargo',
+      match: ['belly cargo', 'Belly cargo'],
+      text: "Cargo carried in a passenger aircraft's lower hold.",
+    },
+  },
+  {
+    id: 'aoc',
+    ko: {
+      term: '운항증명(AOC)',
+      match: ['운항증명'],
+      text: '항공사가 안전하게 운항할 인원·장비·시설을 갖췄음을 정부가 확인하는 증명.',
+    },
+    en: {
+      term: 'AOC',
+      match: ['Air Operator Certificate', 'AOC'],
+      text: 'Government certificate confirming an airline has the people, equipment and facilities to operate safely.',
+    },
+  },
+  {
+    id: 'importer-of-record',
+    ko: {
+      term: '수입자 기록(IOR)',
+      match: ['수입자 기록'],
+      text: '미국 세관에 수입자로 등록돼 통관 책임을 지는 주체. 2027년 1월 5일부터 요건이 강화됩니다.',
+    },
+    en: {
+      term: 'Importer of record (IOR)',
+      match: ['importer of record', 'Importer of record'],
+      text: 'The party registered with US Customs as responsible for an import entry; requirements tighten 5 Jan 2027.',
+    },
+  },
+  {
+    id: 'acmi',
+    ko: {
+      term: 'ACMI',
+      match: ['ACMI'],
+      text: '항공기·승무원·정비·보험을 묶어 빌리는 방식.',
+    },
+    en: {
+      term: 'ACMI',
+      match: ['ACMI'],
+      text: 'Leasing an aircraft with crew, maintenance and insurance included.',
+    },
+  },
 ];
