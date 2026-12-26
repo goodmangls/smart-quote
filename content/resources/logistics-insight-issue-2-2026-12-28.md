@@ -4,6 +4,8 @@ slug: logistics-insight-issue-2-2026-12-28
 date: 2026-12-28
 category: newsletter
 summary: "통합 대한항공이 12월 17일 출범했고, 아시아–유럽 해상운임은 1월 인상 공지가 이어지며 지중해행이 40피트당 7,000달러를 넘었습니다. 부산항 2,500만 TEU 돌파와 베트남 항공화물 협력까지 정리했습니다."
+cover: /photos/issue2-belly-cargo-door-1440.webp
+coverAlt: "화물칸 문이 열린 여객기 하부"
 lang: ko
 ---
 

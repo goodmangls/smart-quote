@@ -4,6 +4,8 @@ slug: logistics-insight-issue-2-2026-12-28
 date: 2026-12-28
 category: newsletter
 summary: "The integrated Korean Air launched on 17 December, Asia–Europe ocean rates pushed past US$7,000 per 40ft to the Mediterranean with more January increases announced, and Busan Port passed 25 million TEU for the first time."
+cover: /photos/issue2-belly-cargo-door-1440.webp
+coverAlt: "Open cargo door on the lower deck of a passenger aircraft"
 lang: en
 ---
 
@@ -14,7 +16,7 @@ lang: en
 ## Three things to know
 
 1. **Integrated Korean Air launched as a single airline on 17 December** [Cross-checked] — around 230 aircraft serving 126 cities in 41 countries. Former Asiana (OZ) flights now operate under Korean Air (KE) flight numbers, and cargo capacity is reported to grow by more than 10%. Asiana's freighter business is not part of the merger, so freighter bookings still need separate checks.
-2. **Asia–Europe ocean rates: January increases keep coming** [Cross-checked] — Freightos put Asia–Mediterranean above US$7,000 per 40ft, Maersk lifts its Asia–North Europe peak season surcharge to US$2,000 per 40ft from 1 January 2027, and MSC and CMA CGM January FAK rates to North Europe are reported at US$7,000.
+2. **Asia–Europe ocean rates: January increases keep coming** [Cross-checked] — Freightos put Asia–Mediterranean above US$7,000 per 40ft, Maersk lifts its Asia–North Europe peak season surcharge to US$2,000 per 40ft from 1 January 2027, and MSC and CMA CGM early-January FAK rates to North Europe are reported at around US$7,000.
 3. **Busan Port passed 25 million TEU in a year for the first time in its 150-year history** [Officially confirmed] — transshipment also passed 15 million TEU for the first time, cementing Busan as the world's No. 2 transshipment port after Singapore, with 26 million TEU forecast by year-end.
 
 ---
@@ -41,7 +43,7 @@ lang: en
 
 ![Control tower and a passenger jet on the apron at Incheon Airport](/photos/issue2-air-korean-1440.webp)
 
-- **Integrated Korean Air launched on 17 December** under a single Air Operator Certificate (AOC) approved by Korea's Ministry of Land, Infrastructure and Transport. Passenger capacity is expected to grow over 55% and cargo capacity over 10%; belly-hold capacity growth of 20% has also been reported. Connecting Asian belly cargo at Incheon onto long-haul freighters is central to the plan.
+- **Integrated Korean Air launched on 17 December** under a single Air Operator Certificate (AOC) approved by Korea's Ministry of Land, Infrastructure and Transport. Passenger capacity is expected to grow over 55% and cargo capacity over 10%; belly cargo capacity growth of 20% has also been reported. Connecting transshipment cargo via Incheon onto long-haul freighters is central to the plan.
 - **Watch out:** Asiana's freighter business was separated from the merger and is operated by AirZeta (formerly Air Incheon). Existing Asiana freighter bookings and air waybills (prefix 988) should be checked separately from integrated Korean Air bookings. Flights departing on or after 17 December use KE flight numbers.
 - **Rates have passed the peak and are easing.** The Freightos Air Index (15 December) put China–North America at US$9.68/kg, down 6% on the week from a high near US$11 two weeks earlier, and China–Europe at US$4.48/kg, down 2%. North Europe–North America rose 4% to US$4.03/kg, a 2026 high.
 - WorldACD week 49 (30 November–6 December) put the global spot rate at US$4.22/kg (+37% year on year), Asia Pacific–US at US$8.21/kg on average, and South Korea–US at US$8.87/kg. (Correction: issue 1 labelled US$8.21 as the Korea–US rate; it is the Asia Pacific–US average.)
@@ -51,7 +53,7 @@ lang: en
 ![A container ship and other vessels in Busan harbor](/photos/issue2-busan-port-1440.webp)
 
 - **Busan Port passes 25 million TEU** [Officially confirmed] — announced 16 December by the Ministry of Oceans and Fisheries and Busan Port Authority. That is about 68,000 TEU a day, with transshipment at roughly 60% of volume. Export/import volume is expected to be flat or slightly down amid protectionism and tariff disputes, so growth is coming from transshipment.
-- **Korea's 2027 truck safety rates** (a statutory minimum-rate system for container and cement trucking) were approved with the container consignment rate up 2.7% and the transport rate up 3.9%, effective 1 January 2027. Final gazetted rates may adjust slightly for late-December fuel prices, so January domestic trucking quotes should be rechecked after gazetting. [Officially confirmed, gazette pending]
+- **Korea's 2027 truck safety rates** (a statutory minimum-rate system for container and cement trucking) were approved with the container safe consignment rate up 2.7% and the safe transport rate up 3.9%, effective 1 January 2027. Final gazetted rates may adjust slightly for late-December fuel prices, so January domestic trucking quotes should be rechecked after gazetting. [Officially confirmed, gazette pending]
 - **US customs:** stricter importer of record (IOR) requirements take effect 5 January 2027, and specified China-related maritime fees remain suspended through 9 January 2027. Check importer eligibility for US-bound cargo before year-end.
 
 ## Korea–Vietnam and key lanes
@@ -75,7 +77,7 @@ For year-end and early-January shipments, check three things first: (1) whether 
 ---
 
 ## Sources (checked 18 December 2026)
-Most sources are in Korean; English sources are noted by title.
+Sources are in English unless noted.
 
 - [ChosunBiz, Global shipping rates rise despite Suez Canal reopening (17 Dec 2026, Korean)](https://biz.chosun.com/industry/company/2026/12/17/BIOHC2XPSJFURHT56YQ23ETY5M/)
 - [Newsis, Container freight index keeps falling (14 Dec 2026, Korean)](https://mobile.newsis.com/view_amp.html?ar_id=NISX20261214_0003908381)

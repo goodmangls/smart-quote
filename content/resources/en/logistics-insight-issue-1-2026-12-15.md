@@ -40,7 +40,7 @@ coverAlt: "Container terminal lit up at night"
 
 ![View up at an aircraft flying over the top of a building](/photos/aircraft-overhead-1440.webp)
 
-- The global air spot rate was **USD 4.22** per kg in week 49 (November 30 to December 6), up 37% year on year. Volume from Asia Pacific to the US rose 13% year on year and volume from Korea to the US rose 28%, with a spot rate of USD 8.21 per kg.
+- The global air spot rate was **USD 4.22** per kg in week 49 (November 30 to December 6), up 37% year on year. Volume from Asia Pacific to the US rose 13% year on year and volume from Korea to the US rose 28%, with a spot rate of USD 8.21 per kg. (Correction, December 28, 2026: USD 8.21 is the Asia Pacific–US average, not the rate from Korea. The Korea–US rate is USD 8.87.)
 - Cargopress reported that air rates from Asia passed their peak in early December and have started to fall. Its analysis is that demand for AI data center cargo drove a structural shortage of capacity.
 - **Korean Air lowers its fuel surcharge:** from December 16, 2026 to January 15, 2027, long-haul falls from KRW 1,860 to KRW 1,380 per kg, medium-haul from KRW 1,740 to KRW 1,300 and short-haul from KRW 1,660 to KRW 1,230.
 - DHL Global Forwarding sees a possible surge in demand in January 2027, before the Lunar New Year holidays. If you plan to ship early in the year, we recommend booking early.
